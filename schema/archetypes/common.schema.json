@@ -11,6 +11,7 @@
     "source_id": { "type": "string", "pattern": "^src:[a-z0-9][a-z0-9._-]*$" },
     "theory_id": { "type": "string", "pattern": "^thy:[a-z0-9][a-z0-9._-]*$" },
     "survey_id": { "type": "string", "pattern": "^svy:[a-z0-9][a-z0-9._-]*$" },
+    "test_id": { "type": "string", "pattern": "^tst:[a-z0-9][a-z0-9._-]*$" },
     "motif_code": {
       "description": "A Thompson motif (tmi:) or ATU tale type (atu:), stored exactly as printed, e.g. tmi:S51.1 or atu:510A.",
       "type": "string",

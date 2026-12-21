@@ -15,6 +15,7 @@ Two layers:
      - no self-loops; no duplicate edges
      - archetype framework_refs name real entries in jsonl/
      - figure and survey culture_region is a region in schema/archetypes/regions.json
+     - a test's theories, archetypes, sources and analysis folder exist
      - every theory names a real framework-catalog entry (its parent)
      - an intellectual edge cannot run backwards in time (theory eras)
      - edge ends have the record types their family allows
@@ -41,7 +42,7 @@ FRAMEWORK_DIR = ROOT / "jsonl"
 
 REGION_IDS = {r["id"] for r in json.loads((SCHEMA_DIR / "regions.json").read_text(encoding="utf-8"))["regions"]}
 
-RECORD_TYPES = ["archetype", "figure", "attestation", "name", "edge", "source", "motif", "theory", "survey"]
+RECORD_TYPES = ["archetype", "figure", "attestation", "name", "edge", "source", "motif", "theory", "survey", "test"]
 
 # Record types allowed at each end of an edge, by family: (from, to)
 EDGE_ENDS = {
@@ -240,6 +241,15 @@ def cross_layer(records, rep):
             ref(where, rec.get("source"), ["source"], "source")
             if rec.get("culture_region") and rec["culture_region"] not in REGION_IDS:
                 rep.error(where, f"culture_region '{rec['culture_region']}' is not in schema/archetypes/regions.json")
+        elif t == "test":
+            for s in rec.get("data_sources", []):
+                ref(where, s, ["source"], "data_sources")
+            for a in rec.get("archetypes", []) or []:
+                ref(where, a, ["archetype"], "archetypes")
+            for i, fi in enumerate(rec.get("findings", [])):
+                ref(where, fi.get("theory"), ["theory"], f"findings[{i}].theory")
+            if rec.get("analysis") and not (ROOT / rec["analysis"]).is_dir():
+                rep.error(where, f"analysis '{rec['analysis']}' is not a folder in this repo")
         elif t == "motif":
             if rec.get("parent"):
                 ref(where, rec["parent"], ["motif"], "parent")

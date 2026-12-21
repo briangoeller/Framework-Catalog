@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/attestation.schema.json",
+  "title": "Attestation",
+  "description": "One dated appearance of a figure in a primary witness. The only record type allowed to set dates.",
+  "type": "object",
+  "required": ["type", "id", "figure", "witness", "language", "confidence", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "attestation" },
+    "id": { "$ref": "common.schema.json#/$defs/attestation_id" },
+    "figure": { "$ref": "common.schema.json#/$defs/figure_id" },
+    "witness": {
+      "type": "object",
+      "required": ["title", "medium"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "medium": { "enum": ["text", "inscription", "iconography", "oral-recording"] },
+        "work_wikidata": { "$ref": "common.schema.json#/$defs/wikidata" }
+      }
+    },
+    "composed": { "description": "When the content was composed (often disputed).", "$ref": "common.schema.json#/$defs/era" },
+    "witnessed": { "description": "Date of the oldest surviving copy or object.", "$ref": "common.schema.json#/$defs/era" },
+    "language": { "$ref": "common.schema.json#/$defs/language" },
+    "locus": { "description": "Passage reference, e.g. stanza or line numbers.", "type": "string" },
+    "excerpt": { "description": "Short quotation in the original.", "type": "string" },
+    "motifs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/motif_code" } },
+    "source": { "description": "Edition or scholarly work cited.", "$ref": "common.schema.json#/$defs/source_id" },
+    "confidence": { "$ref": "common.schema.json#/$defs/confidence" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  },
+  "anyOf": [ { "required": ["composed"] }, { "required": ["witnessed"] } ],
+  "if": { "properties": { "status": { "enum": ["sourced", "reviewed"] } } },
+  "then": { "required": ["source"] }
+}

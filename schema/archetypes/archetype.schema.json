@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/archetype.schema.json",
+  "title": "Archetype",
+  "description": "An abstract, cross-cultural pattern (e.g. the Trickster). Has no culture, region or date of its own; those belong to its figures.",
+  "type": "object",
+  "required": ["type", "id", "label", "kind", "definition", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "archetype" },
+    "id": { "$ref": "common.schema.json#/$defs/archetype_id" },
+    "label": { "description": "English working label.", "type": "string" },
+    "kind": { "enum": ["character", "role", "plot", "motif-cluster", "place", "object"] },
+    "definition": { "description": "Operational definition: which traits make something an instance.", "type": "string" },
+    "diagnostic_traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trait"],
+        "additionalProperties": false,
+        "properties": {
+          "trait": { "type": "string" },
+          "motif": { "$ref": "common.schema.json#/$defs/motif_code" }
+        }
+      }
+    },
+    "framework_refs": { "description": "Names of existing catalog entries (jsonl/) that define or discuss this archetype.", "type": "array", "items": { "type": "string" } },
+    "sources": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/source_id" } },
+    "contested": { "description": "Set when scholars dispute that the category exists at all.", "type": "boolean" },
+    "wikidata": { "$ref": "common.schema.json#/$defs/wikidata" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  },
+  "if": { "properties": { "status": { "enum": ["sourced", "reviewed"] } } },
+  "then": { "required": ["sources"], "properties": { "sources": { "minItems": 1 } } }
+}

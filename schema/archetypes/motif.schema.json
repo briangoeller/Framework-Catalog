@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/motif.schema.json",
+  "title": "Motif or tale type",
+  "description": "Lookup record for a Thompson motif (Motif-Index of Folk-Literature, revised ed. 1955-1958) or an ATU tale type (Uther 2004, FF Communications 284-286).",
+  "type": "object",
+  "required": [
+    "type",
+    "code",
+    "index",
+    "label"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "motif"
+    },
+    "code": {
+      "$ref": "common.schema.json#/$defs/motif_code"
+    },
+    "index": {
+      "enum": [
+        "tmi",
+        "atu"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "parent": {
+      "description": "The next code up, e.g. tmi:S51.1 rolls up to tmi:S50.",
+      "$ref": "common.schema.json#/$defs/motif_code"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "index": {
+            "const": "tmi"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "pattern": "^tmi:"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "code": {
+            "pattern": "^atu:"
+          }
+        }
+      }
+    }
+  ]
+}

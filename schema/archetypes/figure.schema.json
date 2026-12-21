@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/figure.schema.json",
+  "title": "Figure",
+  "description": "A culture-bound instance of one or more archetypes (e.g. Hermes, Loki). Its era should be derived from its attestations where possible.",
+  "type": "object",
+  "required": ["type", "id", "label", "culture", "instance_of", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "figure" },
+    "id": { "$ref": "common.schema.json#/$defs/figure_id" },
+    "label": { "description": "English working label; native names live in name records.", "type": "string" },
+    "culture": { "$ref": "common.schema.json#/$defs/culture" },
+    "language_family": { "description": "Glottolog family code.", "type": "string" },
+    "region": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/place" } },
+    "era": { "$ref": "common.schema.json#/$defs/era" },
+    "instance_of": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["archetype", "confidence", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "archetype": { "$ref": "common.schema.json#/$defs/archetype_id" },
+          "confidence": { "$ref": "common.schema.json#/$defs/confidence" },
+          "status": { "$ref": "common.schema.json#/$defs/status" },
+          "evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence" } }
+        },
+        "$ref": "common.schema.json#/$defs/sourced_status_needs_evidence"
+      }
+    },
+    "wikidata": { "$ref": "common.schema.json#/$defs/wikidata" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  }
+}

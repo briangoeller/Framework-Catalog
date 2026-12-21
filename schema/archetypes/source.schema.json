@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/source.schema.json",
+  "title": "Source",
+  "description": "An edition, translation or scholarly work cited by other records.",
+  "type": "object",
+  "required": ["type", "id", "citation", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "source" },
+    "id": { "$ref": "common.schema.json#/$defs/source_id" },
+    "citation": { "description": "Full citation in author-date style.", "type": "string" },
+    "kind": { "enum": ["primary-edition", "translation", "monograph", "article", "reference-work", "database"] },
+    "year": { "type": "integer" },
+    "doi": { "type": "string" },
+    "url": { "type": "string", "format": "uri" },
+    "wikidata": { "$ref": "common.schema.json#/$defs/wikidata" },
+    "peer_reviewed": { "type": "boolean" },
+    "notes": { "type": "string" }
+  }
+}

@@ -35,9 +35,11 @@ Shared pieces (era, language, place, confidence, status, evidence) are in `commo
 - **Dates are ranges.** An era is `earliest` and `latest` as signed integer years (negative = BCE) plus the `basis` they rest on. An attestation must have a `composed` date, a `witnessed` date (oldest surviving copy), or both.
 - **Index codes** are stored exactly as printed, as strings: `tmi:S51.1` for a Thompson motif, `atu:510A` for an ATU tale type. Attestations list both kinds in one `motifs` field.
 
-Checks that need more than one record, such as resolving ids or confirming that a historical edge runs forward in time, belong in `tools/verify.py` and come in a later change.
+Checks that need more than one record, such as resolving ids or confirming that a historical edge runs forward in time, are in `tools/verify_archetypes.py`. See `tools/README.md`.
 
 ## Example
+
+`examples/invalid-example.jsonl` is a deliberately broken fixture for the checker.
 
 `examples/worked-example.jsonl` holds a Trickster archetype, Hermes, Mercury and Loki, one attestation, one name, a historical edge and a resemblance edge. Its dates and claims are unverified placeholders marked `proposed`.
 

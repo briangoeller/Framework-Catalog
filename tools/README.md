@@ -32,6 +32,22 @@ Output is a printed report. No external dependencies; pure standard library.
 
 Re-run after pass III edits to confirm the bloat is reduced and confidence distribution looks more credible.
 
+## `verify_archetypes.py`
+
+Checks the archetype catalog records defined in `schema/archetypes/`. It is separate from `verify.py` because the record types and rules are different.
+
+- **Schema layer:** validates each record against its JSON Schema. Needs `pip install jsonschema`; without it this layer is skipped with a warning.
+- **Cross-record layer (standard library only):** unique ids, every reference resolves, date ranges run forward, no self-loops or duplicate edges, `framework_refs` name real entries in `jsonl/`, and a historical edge cannot run backwards in time (the source figure's earliest attested date may not be later than the target's latest).
+
+```
+python3 tools/verify_archetypes.py                       # all of jsonl/archetypes/
+python3 tools/verify_archetypes.py schema/archetypes/examples/worked-example.jsonl
+```
+
+Exits 1 on any error, so it can gate CI later. Warnings (such as a historical edge with no dates to check) exit 0. `schema/archetypes/examples/invalid-example.jsonl` is a fixture that should produce 7 errors.
+
+Like `verify.py`, it does not verify facts: a record that passes is consistent, not true.
+
 ## `build_graph.py`
 
 Builds the interactive lineage graph for the static site. Reads `parent_of`, `child_of`, `siblings` and `derived_from` from every JSONL entry (with the manifest override applied, via `build_site.load_entries`) and writes:

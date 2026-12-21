@@ -359,10 +359,21 @@
         `<p class="p-meta">${esc(n.culture.label)}${n.region ? " · " + n.region.map((r) => esc(r.label)).join(", ") : ""}` +
         `${n.era ? "<br>" + esc(era(n.era)) : ""} ${statusTag(n.status)}</p>` +
         (n.notes ? `<p class="note">${esc(n.notes)}</p>` : "") +
+        dispositionBlock(n.disposition) +
         block("Instance of", archs) + block("Attestations", atts) + block("Names", nms) +
         block("Historical links", hist) + block("Resemblances", res) +
         block("Cited by theories", mine.filter((l) => l.family === "theory-claim").map((l) => edgeLine(l, n.id))) +
         `<p class="note"><code>${esc(n.id)}</code></p>`;
+    }
+
+    function dispositionBlock(d) {
+      if (!d) return "";
+      const tend = (d.tendencies || []).map((t) => `<li>When ${esc(t.when)}: ${esc(t.tends_to)}</li>`).join("");
+      return `<h3>Disposition</h3><p>${esc(d.summary)} <span class="tag">${esc(d.bearer)}</span>${statusTag(d.status)}</p>` +
+        (tend ? `<ul>${tend}</ul>` : "") +
+        ((d.traits || []).length ? `<p class="note">Traits: ${d.traits.map(esc).join(", ")}</p>` : "") +
+        ((d.basis || []).length ? `<p class="note">Read from ${d.basis.map(esc).join(", ")}</p>` : "") +
+        (d.notes ? `<p class="note">${esc(d.notes)}</p>` : "");
     }
 
     function renderTheory(t) {

@@ -32,6 +32,34 @@
       }
     },
     "wikidata": { "$ref": "common.schema.json#/$defs/wikidata" },
+    "disposition": {
+      "description": "How the figure characteristically acts: its standing tendencies, in the philosophical sense of a disposition (what it does when certain conditions hold). An interpretation of the sources, not evidence for an archetype; never used to assign instance_of.",
+      "type": "object",
+      "required": ["bearer", "summary", "tendencies", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "bearer": {
+          "description": "What holds the disposition. person = a human or heroic figure; being = a god, spirit or animal agent; group = a pair or set of agents, or a cycle of tales; object, place, age, event = non-agents, whose tendencies are what they do in the story.",
+          "enum": ["person", "being", "group", "object", "place", "age", "event"]
+        },
+        "summary": { "description": "One or two sentences on what the figure is like and does.", "type": "string" },
+        "tendencies": {
+          "description": "Conditional tendencies: when <condition>, tends to <response>.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["when", "tends_to"],
+            "additionalProperties": false,
+            "properties": { "when": { "type": "string" }, "tends_to": { "type": "string" } }
+          }
+        },
+        "traits": { "description": "Short lower-case trait words, reused across figures where they fit so they can be counted.", "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z -]*$" } },
+        "basis": { "description": "Sources the description reads from.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/source_id" } },
+        "status": { "$ref": "common.schema.json#/$defs/status" },
+        "notes": { "type": "string" }
+      }
+    },
     "status": { "$ref": "common.schema.json#/$defs/status" },
     "notes": { "type": "string" }
   }

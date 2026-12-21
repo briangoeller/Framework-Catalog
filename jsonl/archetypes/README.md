@@ -111,6 +111,10 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 
 ## Theories
 
+## Dispositions
+
+Every figure has a `disposition`: a summary of how it characteristically acts, two or three conditional tendencies, and trait words. All 182 were written by Claude from the sources the figure already cites and general knowledge of the myths, so all are `status: proposed` until someone checks them against the texts. The `shared-traits` query in `tools/research_threads.py` counts trait words that recur across archetypes and regions; a shared word shows a shared description, not a demonstrated shared nature.
+
 `theories.jsonl` holds 16 theories about archetypes, from Plato's Forms to Witzel (2012), with 13 intellectual edges between them and 60 claims about the seed archetypes and figures. Each theory's parent is a framework-catalog entry; ten parents that the catalog lacked were added as short entries in `jsonl/batch_46_archetype_theories.jsonl` and `jsonl/batch_47_archetype_theories.jsonl`, all marked `needs_verification`.
 
 | Theory | Catalog parent | Mechanism | Claims about the seeds |

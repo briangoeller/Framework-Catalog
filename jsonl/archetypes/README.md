@@ -75,4 +75,4 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 | Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster; predicts them absent from sub-Saharan Africa and Australia |
 | Vogler | Vogeler's Writer's Journey | prescriptive | Adopts Trickster |
 
-`arch:dying-rising` now has `coined_by: thy:frazer.golden-bough`, so a test of Frazer on that category will be flagged as circular. Jung's Shadow, Anima, Animus, Self and Persona are psychological archetypes with no myth figures, so they are not linked. The explorer does not draw theory edges yet; that comes with the theory queries.
+`arch:dying-rising` now has `coined_by: thy:frazer.golden-bough`, so a test of Frazer on that category will be flagged as circular. Jung's Shadow, Anima, Animus, Self and Persona are psychological archetypes with no myth figures, so they are not linked. The explorer draws theories in purple above the archetypes, and the research report has four theory queries (lineage, evidence base, theory-born categories and prediction tests).

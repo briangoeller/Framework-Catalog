@@ -3,8 +3,9 @@
 
 Reads jsonl/archetypes/*.jsonl and writes:
 
-  docs/data/archetypes.json   archetypes, figures (with their attestations and
-                              names), edges (with cited sources), research threads
+  docs/data/archetypes.json   archetypes, theories, figures (with their
+                              attestations and names), edges (with cited
+                              sources), research threads
   docs/archetypes.html        the explorer page (copied from tools/archetypes/)
   docs/static/archetypes.js   view logic
   docs/static/d3.v7.min.js    vendored D3 (shared with the lineage graph)
@@ -56,9 +57,7 @@ def build(records):
             span=list(span) if span else None,
         ))
 
-    # Theory edges get their own layer in a later step; until then the
-    # explorer shows figure and archetype edges only.
-    edges = [e for e in by_type["edge"] if e["family"] not in ("intellectual", "theory-claim")]
+    edges = [e for e in by_type["edge"]]
     degree = Counter()
     for e in edges:
         degree[e["from"]] += 1
@@ -72,6 +71,7 @@ def build(records):
 
     stats = {
         "archetypes": len(by_type["archetype"]),
+        "theories": len(by_type["theory"]),
         "figures": len(figures),
         "attestations": len(by_type["attestation"]),
         "edges_by_family": dict(Counter(e["family"] for e in edges)),
@@ -80,6 +80,7 @@ def build(records):
     }
     return {
         "archetypes": by_type["archetype"],
+        "theories": cat.theories,
         "figures": figures,
         "edges": edges,
         "sources": sources,

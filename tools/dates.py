@@ -28,6 +28,7 @@ OLD_CIRCA = re.compile(r"\b(?:c|ca)\.\s?(?=\d)|\bcirca\s(?=\d)", re.IGNORECASE)
 # with no as_of date is labelled "current status not checked".
 LIVING_DISCIPLINES = ("governance and compliance", "cybersecurity")
 RECHECK_DAYS = 365
+CHECKED_FIELDS = ("originators", "year", "sources")
 
 
 def parse_as_of(entry):
@@ -113,6 +114,20 @@ def check_entry(entry):
             errors.append(f"as_of '{entry['as_of']}' is not a YYYY-MM-DD date")
         if not entry.get("as_of_sources"):
             errors.append("as_of is set but as_of_sources is empty")
+    # schema/confidence.md: "high" needs a recorded outside source for that field.
+    checked = entry.get("checked_sources") or {}
+    for field in CHECKED_FIELDS:
+        rating = entry.get(f"{field}_confidence")
+        if rating == "high" and not checked.get(field):
+            errors.append(f"{field}_confidence is high but checked_sources has no "
+                          f"source for {field}")
+    for field in sorted(set(checked) - set(CHECKED_FIELDS)):
+        errors.append(f"checked_sources has an unknown field '{field}'")
+    if checked:
+        try:
+            datetime.date.fromisoformat(str(entry.get("checked_on")))
+        except ValueError:
+            errors.append("checked_sources is set but checked_on is not a YYYY-MM-DD date")
     if conf == "low" and not flagged:
         warnings.append("year_confidence is low but needs_verification is false")
     return errors, warnings
@@ -155,6 +170,8 @@ def render_html(entry, value, circa=True):
 
 def status_label(entry):
     status = status_of(entry)
+    if status == "proposed" and (entry.get("checked_sources") or {}).get("year"):
+        return '<span class="date-status date-sourced">founding date checked</span>'
     return f'<span class="date-status date-{status}">{STATUS_LABELS[status]}</span>'
 
 

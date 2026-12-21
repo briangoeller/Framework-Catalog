@@ -12,7 +12,8 @@ Live site: https://briangoeller.github.io/Framework-Catalog/
 │   └── archetypes/   Archetype catalog records
 ├── manifest/     Carry-forward CSVs: authoritative for the seven core fields
 ├── schema/       JSON Schemas; schema/archetypes/ defines the archetype catalog records;
-│                 dates.md sets how uncertain dates are marked
+│                 dates.md sets how uncertain dates are marked;
+│                 confidence.md sets what each rating means
 ├── analysis/     Tests run on outside data, each with its protocol and results
 ├── tools/        Build, check and report scripts, with the site's templates and styles
 └── docs/         The generated site, served by GitHub Pages. Never edit by hand
@@ -38,4 +39,4 @@ Then commit the changed `docs/` files. To change the site's look, edit `tools/te
 
 ## Status
 
-Pass II enrichment is complete. Pass III (fact verification, confidence calibration and cross-discipline lineage) has not started. 47 entries are flagged `needs_verification`.
+Pass II enrichment is complete. Pass III (fact verification, confidence calibration and cross-discipline lineage) is under way. A "high" confidence rating means the field was checked against an outside source; see `schema/confidence.md`. 49 entries are flagged `needs_verification`.

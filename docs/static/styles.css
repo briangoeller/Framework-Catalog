@@ -211,6 +211,7 @@ code { font-family: var(--mono); font-size: 0.85em; }
 .conf-medium { color: var(--conf-medium); }
 .conf-low { color: var(--conf-low); }
 .conf-missing { color: var(--muted); }
+.conf-note { color: var(--muted); font-size: 0.85rem; grid-column: 1 / -1; margin: 0.25rem 0 0; }
 
 /* ---- Date marks (schema/dates.md) ---- */
 .metadata-grid .field p,

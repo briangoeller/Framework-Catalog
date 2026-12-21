@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/common.schema.json",
+  "title": "Shared definitions for archetype records",
+  "$defs": {
+    "archetype_id": { "type": "string", "pattern": "^arch:[a-z0-9][a-z0-9._-]*$" },
+    "figure_id": { "type": "string", "pattern": "^fig:[a-z0-9][a-z0-9._-]*$" },
+    "attestation_id": { "type": "string", "pattern": "^att:[a-z0-9][a-z0-9._-]*$" },
+    "name_id": { "type": "string", "pattern": "^name:[a-z0-9][a-z0-9._-]*$" },
+    "edge_id": { "type": "string", "pattern": "^edge:[a-z0-9][a-z0-9._-]*$" },
+    "source_id": { "type": "string", "pattern": "^src:[a-z0-9][a-z0-9._-]*$" },
+    "motif_code": {
+      "description": "A Thompson motif (tmi:) or ATU tale type (atu:), stored exactly as printed, e.g. tmi:S51.1 or atu:510A.",
+      "type": "string",
+      "pattern": "^(tmi:[A-Z][0-9]+(\\.[0-9]+)*|atu:[0-9]+[A-Z]?\\**)$"
+    },
+    "node_id": {
+      "description": "Anything an edge can connect: an archetype or a figure.",
+      "anyOf": [ { "$ref": "#/$defs/archetype_id" }, { "$ref": "#/$defs/figure_id" } ]
+    },
+    "wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
+    "confidence": {
+      "description": "high = scholarly consensus, cited. medium = argued in peer-reviewed work, contested. low = single source or Claude-proposed. speculative = a research lead only.",
+      "enum": ["high", "medium", "low", "speculative"]
+    },
+    "status": {
+      "description": "proposed = not yet sourced (all Claude guesses start here). sourced = at least one evidence entry cites a source. reviewed = a person has checked it.",
+      "enum": ["proposed", "sourced", "reviewed"]
+    },
+    "era": {
+      "description": "A date range in signed integer years (negative = BCE, no year zero assumed). A point date has earliest == latest.",
+      "type": "object",
+      "required": ["earliest", "latest", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "earliest": { "type": "integer" },
+        "latest": { "type": "integer" },
+        "basis": { "enum": ["attestation", "archaeology", "linguistic-reconstruction", "scholarly-estimate"] },
+        "periodo": { "description": "PeriodO period id for a named period, optional.", "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [ { "required": ["iso639_3"] }, { "required": ["glottocode"] }, { "required": ["label"] } ],
+      "properties": {
+        "label": { "type": "string" },
+        "iso639_3": { "type": "string", "pattern": "^[a-z]{3}$" },
+        "glottocode": { "type": "string", "pattern": "^[a-z0-9]{4}[0-9]{4}$" },
+        "script": { "type": "string" }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["label", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "geonames": { "type": "string", "pattern": "^[0-9]+$" },
+        "pleiades": { "type": "string", "pattern": "^[0-9]+$" },
+        "role": { "enum": ["origin", "cult-center", "spread"] }
+      }
+    },
+    "culture": {
+      "type": "object",
+      "required": ["label", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "wikidata": { "$ref": "#/$defs/wikidata" },
+        "scope": { "enum": ["people", "religion", "literary-tradition"] }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/source_id" },
+        "attestations": { "type": "array", "items": { "$ref": "#/$defs/attestation_id" } },
+        "locus": { "description": "Page or passage in the source.", "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "sourced_status_needs_evidence": {
+      "description": "Anything above 'proposed' must cite at least one source.",
+      "if": { "properties": { "status": { "enum": ["sourced", "reviewed"] } }, "required": ["status"] },
+      "then": { "required": ["evidence"], "properties": { "evidence": { "minItems": 1 } } }
+    }
+  }
+}

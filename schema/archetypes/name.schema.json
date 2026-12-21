@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/name.schema.json",
+  "title": "Name",
+  "description": "One native-language name of a figure with structured etymology. Shared reconstructed roots are evidence for cognate-name edges; sound-alike names without a root are resemblance only.",
+  "type": "object",
+  "required": ["type", "id", "figure", "form", "language", "name_type", "etymology_status", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "name" },
+    "id": { "$ref": "common.schema.json#/$defs/name_id" },
+    "figure": { "$ref": "common.schema.json#/$defs/figure_id" },
+    "form": { "description": "Name in its original script.", "type": "string" },
+    "transliteration": { "type": "string" },
+    "ipa": { "type": "string" },
+    "language": { "$ref": "common.schema.json#/$defs/language" },
+    "name_type": { "enum": ["primary", "epithet", "kenning", "later-form", "loan"] },
+    "gloss": { "description": "Literal meaning, if known.", "type": "string" },
+    "etymology": {
+      "description": "Ordered chain of steps from this form back toward its root.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["form", "language", "relation", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "form": { "type": "string" },
+          "language": { "$ref": "common.schema.json#/$defs/language" },
+          "relation": { "enum": ["inherited-from", "borrowed-from", "calque-of", "folk-etymology"] },
+          "source": { "$ref": "common.schema.json#/$defs/source_id" },
+          "confidence": { "$ref": "common.schema.json#/$defs/confidence" }
+        }
+      }
+    },
+    "root": {
+      "type": "object",
+      "required": ["form", "proto_language"],
+      "additionalProperties": false,
+      "properties": {
+        "form": { "description": "Reconstructed forms keep the asterisk, e.g. *h2ews-.", "type": "string" },
+        "proto_language": { "type": "string" },
+        "meaning": { "type": "string" },
+        "source": { "$ref": "common.schema.json#/$defs/source_id" }
+      }
+    },
+    "etymology_status": { "enum": ["established", "disputed", "unknown"] },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  }
+}

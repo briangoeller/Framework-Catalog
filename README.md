@@ -8,6 +8,7 @@ A cross-disciplinary catalog of frameworks, tools, practices, and techniques acr
 .
 ├── jsonl/        Pass II enriched entries — production source of truth for content
 ├── manifest/     Carry-forward CSVs — authoritative for the seven core fields
+├── schema/       JSON Schemas; schema/archetypes/ defines the archetype catalog records
 └── docs/         Methodology and architectural decisions
 ```
 

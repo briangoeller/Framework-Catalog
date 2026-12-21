@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/edge.schema.json",
+  "title": "Edge",
+  "description": "A typed, evidence-backed claim connecting two figures or archetypes. Historical and resemblance families are never mixed in one score or one line style.",
+  "type": "object",
+  "required": ["type", "id", "from", "to", "family", "relation", "directed", "confidence", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "edge" },
+    "id": { "$ref": "common.schema.json#/$defs/edge_id" },
+    "from": { "$ref": "common.schema.json#/$defs/node_id" },
+    "to": { "$ref": "common.schema.json#/$defs/node_id" },
+    "family": { "enum": ["historical", "resemblance", "classification"] },
+    "relation": { "type": "string" },
+    "directed": { "type": "boolean" },
+    "evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence" } },
+    "counter_evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence" } },
+    "confidence": { "$ref": "common.schema.json#/$defs/confidence" },
+    "method": { "enum": ["manual", "motif-overlap", "embedding-similarity", "phonetic"] },
+    "score": { "description": "Computed similarity, resemblance edges only.", "type": "number", "minimum": 0, "maximum": 1 },
+    "shared_motifs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/motif_code" } },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    { "$ref": "common.schema.json#/$defs/sourced_status_needs_evidence" },
+    {
+      "if": { "properties": { "family": { "const": "historical" } } },
+      "then": {
+        "description": "Historical edges run from the earlier figure to the later one and carry no similarity score.",
+        "properties": {
+          "relation": { "enum": ["derived-from", "borrowed-from", "syncretized-with", "literary-reception", "cognate-name"] },
+          "directed": { "const": true },
+          "from": { "$ref": "common.schema.json#/$defs/figure_id" },
+          "to": { "$ref": "common.schema.json#/$defs/figure_id" }
+        },
+        "not": { "required": ["score"] }
+      }
+    },
+    {
+      "if": { "properties": { "family": { "const": "resemblance" } } },
+      "then": {
+        "properties": {
+          "relation": { "enum": ["shares-motif", "structural-parallel", "functional-analogue", "name-similarity"] },
+          "directed": { "const": false }
+        },
+        "required": ["method"]
+      }
+    },
+    {
+      "if": { "properties": { "relation": { "const": "shares-motif" } } },
+      "then": { "required": ["shared_motifs"], "properties": { "shared_motifs": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "relation": { "const": "name-similarity" } } },
+      "then": { "properties": { "confidence": { "enum": ["low", "speculative"] } } }
+    },
+    {
+      "if": { "properties": { "family": { "const": "classification" } } },
+      "then": {
+        "properties": {
+          "relation": { "enum": ["instance-of", "sub-archetype-of"] },
+          "directed": { "const": true },
+          "to": { "$ref": "common.schema.json#/$defs/archetype_id" }
+        }
+      }
+    }
+  ]
+}

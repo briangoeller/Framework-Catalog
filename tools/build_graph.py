@@ -39,6 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_site import load_entries  # noqa: E402
+from dates import display_text  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "tools" / "graph"
@@ -142,7 +143,7 @@ def build_graph(entries):
             "discipline": e.get("origin_discipline", ""),
             "type": e.get("type", ""),
             "band": e.get("rigor_band", ""),
-            "year": e.get("year_or_decade", ""),
+            "year": display_text(e.get("year_or_decade", "")),
             "summary": e.get("one_line_summary", ""),
             "needs_verification": e.get("needs_verification") in (True, "true", "True"),
             "degree": degree[e["name"]],

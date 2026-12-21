@@ -211,3 +211,34 @@ code { font-family: var(--mono); font-size: 0.85em; }
 .conf-medium { color: var(--conf-medium); }
 .conf-low { color: var(--conf-low); }
 .conf-missing { color: var(--muted); }
+
+/* ---- Date marks (schema/dates.md) ---- */
+.metadata-grid .field p { position: relative; }
+.date-mark {
+  border-bottom: 2px dotted var(--flag);
+  cursor: help;
+}
+.date-reason {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin-top: 1.8em;
+  padding: 0.5rem 0.7rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  border-radius: 3px;
+}
+.date-mark:hover .date-reason,
+.date-mark:focus .date-reason { display: block; }
+.date-status {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.date-sourced, .date-reviewed { color: var(--conf-high); }

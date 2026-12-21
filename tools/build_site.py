@@ -34,6 +34,9 @@ import unicodedata
 from pathlib import Path
 from collections import Counter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dates  # noqa: E402
+
 CARRY_FORWARD_FIELDS = [
     "name", "aliases", "type", "origin_discipline",
     "rigor_band", "band_notes", "one_line_summary",
@@ -191,11 +194,11 @@ def render_entry_page(entry, slug_lookup, template):
   </div>
   <div class="field">
     <h3>Year / Decade</h3>
-    <p>{esc(entry.get("year_or_decade", "—"))} {confidence_badge(entry.get("year_confidence"))}</p>
+    <p>{dates.render_html(entry, entry.get("year_or_decade", "—"))} {confidence_badge(entry.get("year_confidence"))} {dates.status_label(entry)}</p>
   </div>
   <div class="field">
     <h3>Primary sources</h3>
-    <p>{semicolon_list(entry.get("primary_sources", ""))} {confidence_badge(entry.get("sources_confidence"))}</p>
+    <p>{semicolon_list(entry.get("primary_sources", ""), lambda s: dates.render_html(entry, s, circa=False))} {confidence_badge(entry.get("sources_confidence"))}</p>
   </div>
   {('<div class="field"><h3>Band notes</h3><p>' + esc(entry.get("band_notes", "")) + "</p></div>") if entry.get("band_notes") else ""}
 </section>
@@ -351,6 +354,11 @@ def build():
         sys.exit("Build stopped, docs/ not touched. Missing: "
                  + ", ".join(str(p.relative_to(REPO_ROOT)) for p in missing))
     base_template = load_template("base.html")
+
+    date_errors, _ = dates.check_all(entries)
+    if date_errors:
+        sys.exit("Build stopped, docs/ not touched. Date rules broken "
+                 "(see schema/dates.md):\n  " + "\n  ".join(date_errors))
 
     # Clean output dir
     if OUTPUT_DIR.exists():

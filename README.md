@@ -11,7 +11,8 @@ Live site: https://briangoeller.github.io/Framework-Catalog/
 ├── jsonl/        Enriched entries: the source of truth for content
 │   └── archetypes/   Archetype catalog records
 ├── manifest/     Carry-forward CSVs: authoritative for the seven core fields
-├── schema/       JSON Schemas; schema/archetypes/ defines the archetype catalog records
+├── schema/       JSON Schemas; schema/archetypes/ defines the archetype catalog records;
+│                 dates.md sets how uncertain dates are marked
 ├── analysis/     Tests run on outside data, each with its protocol and results
 ├── tools/        Build, check and report scripts, with the site's templates and styles
 └── docs/         The generated site, served by GitHub Pages. Never edit by hand

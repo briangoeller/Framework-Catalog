@@ -12,6 +12,14 @@ python3 tools/build_site.py && python3 tools/build_graph.py && python3 tools/bui
 
 It deletes and recreates `docs/`, so always run the other two after it. If a template or static file is missing, it stops before deleting anything.
 
+## `dates.py`
+
+Checks the date marks and date fields against the rules in `schema/dates.md`: every doubtful or disputed date has a reason, and confidence ratings agree with the marks. `build_site.py` runs the same checks and stops before changing `docs/` if any fail.
+
+```
+python3 tools/dates.py
+```
+
 ## `verify.py`
 
 Tier 1 mechanical scanner. Checks JSON validity, schema completeness, field-length sanity, confidence-flag distribution, AI-tone markers, primary-sources format, and repeated phrasing across entries.

@@ -19,6 +19,7 @@ Run tools/verify_archetypes.py first: this script assumes valid records.
 Standard library only.
 """
 
+import hashlib
 import json
 import shutil
 import sys
@@ -121,10 +122,20 @@ def main():
     data = build(research_threads.load(paths))
     (OUT_DIR / "data").mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "static").mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "data" / "archetypes.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    shutil.copy(SRC_DIR / "archetypes.html", OUT_DIR / "archetypes.html")
-    shutil.copy(SRC_DIR / "archetypes.js", OUT_DIR / "static" / "archetypes.js")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    (OUT_DIR / "data" / "archetypes.json").write_text(payload, encoding="utf-8")
+    script = (SRC_DIR / "archetypes.js").read_text(encoding="utf-8")
+    (OUT_DIR / "static" / "archetypes.js").write_text(script, encoding="utf-8")
+    # GitHub Pages lets browsers cache files for ten minutes, so after a deploy
+    # a browser could pair the new page with the old script. Stamping the
+    # script URL with a hash of the script and data makes every build fetch
+    # fresh copies; the script passes the stamp on to its data request.
+    version = hashlib.sha256((script + payload).encode("utf-8")).hexdigest()[:10]
+    page = (SRC_DIR / "archetypes.html").read_text(encoding="utf-8")
+    stamped = page.replace('src="static/archetypes.js"', f'src="static/archetypes.js?v={version}"')
+    if stamped == page:
+        raise SystemExit("archetypes.html no longer loads static/archetypes.js; cannot add the version stamp")
+    (OUT_DIR / "archetypes.html").write_text(stamped, encoding="utf-8")
     shutil.copy(REPO_ROOT / "tools" / "graph" / "d3.v7.min.js", OUT_DIR / "static" / "d3.v7.min.js")
     s = data["stats"]
     print(f"Archetypes: {s['archetypes']} archetypes, {s['figures']} figures, "

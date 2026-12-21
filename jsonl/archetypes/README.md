@@ -25,7 +25,24 @@ Added so the seeds cover both the six early civilizations (the "cradles") and th
 
 Three figures are reconstructions from comparative linguistics (Proto-Indo-European *Dyēus, *Trito and the divine twins). Their era basis is `linguistic-reconstruction`, and the date and homeland are both debated.
 
-`archetypes.jsonl` holds the eleven archetype records, `sources.jsonl` the 58 cited works, and `motifs.jsonl` the motif lookup.
+## Third set: Tier 1 candidates
+
+Chosen from the candidate list because each one either has a published phylogenetic or distribution study to test against, or tests a theory already in the data.
+
+| File | Archetype | Figures | Why it was chosen |
+| --- | --- | --- | --- |
+| `hero.jsonl` | Hero (biography pattern) | Oedipus, Theseus, Romulus, Moses, Arthur, Sigurd, Nyikang, Watu Gunung | Raglan's 22-point scale lets instances be scored; the category is coined by Rank and Raglan, so tests of their theory on it are flagged circular |
+| `earth-diver.jsonl` | Earth-diver | Emusha, Erlik's dive, Evenk diver, Sky Woman, Water Beetle | A motif with a published Eurasia-to-America distribution study (d'Huy) |
+| `magic-flight.jsonl` | Magic flight | Izanagi, Medea, The Water Nixie, North-west Coast obstacle flight | Same plot across Eurasia and America |
+| `orpheus.jsonl` | Orpheus | Orpheus, North American Orpheus tales, plus Izanagi and Quetzalcoatl | Hultkrantz's continent-wide study of a single plot |
+| `cosmic-hunt.jsonl` | Cosmic hunt | Callisto, the bear and seven hunters, Chukchi hunter, Berber hunt | d'Huy's phylogenetic reconstruction to the Palaeolithic |
+| `origin-of-death.jsonl` | Origin of death | Zulu chameleon, Khoekhoe moon's message, Old Man (Blackfoot), the Fall | African "failed message" against other origin-of-death stories |
+| `smith-god.jsonl` | Smith god | Hephaestus, Ptah, Kothar-wa-Khasis, Ogun, Ilmarinen, Weland | Spread that should track metallurgy, a testable dating anchor |
+| `primordial-giant.jsonl` | Primordial giant | Ymir, Purusha, Pangu, Tiamat | Witzel and Lincoln read it as Laurasian or Indo-European |
+| `smith-devil.jsonl` | Smith and the Devil (ATU 330) | reconstructed ancestor, Gambling Hansel | da Silva and Tehrani's phylogenetic dating to the Bronze Age |
+| `end-of-world.jsonl` | End of the world | Ragnarök, Revelation, the Five Suns, Pralaya | Witzel predicts it absent from Gondwana mythologies |
+
+`archetypes.jsonl` holds the twenty-one archetype records, `sources.jsonl` the 97 cited works, and `motifs.jsonl` the motif lookup.
 
 ## Coverage of first cultures
 
@@ -64,15 +81,15 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 | Plato's Forms | Theory of Forms | none | Jung borrows the term |
 | Neoplatonic and Hermetic *archetypos* | Neo-Platonic Emanation | none | Jung borrows the term |
 | Bastian's elementary ideas | Elementargedanken | inherited-psyche | Influences Jung and Campbell |
-| Frazer | The Golden Bough | ritual-origin | Coins Dying-and-rising; cites Adonis, Osiris, Dumuzi |
-| Rank and Raglan | Rank-Raglan Hero Pattern | ritual-origin | None yet: needs a Hero archetype |
-| Jung | Jungian Archetypes | inherited-psyche | Adopts Great Mother and Trickster; cites Hermes |
+| Frazer | The Golden Bough | ritual-origin | Coins Dying-and-rising; cites Adonis, Osiris, Dumuzi, and two African origin-of-death stories |
+| Rank and Raglan | Rank-Raglan Hero Pattern | ritual-origin | Coins Hero; cites eight heroes with their Raglan scores |
+| Jung | Jungian Archetypes | inherited-psyche | Adopts Great Mother, Trickster and Hero; cites Hermes |
 | Propp | Morphology of the Folktale | structural | Critiqued by Lévi-Strauss |
-| Campbell | Hero's Journey | inherited-psyche | Builds on Jung and Bastian |
+| Campbell | Hero's Journey | inherited-psyche | Builds on Jung and Bastian; adopts Hero and predicts it in every region |
 | Neumann | Jungian Archetypes | inherited-psyche | Redefines Great Mother |
 | Lévi-Strauss | Structural Anthropology | structural | Adopts Trickster |
 | Dumézil | Trifunctional Hypothesis | common-descent | Adopts Divine twins; cites the Ashvins |
-| Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster; predicts them absent from sub-Saharan Africa and Australia |
+| Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster, Primordial giant, End of the world; predicts them absent from sub-Saharan Africa and Australia |
 | Vogler | Vogeler's Writer's Journey | prescriptive | Adopts Trickster |
 
 `arch:dying-rising` now has `coined_by: thy:frazer.golden-bough`, so a test of Frazer on that category will be flagged as circular. Jung's Shadow, Anima, Animus, Self and Persona are psychological archetypes with no myth figures, so they are not linked. The explorer draws theories in purple above the archetypes, and the research report has four theory queries (lineage, evidence base, theory-born categories and prediction tests).

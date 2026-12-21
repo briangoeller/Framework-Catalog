@@ -1,2 +1,12 @@
 {"type": "motif", "code": "tmi:A1415", "index": "tmi", "label": "Theft of fire", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
 {"type": "motif", "code": "atu:510A", "index": "atu", "label": "Cinderella", "edition": "Uther 2004", "status": "sourced"}
+{"type": "motif", "code": "tmi:A812", "index": "tmi", "label": "Earth Diver", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:D672", "index": "tmi", "label": "Obstacle flight", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:F81.1", "index": "tmi", "label": "Orpheus: journey to the land of the dead to bring back a person", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:C331", "index": "tmi", "label": "Tabu: looking back", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:A1335", "index": "tmi", "label": "Origin of death", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:A642", "index": "tmi", "label": "Universe from the body of a slain giant", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:A1000", "index": "tmi", "label": "World calamities", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A142", "index": "tmi", "label": "Smith of the gods", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "atu:313", "index": "atu", "label": "The Magic Flight", "edition": "Uther 2004", "status": "proposed"}
+{"type": "motif", "code": "atu:330", "index": "atu", "label": "The Smith and the Devil", "edition": "Uther 2004", "status": "sourced"}

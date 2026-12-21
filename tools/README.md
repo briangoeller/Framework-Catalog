@@ -14,7 +14,7 @@ It deletes and recreates `docs/`, so always run the other two after it. If a tem
 
 ## `dates.py`
 
-Checks the date marks and date fields against the rules in `schema/dates.md`: every doubtful or disputed date has a reason, and confidence ratings agree with the marks. `build_site.py` runs the same checks and stops before changing `docs/` if any fail.
+Checks the date marks and date fields against the rules in `schema/dates.md`: every doubtful or disputed date has a reason, and confidence ratings agree with the marks. It also enforces `schema/confidence.md`: a "high" rating needs a recorded source. `build_site.py` runs the same checks and stops before changing `docs/` if any fail.
 
 ```
 python3 tools/dates.py

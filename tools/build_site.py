@@ -123,6 +123,10 @@ def esc(s):
     return html.escape(str(s or ""), quote=True)
 
 
+CONFIDENCE_NOTE = ("High: checked against an outside source. Medium: not yet checked, or only "
+                   "partly confirmed. Low: doubtful.")
+
+
 def confidence_badge(level):
     """Render a small confidence indicator. CSS handles the visual treatment."""
     level = (level or "").lower()
@@ -200,6 +204,7 @@ def render_entry_page(entry, slug_lookup, template):
     <h3>Primary sources</h3>
     <p>{semicolon_list(entry.get("primary_sources", ""), lambda s: dates.render_html(entry, s, circa=False))} {confidence_badge(entry.get("sources_confidence"))}</p>
   </div>
+  <p class="conf-note">{CONFIDENCE_NOTE}</p>
   {('<div class="field"><h3>Band notes</h3><p>' + esc(entry.get("band_notes", "")) + "</p></div>") if entry.get("band_notes") else ""}
 </section>
 
@@ -305,6 +310,7 @@ def render_index_page(entries, template):
         <option value="medium">medium+</option><option value="low">low+</option>
       </select>
     </label>
+    <p class="conf-note">{CONFIDENCE_NOTE}</p>
   </fieldset>
 
   <fieldset class="verify-filter">

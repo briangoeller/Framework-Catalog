@@ -1,25 +1,40 @@
 # Framework Catalog
 
-A cross-disciplinary catalog of frameworks, tools, practices, and techniques across 23 disciplines. The current corpus is v4.2 (747 entries: 556 carried forward from v4 + 191 added in Manifest II).
+A cross-disciplinary catalog of frameworks, tools, practices, and techniques: 757 entries across 33 disciplines. 747 come from the v4.2 manifest (556 from v4 and 191 from Manifest II), and 10 are archetype-theory entries added in December 2026. A separate archetype catalog lives in `jsonl/archetypes/`.
+
+Live site: https://briangoeller.github.io/Framework-Catalog/
 
 ## Repository layout
 
 ```
 .
-├── jsonl/        Pass II enriched entries — production source of truth for content
-├── manifest/     Carry-forward CSVs — authoritative for the seven core fields
+├── jsonl/        Enriched entries: the source of truth for content
+│   └── archetypes/   Archetype catalog records
+├── manifest/     Carry-forward CSVs: authoritative for the seven core fields
 ├── schema/       JSON Schemas; schema/archetypes/ defines the archetype catalog records
-└── docs/         Methodology and architectural decisions
+├── analysis/     Tests run on outside data, each with its protocol and results
+├── tools/        Build, check and report scripts, with the site's templates and styles
+└── docs/         The generated site, served by GitHub Pages. Never edit by hand
 ```
 
 ## Source of truth
 
-Per `docs/backend_build_commitments.md`:
+- **JSONL files** are the source of truth for enriched entry content.
+- **The manifest CSV** is authoritative for the seven carry-forward fields: `name`, `aliases`, `type`, `origin_discipline`, `rigor_band`, `band_notes`, `one_line_summary`. The build applies this override. The 10 archetype-theory entries (`batch_46` and `batch_47`) are not in the manifest, so their JSONL supplies all fields.
+- **`docs/`** is generated from these files and can be rebuilt at any time.
 
-- **JSONL files** are the production source of truth for enriched entry content.
-- **The manifest CSV** is authoritative for the seven carry-forward fields: `name`, `aliases`, `type`, `origin_discipline`, `rigor_band`, `band_notes`, `one_line_summary`. Ingestion applies this override.
-- **SQLite** (built downstream from JSONL) is a derived artifact, not a primary store. It can be rebuilt from these files at any time.
+## Rebuild the site
+
+Run all three, in this order, from the repository root. `build_site.py` deletes and recreates `docs/`, so the other two must follow it.
+
+```
+python3 tools/build_site.py
+python3 tools/build_graph.py
+python3 tools/build_archetypes.py
+```
+
+Then commit the changed `docs/` files. To change the site's look, edit `tools/templates/base.html` or `tools/static/`, not `docs/`. See `tools/README.md` for each script.
 
 ## Status
 
-Pass II enrichment complete across 44 batches. Pass III is anticipated but not yet scoped. The backend build (schema, ingestion, alpha reader) is the next planned phase — see `docs/backend_build_commitments.md` for the schema decisions already committed.
+Pass II enrichment is complete. Pass III (fact verification, confidence calibration and cross-discipline lineage) has not started. 47 entries are flagged `needs_verification`.

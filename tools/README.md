@@ -1,6 +1,16 @@
 # Tools
 
-Scripts that operate on the catalog data. None of these are part of the build itself — they're audit and verification utilities.
+Scripts that build the site and check the catalog data.
+
+## `build_site.py`
+
+Builds the index and entry pages in `docs/` from the JSONL and the manifest. Uses the page template in `tools/templates/` and the stylesheet and filter script in `tools/static/`. Standard library only.
+
+```
+python3 tools/build_site.py && python3 tools/build_graph.py && python3 tools/build_archetypes.py
+```
+
+It deletes and recreates `docs/`, so always run the other two after it. If a template or static file is missing, it stops before deleting anything.
 
 ## `verify.py`
 

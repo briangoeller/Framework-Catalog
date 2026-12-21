@@ -243,3 +243,10 @@ code { font-family: var(--mono); font-size: 0.85em; }
   white-space: nowrap;
 }
 .date-sourced, .date-reviewed { color: var(--conf-high); }
+
+.as-of {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}

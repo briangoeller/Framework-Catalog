@@ -6,6 +6,7 @@
 build_site.py runs the same checks before it touches docs/. Standard library only.
 """
 
+import datetime
 import html
 import re
 import sys
@@ -21,6 +22,26 @@ DOUBTFUL = re.compile(r"~?\d+s?" + _ERA + r"\?")
 DISPUTED = re.compile(r"~?\d+s?" + _ERA + r" or ~?\d+s?" + _ERA)
 MARK_FIELDS = ("year_or_decade", "primary_sources", "originators", "extended_summary")
 OLD_CIRCA = re.compile(r"\b(?:c|ca)\.\s?(?=\d)|\bcirca\s(?=\d)", re.IGNORECASE)
+
+
+# Disciplines made up mostly of rules and standards that change. An entry here
+# with no as_of date is labelled "current status not checked".
+LIVING_DISCIPLINES = ("governance and compliance", "cybersecurity")
+RECHECK_DAYS = 365
+
+
+def parse_as_of(entry):
+    return datetime.date.fromisoformat(str(entry["as_of"]))
+
+
+def as_of_label(entry):
+    """Public label. States the date only, so a rebuild never changes the page."""
+    if entry.get("as_of"):
+        day = parse_as_of(entry)
+        return (f'<p class="as-of">Accurate as of {day.day} {day:%B %Y}</p>')
+    if entry.get("origin_discipline") in LIVING_DISCIPLINES:
+        return '<p class="as-of">Current status not checked</p>'
+    return ""
 
 
 def status_of(entry):
@@ -84,6 +105,14 @@ def check_entry(entry):
             errors.append(f"date_status is {status} but date_sources is empty")
         if any(m.endswith("?") for m in marks):
             errors.append(f"date_status is {status} but a date is still marked '?'")
+    if entry.get("as_of"):
+        try:
+            if parse_as_of(entry) > datetime.date.today() + datetime.timedelta(days=1):
+                errors.append("as_of is in the future")
+        except ValueError:
+            errors.append(f"as_of '{entry['as_of']}' is not a YYYY-MM-DD date")
+        if not entry.get("as_of_sources"):
+            errors.append("as_of is set but as_of_sources is empty")
     if conf == "low" and not flagged:
         warnings.append("year_confidence is low but needs_verification is false")
     return errors, warnings
@@ -141,4 +170,12 @@ if __name__ == "__main__":
     print(f"{len(entries)} entries: "
           + ", ".join(f"{n} {s}" for s, n in counts.items())
           + f". Errors: {len(errs)}. Warnings: {len(warns)}.")
+    living = [e for e in entries if e.get("as_of")
+              or e.get("origin_discipline") in LIVING_DISCIPLINES]
+    due = [e["name"] for e in living if e.get("as_of") and not errs
+           and (datetime.date.today() - parse_as_of(e)).days > RECHECK_DAYS]
+    print(f"Current status: {sum(bool(e.get('as_of')) for e in living)} of "
+          f"{len(living)} checked. Due for a recheck: {len(due)}.")
+    for name in due:
+        print("  recheck " + name)
     sys.exit(1 if errs else 0)

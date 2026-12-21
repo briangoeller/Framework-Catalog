@@ -10,3 +10,20 @@
 {"type": "motif", "code": "tmi:A142", "index": "tmi", "label": "Smith of the gods", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
 {"type": "motif", "code": "atu:313", "index": "atu", "label": "The Magic Flight", "edition": "Uther 2004", "status": "proposed"}
 {"type": "motif", "code": "atu:330", "index": "atu", "label": "The Smith and the Devil", "edition": "Uther 2004", "status": "sourced"}
+{"type": "motif", "code": "tmi:S301", "index": "tmi", "label": "Children abandoned (exposed)", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:S331", "index": "tmi", "label": "Exposure of child in boat (floating chest)", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A220", "index": "tmi", "label": "Sun-god", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A284", "index": "tmi", "label": "God of thunder", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A310", "index": "tmi", "label": "God of the world of the dead", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A311", "index": "tmi", "label": "Conductor of the dead", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:F1", "index": "tmi", "label": "Journey to otherworld as dream or vision", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:F81", "index": "tmi", "label": "Descent to lower world of dead", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:F15", "index": "tmi", "label": "Visit to star-world", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A515", "index": "tmi", "label": "Pair of culture heroes", "edition": "Thompson, revised ed. 1955-1958", "status": "sourced"}
+{"type": "motif", "code": "tmi:A751", "index": "tmi", "label": "Man in the moon", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:D361.1", "index": "tmi", "label": "Swan maiden", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:A641", "index": "tmi", "label": "Cosmic egg", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:A625.2", "index": "tmi", "label": "Raising of the sky", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "tmi:T510", "index": "tmi", "label": "Miraculous conception", "edition": "Thompson, revised ed. 1955-1958", "status": "proposed"}
+{"type": "motif", "code": "atu:400", "index": "atu", "label": "The Man on a Quest for His Lost Wife", "edition": "Uther 2004", "status": "proposed"}
+{"type": "motif", "code": "atu:425", "index": "atu", "label": "The Search for the Lost Husband", "edition": "Uther 2004", "status": "proposed"}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archetype explorer — Framework Catalog</title>
+  <link rel="stylesheet" href="static/styles.css" />
+  <style>
+    /* Archetype explorer. Same palette and layout as the lineage graph:
+       historical links solid blue, resemblance dashed orange, membership grey. */
+    .viz-root {
+      color-scheme: light;
+      --surface-1: #fdfdfb;
+      --surface-2: #f4f2ed;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6a6a6a;
+      --line: #d8d4cc;
+      --node: #5c5c5c;
+      --arch: #1a1a1a;
+      --edge-historical: #257de0;
+      --edge-resemblance: #f47230;
+      --edge-member: #b9b4aa;
+      --flag: #b8542a;
+      --focus: #1a1a1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:where(:not([data-theme="light"])) .viz-root {
+        color-scheme: dark;
+        --surface-1: #191919;
+        --surface-2: #232323;
+        --text-primary: #efefef;
+        --text-secondary: #9c9c9c;
+        --line: #3a3a3a;
+        --node: #b5b5b5;
+        --arch: #efefef;
+        --edge-historical: #338ced;
+        --edge-resemblance: #e76624;
+        --edge-member: #4a4a4a;
+        --flag: #e07a4a;
+        --focus: #ffffff;
+      }
+    }
+    html, body { height: 100%; }
+    body.graph-page { margin: 0; overflow: hidden; }
+    .viz-root {
+      display: grid; grid-template-columns: 1fr 380px; grid-template-rows: auto auto 1fr;
+      height: 100vh; background: var(--surface-1); color: var(--text-primary); font-family: var(--sans);
+    }
+    .g-header { grid-column: 1 / -1; padding: 0.8rem 1.2rem 0.3rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .g-header h1 { font-size: 1.3rem; margin: 0; }
+    .g-header a { color: var(--text-secondary); font-size: 0.9rem; }
+    .g-stats { color: var(--text-secondary); font-size: 0.85rem; }
+    .g-controls {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; align-items: center;
+      padding: 0.5rem 1.2rem; border-bottom: 1px solid var(--line); font-size: 0.85rem;
+    }
+    .g-controls select { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-1); color: var(--text-primary); }
+    .g-controls label { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .seg button { font: inherit; border: none; background: var(--surface-1); color: var(--text-primary); padding: 0.2rem 0.6rem; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+    .swatch { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; }
+    .sw-historical { border-color: var(--edge-historical); }
+    .sw-resemblance { border-color: var(--edge-resemblance); border-top-style: dashed; }
+    .sw-member { border-color: var(--edge-member); border-top-width: 1px; }
+    #graph { grid-column: 1; grid-row: 3; position: relative; overflow: hidden; }
+    #graph svg { width: 100%; height: 100%; display: block; cursor: grab; }
+    #graph svg:active { cursor: grabbing; }
+    .edge { fill: none; }
+    .edge.historical { stroke: var(--edge-historical); }
+    .edge.resemblance { stroke: var(--edge-resemblance); stroke-dasharray: 6 4; }
+    .edge.member { stroke: var(--edge-member); stroke-width: 1; }
+    .edge.proposed { stroke-opacity: 0.4; }
+    .time-mode .edge.member { stroke-opacity: 0.3; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+    .node { cursor: pointer; }
+    .node circle { fill: var(--node); stroke: var(--surface-1); stroke-width: 1.5; }
+    .node.proposed circle { fill: var(--surface-1); stroke: var(--node); stroke-width: 1.5; }
+    .node.archetype rect { fill: var(--surface-1); stroke: var(--arch); stroke-width: 2; }
+    .node.archetype.contested rect { stroke-dasharray: 4 3; }
+    .node text {
+      font-size: 11px; fill: var(--text-primary); pointer-events: none;
+      paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round;
+    }
+    .node.archetype text { font-size: 12.5px; font-weight: 600; }
+    .axis text { font-size: 11px; fill: var(--text-secondary); }
+    .axis line, .axis path { stroke: var(--line); }
+    .focus-mode .node { opacity: 0.18; }
+    .focus-mode .edge { opacity: 0.08; }
+    .focus-mode .node.lit { opacity: 1; }
+    .focus-mode .edge.lit { opacity: 1; }
+    .node.selected circle, .node.selected rect { stroke: var(--focus); stroke-width: 3; }
+    .hidden { display: none; }
+    #tooltip {
+      position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+      border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12); max-width: 300px; display: none; z-index: 5;
+    }
+    #tooltip .t-meta { color: var(--text-secondary); }
+    .zoom-btns { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .zoom-btns button { width: 30px; height: 30px; font: inherit; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+    aside#panel { grid-column: 2; grid-row: 3; overflow-y: auto; border-left: 1px solid var(--line); background: var(--surface-2); padding: 0.9rem 1rem; font-size: 0.85rem; }
+    aside#panel h2 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+    aside#panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin: 1rem 0 0.3rem; }
+    aside#panel ul { margin: 0; padding-left: 1.1rem; }
+    aside#panel li { margin: 0.25rem 0; }
+    aside#panel a { color: inherit; }
+    aside#panel code { font-family: var(--mono); font-size: 0.75rem; }
+    .p-meta { color: var(--text-secondary); margin: 0 0 0.4rem; }
+    .linkbtn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+    .tag { display: inline-block; font-size: 0.7rem; padding: 0 0.3rem; border: 1px solid var(--line); border-radius: 3px; color: var(--text-secondary); margin-left: 0.2rem; white-space: nowrap; }
+    .tag.proposed { border-color: var(--flag); color: var(--flag); }
+    .note { color: var(--text-secondary); font-size: 0.78rem; }
+    .cite { color: var(--text-secondary); font-size: 0.78rem; margin: 0.1rem 0 0; }
+    details { margin: 0.4rem 0; }
+    summary { cursor: pointer; }
+    @media (max-width: 800px) {
+      .viz-root { grid-template-columns: 1fr; grid-template-rows: auto auto 60vh auto; height: auto; }
+      body.graph-page { overflow: auto; }
+      aside#panel { grid-column: 1; grid-row: 4; border-left: none; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body class="graph-page">
+<div class="viz-root">
+  <header class="g-header">
+    <h1>Archetype explorer</h1>
+    <a href="index.html">← Catalog list</a>
+    <a href="graph.html">Lineage graph</a>
+    <span class="g-stats" id="stats">Loading…</span>
+  </header>
+
+  <section class="g-controls" aria-label="Explorer controls">
+    <span class="seg" role="group" aria-label="Layout">
+      <button id="l-network" aria-pressed="true">Network</button>
+      <button id="l-time" aria-pressed="false">By date</button>
+    </span>
+    <select id="g-archetype"><option value="">All archetypes</option></select>
+    <label><input type="checkbox" id="t-historical" checked /> <span class="swatch sw-historical"></span> historical</label>
+    <label><input type="checkbox" id="t-resemblance" checked /> <span class="swatch sw-resemblance"></span> resemblance</label>
+    <label><input type="checkbox" id="t-member" checked /> <span class="swatch sw-member"></span> instance of</label>
+    <label><input type="checkbox" id="g-proposed" checked /> show proposed</label>
+    <span class="note">Thicker line = higher confidence · faded or hollow = proposed, not yet sourced · dashed box = contested archetype</span>
+  </section>
+
+  <div id="graph">
+    <div id="tooltip" role="tooltip"></div>
+    <div class="zoom-btns">
+      <button id="z-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="z-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="z-reset" title="Reset view" aria-label="Reset view">⟲</button>
+    </div>
+  </div>
+
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+
+<script src="static/d3.v7.min.js"></script>
+<script src="static/archetypes.js"></script>
+</body>
+</html>

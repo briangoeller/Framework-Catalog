@@ -44,6 +44,17 @@ All three are optional.
 - Main source marked `?`: `low`, and `needs_verification` is true.
 - Main source disputed, or any other source marked `?`: `medium` at most.
 
+## Accurate as of
+
+`date_status` covers when things happened. It cannot show that a rule or standard has since been replaced. Two more optional fields do that.
+
+- `as_of`: the date (`YYYY-MM-DD`) someone last confirmed, from an outside source, that the entry describes the current version.
+- `as_of_sources`: a list of the sources used.
+
+Set `as_of` only after checking current status. Confirming a historical date is not enough. The site shows "Accurate as of 21 December 2026". Entries in governance and compliance or cybersecurity with no `as_of` show "Current status not checked".
+
+`tools/dates.py` lists entries whose `as_of` is more than a year old, so they can be rechecked.
+
 ## Check
 
 ```

@@ -180,7 +180,7 @@ def render_entry_page(entry, slug_lookup, template):
     <span class="meta-discipline">{esc(entry.get("origin_discipline", ""))}</span> ·
     <span class="meta-band">{esc(entry.get("rigor_band", ""))}</span>
   </p>
-  <p class="one-liner">{esc(entry.get("one_line_summary", ""))}</p>
+  <p class="one-liner">{esc(entry.get("one_line_summary", ""))}</p>{dates.as_of_label(entry)}
 </header>
 
 <section class="extended-summary">

@@ -22,6 +22,7 @@
     },
     "composed": { "description": "When the content was composed (often disputed).", "$ref": "common.schema.json#/$defs/era" },
     "witnessed": { "description": "Date of the oldest surviving copy or object.", "$ref": "common.schema.json#/$defs/era" },
+    "refers_to": { "description": "Date of the events the witness reports, when earlier than its own composition (e.g. Livy writing about 204 BCE).", "$ref": "common.schema.json#/$defs/era" },
     "language": { "$ref": "common.schema.json#/$defs/language" },
     "locus": { "description": "Passage reference, e.g. stanza or line numbers.", "type": "string" },
     "excerpt": { "description": "Short quotation in the original.", "type": "string" },

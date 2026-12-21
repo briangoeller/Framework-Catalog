@@ -28,14 +28,21 @@
     {
       "if": { "properties": { "family": { "const": "historical" } } },
       "then": {
-        "description": "Historical edges run from the earlier figure to the later one and carry no similarity score.",
+        "description": "Historical edges connect figures and carry no similarity score. They run from the earlier figure to the later, except shared-tradition: two versions of one tradition whose order is unknown, which is undirected.",
         "properties": {
-          "relation": { "enum": ["derived-from", "borrowed-from", "syncretized-with", "literary-reception", "cognate-name"] },
-          "directed": { "const": true },
+          "relation": { "enum": ["derived-from", "borrowed-from", "syncretized-with", "literary-reception", "cognate-name", "shared-tradition"] },
           "from": { "$ref": "common.schema.json#/$defs/figure_id" },
           "to": { "$ref": "common.schema.json#/$defs/figure_id" }
         },
         "not": { "required": ["score"] }
+      }
+    },
+    {
+      "if": { "properties": { "family": { "const": "historical" } } },
+      "then": {
+        "if": { "properties": { "relation": { "const": "shared-tradition" } } },
+        "then": { "properties": { "directed": { "const": false } } },
+        "else": { "properties": { "directed": { "const": true } } }
       }
     },
     {

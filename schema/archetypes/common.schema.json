@@ -35,7 +35,10 @@
       "properties": {
         "earliest": { "type": "integer" },
         "latest": { "type": "integer" },
-        "basis": { "enum": ["attestation", "archaeology", "linguistic-reconstruction", "scholarly-estimate"] },
+        "basis": {
+          "description": "attestation = a dated witness. archaeology = physical dating. linguistic-reconstruction = comparative linguistics. scholarly-estimate = a cited estimate. inferred-from-transmission = must be at least this old because a later, dated tradition derives from it; say how in note.",
+          "enum": ["attestation", "archaeology", "linguistic-reconstruction", "scholarly-estimate", "inferred-from-transmission"]
+        },
         "periodo": { "description": "PeriodO period id for a named period, optional.", "type": "string" },
         "note": { "type": "string" }
       }

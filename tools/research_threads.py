@@ -67,7 +67,7 @@ class Catalog:
         for r in records:
             if r["type"] != "attestation":
                 continue
-            for field in ("composed", "witnessed"):
+            for field in ("composed", "witnessed", "refers_to"):
                 e = r.get(field)
                 if e:
                     dates[r["figure"]].append((e["earliest"], e["latest"]))
@@ -114,7 +114,7 @@ class Catalog:
 def recorded_out_of_order(c):
     out = []
     for e in c.edges:
-        if e["family"] != "historical":
+        if e["family"] != "historical" or not e.get("directed"):
             continue
         a, b = c.first_written.get(e["from"]), c.first_written.get(e["to"])
         if a and b and a[0] > b[0]:

@@ -24,7 +24,10 @@
     return s;
   }
 
-  fetch("data/archetypes.json")
+  // The build stamps this script's URL with ?v=<content hash>; pass it on so
+  // a new build never pairs this script with a cached older data file.
+  const VERSION = ((document.currentScript && document.currentScript.src) || "").split("?v=")[1] || "";
+  fetch("data/archetypes.json" + (VERSION ? "?v=" + VERSION : ""))
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch((err) => {

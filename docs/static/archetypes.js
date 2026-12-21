@@ -1,6 +1,8 @@
 // Framework Catalog — archetype explorer.
 // Reads data/archetypes.json (built by tools/build_archetypes.py) and draws
 // archetypes, figures and typed edges with D3. No build step.
+// Three layouts: Bands (theories, archetypes and figures in three rows, each
+// row ordered by date or by origin), Network (force layout) and By date.
 
 (function () {
   "use strict";
@@ -99,6 +101,7 @@
 
     const world = svg.append("g");
     const axisG = world.append("g").attr("class", "axis hidden");
+    const bandG = world.append("g").attr("class", "bands hidden");
     const radius = (n) => n.nt === "archetype" ? 0 : n.nt === "theory" ? 12 : 5 + Math.sqrt(n.degree || 0) * 1.6;
     const boxed = (n) => n.nt === "archetype" || n.nt === "theory";
 
@@ -121,7 +124,7 @@
       g.insert("rect", "text").attr("x", b.x - 8).attr("y", b.y - 5)
         .attr("width", b.width + 16).attr("height", b.height + 10).attr("rx", 6);
     });
-    nodeSel.filter((n) => n.nt === "figure").append("text")
+    const figLabel = nodeSel.filter((n) => n.nt === "figure").append("text")
       .attr("x", (n) => radius(n) + 4).attr("y", 4).text((n) => n.label);
 
     // ---- Layout -----------------------------------------------------------
@@ -148,14 +151,200 @@
       .stop();
     for (let i = 0; i < 300; i++) sim.tick();
     sim.on("tick", draw);
-    draw();
 
-    function setMode(m) {
+    // ---- Bands layout -----------------------------------------------------
+    // Three rows: theories on top, archetypes in the middle, figures at the
+    // bottom. Each row has its own order (see the Order controls).
+    const BAND_Y = { theory: -520, archetype: 0, figure: 460 };
+    const FIG_DX = 20, GROUP_GAP = 46;
+    const regionIdx = new Map((data.regions || []).map((r, i) => [r.id, i]));
+    const regionLabel = new Map((data.regions || []).map((r) => [r.id, r.label]));
+    const regionContinent = new Map((data.regions || []).map((r) => [r.id, r.continent]));
+    const CONTINENTS = ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"];
+    const firstDate = (n) => n.span ? n.span[0] : Infinity;
+    const figsOf = new Map(data.archetypes.map((a) => [a.id, []]));
+    nodes.filter((n) => n.nt === "figure").forEach((f) =>
+      (f.archetypes || []).forEach((a) => figsOf.has(a) && figsOf.get(a).push(f)));
+    figsOf.forEach((fs) => fs.sort((x, y) => firstDate(x) - firstDate(y)));
+    const earliestFig = (a) => (figsOf.get(a.id) || [])[0];
+    const byDate = (f) => (x, y) => d3.ascending(f(x), f(y)) || d3.ascending(x.label, y.label);
+    const regionOf = (id) => id == null ? { key: "~", rank: 999, label: "Region not recorded" }
+      : { key: id, rank: regionIdx.has(id) ? regionIdx.get(id) : 998, label: regionLabel.get(id) || id };
+    const continentOf = (id) => {
+      const c = id == null ? null : regionContinent.get(id);
+      return c ? { key: c, rank: CONTINENTS.includes(c) ? CONTINENTS.indexOf(c) : 98, label: c }
+        : { key: "~", rank: 999, label: "Continent not recorded" };
+    };
+    // Each order returns a sort and, when grouping, a group for each node.
+    const ORDERS = {
+      theory: {
+        date: { sort: byDate((t) => t.era ? t.era.earliest : Infinity) },
+        origin: {
+          sort: byDate((t) => t.era ? t.era.earliest : Infinity),
+          group: (t) => t.origin_discipline
+            ? { key: t.origin_discipline, label: t.origin_discipline }
+            : { key: "~", label: "Discipline not recorded" },
+        },
+      },
+      archetype: {
+        date: { sort: byDate((a) => { const f = earliestFig(a); return f ? firstDate(f) : Infinity; }) },
+        origin: {
+          sort: byDate((a) => { const f = earliestFig(a); return f ? firstDate(f) : Infinity; }),
+          group: (a) => { const f = earliestFig(a); return regionOf(f ? f.culture_region : null); },
+        },
+        continent: {
+          sort: byDate((a) => { const f = earliestFig(a); return f ? firstDate(f) : Infinity; }),
+          group: (a) => { const f = earliestFig(a); return continentOf(f ? f.culture_region : null); },
+        },
+        size: { sort: (x, y) => (figsOf.get(y.id) || []).length - (figsOf.get(x.id) || []).length || d3.ascending(x.label, y.label) },
+      },
+      figure: {
+        date: { sort: byDate(firstDate) },
+        origin: { sort: byDate(firstDate), group: (f) => regionOf(f.culture_region) },
+        continent: { sort: byDate(firstDate), group: (f) => continentOf(f.culture_region) },
+      },
+    };
+    const order = { theory: "date", archetype: "date", figure: "date" };
+
+    // Place one row: sort, split into groups, return x for each node and the
+    // groups' extents. Group order: by rank when given, else by label.
+    function placeRow(items, ord, dx) {
+      const o = ORDERS[items[0].nt][ord];
+      const sorted = items.slice().sort(o.sort);
+      let groups;
+      if (o.group) {
+        const m = new Map();
+        sorted.forEach((n) => {
+          const g = o.group(n);
+          if (!m.has(g.key)) m.set(g.key, Object.assign({ items: [] }, g));
+          m.get(g.key).items.push(n);
+        });
+        groups = [...m.values()].sort((a, b) =>
+          (a.rank != null ? d3.ascending(a.rank, b.rank) : 0) || d3.ascending(a.key === "~", b.key === "~") ||
+          d3.ascending(a.label, b.label));
+      } else groups = [{ key: "", label: "", items: sorted }];
+      let x = 0;
+      groups.forEach((g, gi) => {
+        if (gi) x += GROUP_GAP;
+        g.x0 = x;
+        g.items.forEach((n, i) => { n.bx = x; if (i < g.items.length - 1) x += dx; });
+        g.x1 = x;
+        x += dx;
+      });
+      const w = x - dx;
+      items.forEach((n) => { n.bx -= w / 2; });
+      groups.forEach((g) => { g.x0 -= w / 2; g.x1 -= w / 2; });
+      return { width: w, groups };
+    }
+    let bandWidth = 0;
+    function layoutBands() {
+      const of = (t) => nodes.filter((n) => n.nt === t);
+      const figs = placeRow(of("figure"), order.figure, FIG_DX);
+      bandWidth = figs.width;
+      // Spread the upper rows over the same width as the figures.
+      const nA = of("archetype").length, nT = of("theory").length;
+      const arch = placeRow(of("archetype"), order.archetype,
+        Math.max(64, (figs.width - GROUP_GAP * 8) / Math.max(1, nA - 1)));
+      const thy = placeRow(of("theory"), order.theory,
+        Math.max(220, (figs.width - GROUP_GAP * 6) / Math.max(1, nT - 1)));
+      bandWidth = Math.max(figs.width, arch.width, thy.width);
+      // Archetype boxes cycle through three rows so their labels fit.
+      const archSorted = of("archetype").sort((a, b) => a.bx - b.bx);
+      archSorted.forEach((a, i) => { a.by = BAND_Y.archetype + ((i % 3) - 1) * 34; });
+      of("theory").forEach((t) => { t.by = BAND_Y.theory; });
+      of("figure").forEach((f) => { f.by = BAND_Y.figure; });
+      drawBandDecor({ theory: thy, archetype: arch, figure: figs });
+    }
+    const BAND_TITLE = {
+      theory: ["Theories", { date: "by date", origin: "by discipline of origin" }],
+      archetype: ["Archetypes", { date: "by earliest attested figure", continent: "by continent of earliest figure",
+        origin: "by region of earliest figure", size: "by number of figures" }],
+      figure: ["Figures", { date: "by first attested date, left to right", continent: "by continent, then date",
+        origin: "by culture region, then date" }],
+    };
+    function drawBandDecor(rows) {
+      bandG.selectAll("*").remove();
+      const left = -bandWidth / 2 - 130;
+      Object.entries(rows).forEach(([t, row]) => {
+        const y = BAND_Y[t];
+        bandG.append("text").attr("class", "band-title").attr("x", left).attr("y", y - 4)
+          .attr("text-anchor", "end").text(BAND_TITLE[t][0]);
+        bandG.append("text").attr("class", "band-sub").attr("x", left).attr("y", y + 12)
+          .attr("text-anchor", "end").text(BAND_TITLE[t][1][order[t]]);
+        if (row.groups.length < 2) return;
+        // Groups: a dashed rule before each one and a label over it.
+        const top = t === "figure" ? y - 40 : y - 80;
+        row.groups.forEach((g, i) => {
+          if (i) bandG.append("line").attr("class", "group-rule")
+            .attr("x1", g.x0 - GROUP_GAP / 2).attr("x2", g.x0 - GROUP_GAP / 2)
+            .attr("y1", top).attr("y2", t === "figure" ? y + 210 : y + 76);
+          if (row.groups.length <= 8) {
+            // Few groups (continents, disciplines): a bracket and a label under the row.
+            const yb = t === "figure" ? y + 200 : y + 66;
+            bandG.append("line").attr("class", "group-bracket")
+              .attr("x1", g.x0 - 8).attr("x2", g.x1 + 8).attr("y1", yb).attr("y2", yb);
+            bandG.append("text").attr("class", "group-label big").attr("x", (g.x0 + g.x1) / 2).attr("y", yb + 26)
+              .attr("text-anchor", "middle").text(`${g.label} (${g.items.length})`);
+          } else if (t === "figure") {
+            // Figure groups can be one dot wide: label them vertically in the gap.
+            bandG.append("text").attr("class", "group-label")
+              .attr("transform", `translate(${g.x0 - 10},${y + 14}) rotate(90)`)
+              .attr("text-anchor", "start").text(g.label);
+          } else {
+            bandG.append("text").attr("class", "group-label")
+              .attr("x", g.x0 - 6).attr("y", top + 10 + (i % 2) * 14).text(g.label);
+          }
+        });
+      });
+    }
+
+    let anim = null;
+    function moveTo(target, ms) {
+      if (anim) anim.stop();
+      const from = nodes.map((n) => [n.x, n.y]);
+      const to = nodes.map(target);
+      if (!ms) { nodes.forEach((n, i) => { n.x = to[i][0]; n.y = to[i][1]; }); draw(); return; }
+      const ease = d3.easeCubicInOut;
+      anim = d3.timer((el) => {
+        const k = ease(Math.min(1, el / ms));
+        nodes.forEach((n, i) => { n.x = from[i][0] + (to[i][0] - from[i][0]) * k; n.y = from[i][1] + (to[i][1] - from[i][1]) * k; });
+        draw();
+        if (k >= 1) { anim.stop(); anim = null; }
+      });
+    }
+    let netPos = null; // network positions, restored when leaving Bands
+    function fitBands(ms) {
+      const w = container.clientWidth || width, h = container.clientHeight || height;
+      // Content runs from the band titles on the left to the last figure, and
+      // from the theory row to the bottom of the rotated figure labels.
+      const x0 = -bandWidth / 2 - 420, x1 = bandWidth / 2 + 130, y0 = BAND_Y.theory - 110, y1 = BAND_Y.figure + 240;
+      const k = Math.min(w / (x1 - x0), h / (y1 - y0), 1.2);
+      const t = d3.zoomIdentity.scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+      ms ? svg.transition().duration(ms).call(zoom.transform, t) : svg.call(zoom.transform, t);
+    }
+
+    function setMode(m, ms = 700) {
+      const prev = mode;
       mode = m;
-      $("l-network").setAttribute("aria-pressed", m === "network");
-      $("l-time").setAttribute("aria-pressed", m === "time");
+      ["bands", "network", "time"].forEach((x) => $("l-" + x).setAttribute("aria-pressed", m === x));
       axisG.classed("hidden", m !== "time");
+      bandG.classed("hidden", m !== "bands");
       container.classList.toggle("time-mode", m === "time");
+      container.classList.toggle("bands-mode", m === "bands");
+      $("order-controls").classList.toggle("bands-off", m !== "bands");
+      ["o-theory", "o-archetype", "o-figure"].forEach((id) => { $(id).disabled = m !== "bands"; });
+      figLabel.attr("transform", m === "bands" ? "rotate(90)" : null)
+        .attr("y", m === "bands" ? 3.5 : 4);
+      if (m === "bands") {
+        sim.stop();
+        if (prev !== "bands") netPos = nodes.map((n) => [n.x, n.y]);
+        layoutBands();
+        moveTo((n) => [n.bx, n.by], ms);
+        fitBands(ms);
+        return;
+      }
+      if (anim) { anim.stop(); anim = null; }
+      if (prev === "bands" && netPos) nodes.forEach((n, i) => { n.x = netPos[i][0]; n.y = netPos[i][1]; });
       if (m === "time") {
         sim.force("x", d3.forceX((n) => n.nt === "figure" ? figX(n)
           : n.nt === "theory" ? tScale(Math.max(-2600, n.era.earliest)) : archX(n)).strength(1));
@@ -167,10 +356,15 @@
         sim.force("y", networkY());
         sim.force("link").strength((l) => l.family === "member" ? 0.5 : 0.15);
       }
+      if (prev === "bands") svg.transition().duration(ms).call(zoom.transform, initial);
       sim.alpha(0.9).restart();
     }
+    $("l-bands").onclick = () => setMode("bands");
     $("l-network").onclick = () => setMode("network");
     $("l-time").onclick = () => setMode("time");
+    ["theory", "archetype", "figure"].forEach((t) => {
+      $("o-" + t).onchange = (ev) => { order[t] = ev.target.value; if (mode === "bands") setMode("bands"); };
+    });
 
     const axisY = height / 2 - 40;
     const ticks = [-2500, -2000, -1500, -1000, -500, 1, 500, 1000, 1500, 2000];
@@ -186,6 +380,11 @@
 
     function pathFor(l) {
       const sx = l.source.x, sy = l.source.y, tx = l.target.x, ty = l.target.y;
+      if (mode === "bands" && l.source.nt === l.target.nt) {
+        // Links within a row are drawn as arcs over it, higher for longer spans.
+        const h = Math.min(Math.abs(tx - sx) * 0.35 + 12, l.source.nt === "figure" ? 200 : 140);
+        return `M${sx},${sy}Q${(sx + tx) / 2},${Math.min(sy, ty) - h * 2} ${tx},${ty}`;
+      }
       if (!arrowed(l)) return `M${sx},${sy}L${tx},${ty}`;
       const dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy) || 1;
       const r = radius(l.target) + 3;
@@ -198,17 +397,18 @@
     }
 
     nodeSel.call(d3.drag()
+      .filter((ev) => mode !== "bands" && !ev.button)
       .on("start", (ev, n) => { if (!ev.active) sim.alphaTarget(0.2).restart(); n.fx = n.x; n.fy = n.y; })
       .on("drag", (ev, n) => { n.fx = ev.x; n.fy = ev.y; })
       .on("end", (ev, n) => { if (!ev.active) sim.alphaTarget(0); n.fx = null; n.fy = null; }));
 
-    const zoom = d3.zoom().scaleExtent([0.3, 6]).on("zoom", (ev) => world.attr("transform", ev.transform));
+    const zoom = d3.zoom().scaleExtent([0.12, 6]).on("zoom", (ev) => world.attr("transform", ev.transform));
     svg.call(zoom).on("dblclick.zoom", null);
     const initial = d3.zoomIdentity.scale(0.75);
     svg.call(zoom.transform, initial);
     $("z-in").onclick = () => svg.transition().call(zoom.scaleBy, 1.5);
     $("z-out").onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.5);
-    $("z-reset").onclick = () => { clearSelection(); svg.transition().call(zoom.transform, initial); };
+    $("z-reset").onclick = () => { clearSelection(); mode === "bands" ? fitBands(500) : svg.transition().call(zoom.transform, initial); };
 
     // ---- Tooltip ----------------------------------------------------------
     const tip = $("tooltip");
@@ -240,10 +440,14 @@
 
     // ---- Filters ----------------------------------------------------------
     const state = { fam: { historical: true, resemblance: true, member: true, intellectual: true, "theory-claim": true },
-      archetype: "", proposed: true, theory: true };
+      archetype: "", proposed: true, show: { theory: true, archetype: true, figure: true } };
     $("t-theory").onchange = (ev) => {
-      state.theory = state.fam.intellectual = state.fam["theory-claim"] = ev.target.checked; applyFilters();
+      state.fam.intellectual = state.fam["theory-claim"] = ev.target.checked; applyFilters();
     };
+    // Node types toggle independently; a link shows only if both ends show.
+    ["theory", "archetype", "figure"].forEach((t) => {
+      $("n-" + t).onchange = (ev) => { state.show[t] = ev.target.checked; applyFilters(); };
+    });
     ["historical", "resemblance", "member"].forEach((f) => {
       $("t-" + f).onchange = (ev) => { state.fam[f] = ev.target.checked; applyFilters(); };
     });
@@ -251,7 +455,7 @@
     $("g-proposed").onchange = (ev) => { state.proposed = ev.target.checked; applyFilters(); };
 
     function nodeVisible(n) {
-      if (n.nt === "theory" && !state.theory) return false;
+      if (!state.show[n.nt]) return false;
       if (!state.archetype) return true;
       if (n.nt === "archetype") return n.id === state.archetype;
       if (n.nt === "theory") return (theoryArchs.get(n.id) || new Set()).has(state.archetype);
@@ -288,7 +492,8 @@
       focus(litN, litL);
       nodeSel.classed("selected", (m) => m.id === id);
       n.nt === "archetype" ? renderArchetype(n) : n.nt === "theory" ? renderTheory(n) : renderFigure(n);
-      if (recenter) {
+      // In Bands a node's links span the whole width, so keep the overview.
+      if (recenter && mode !== "bands") {
         const k = Math.max(d3.zoomTransform(svg.node()).k, 1.3);
         svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.scale(k).translate(-n.x, -n.y));
       }
@@ -441,7 +646,7 @@
       panel.innerHTML =
         `<h2>Research threads</h2>` +
         `<p class="note">Each list is a fixed query over the data (tools/research_threads.py), so adding records surfaces new threads. ` +
-        `Click a node, a line or a name to see its evidence. Use “By date” to place figures on a time axis.</p>` +
+        `Click a node, a line or a name to see its evidence. “Bands” puts theories, archetypes and figures in three rows, each ordered by date or by origin; “Network” clusters by links; “By date” places figures on a time axis.</p>` +
         data.threads.map((t, i) =>
           `<details ${i < 3 ? "open" : ""}><summary><strong>${esc(t.title)} (${t.items.length})</strong></summary>` +
           `<p class="note">${esc(t.about)}</p>` +
@@ -449,6 +654,7 @@
           `</details>`).join("");
     }
     renderOverview();
+    setMode("bands", 0);
 
     if (location.hash.length > 1) {
       const id = decodeURIComponent(location.hash.slice(1));

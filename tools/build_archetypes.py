@@ -3,9 +3,11 @@
 
 Reads jsonl/archetypes/*.jsonl and writes:
 
-  docs/data/archetypes.json   archetypes, theories, figures (with their
-                              attestations and names), edges (with cited
-                              sources), research threads
+  docs/data/archetypes.json   archetypes, theories (with the origin
+                              discipline of their catalog entry), figures
+                              (with their attestations and names), edges
+                              (with cited sources), culture regions,
+                              research threads
   docs/archetypes.html        the explorer page (copied from tools/archetypes/)
   docs/static/archetypes.js   view logic
   docs/static/d3.v7.min.js    vendored D3 (shared with the lineage graph)
@@ -29,6 +31,21 @@ import research_threads  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "jsonl" / "archetypes"
 SRC_DIR = REPO_ROOT / "tools" / "archetypes"
+REGIONS = REPO_ROOT / "schema" / "archetypes" / "regions.json"
+CATALOG_DIR = REPO_ROOT / "jsonl"
+
+
+def catalog_disciplines():
+    """Map catalog entry name -> origin_discipline, for theory ordering."""
+    out = {}
+    for path in sorted(CATALOG_DIR.glob("*.jsonl")):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    r = json.loads(line)
+                    if r.get("name"):
+                        out[r["name"]] = r.get("origin_discipline")
+    return out
 OUT_DIR = REPO_ROOT / "docs"
 
 
@@ -78,9 +95,15 @@ def build(records):
         "status": dict(Counter(r.get("status") for r in records if r["type"] in ("figure", "edge"))),
         "sources": len(sources),
     }
+    disciplines = catalog_disciplines()
+    theories = [dict(t, origin_discipline=disciplines.get(t.get("framework_ref")))
+                for t in cat.theories]
+    with open(REGIONS, encoding="utf-8") as f:
+        regions = json.load(f)["regions"]
     return {
         "archetypes": by_type["archetype"],
-        "theories": cat.theories,
+        "theories": theories,
+        "regions": regions,
         "figures": figures,
         "edges": edges,
         "sources": sources,

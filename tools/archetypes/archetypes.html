@@ -45,7 +45,7 @@
     html, body { height: 100%; }
     body.graph-page { margin: 0; overflow: hidden; }
     .viz-root {
-      display: grid; grid-template-columns: 1fr 380px; grid-template-rows: auto auto 1fr;
+      display: grid; grid-template-columns: 1fr 380px; grid-template-rows: auto auto auto 1fr;
       height: 100vh; background: var(--surface-1); color: var(--text-primary); font-family: var(--sans);
     }
     .g-header { grid-column: 1 / -1; padding: 0.8rem 1.2rem 0.3rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
@@ -66,7 +66,23 @@
     .sw-resemblance { border-color: var(--edge-resemblance); border-top-style: dashed; }
     .sw-member { border-color: var(--edge-member); border-top-width: 1px; }
     .sw-theory { border-color: var(--theory); }
-    #graph { grid-column: 1; grid-row: 3; position: relative; overflow: hidden; }
+    .ctl-group { display: inline-flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; }
+    .ctl-label { color: var(--text-secondary); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .g-order { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+    .g-order .note { flex-basis: 100%; }
+    .g-order.bands-off label { opacity: 0.45; }
+    .key { display: inline-block; width: 12px; height: 9px; vertical-align: middle; }
+    .key-theory { background: var(--surface-2); border: 1.5px solid var(--theory); border-radius: 2px; }
+    .key-archetype { background: var(--surface-1); border: 2px solid var(--arch); border-radius: 2px; }
+    .key-figure { width: 9px; border-radius: 50%; background: var(--node); }
+    .band-title { font-size: 30px; font-weight: 600; fill: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+    .band-sub { font-size: 17px; fill: var(--text-secondary); }
+    .band-rule { stroke: var(--line); }
+    .group-label { font-size: 11px; fill: var(--text-secondary); }
+    .group-label.big { font-size: 24px; font-weight: 600; }
+    .group-rule { stroke: var(--line); stroke-dasharray: 2 4; }
+    .group-bracket { stroke: var(--text-secondary); stroke-width: 2; }
+    #graph { grid-column: 1; grid-row: 4; position: relative; overflow: hidden; }
     #graph svg { width: 100%; height: 100%; display: block; cursor: grab; }
     #graph svg:active { cursor: grabbing; }
     .edge { fill: none; }
@@ -107,7 +123,7 @@
     #tooltip .t-meta { color: var(--text-secondary); }
     .zoom-btns { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
     .zoom-btns button { width: 30px; height: 30px; font: inherit; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
-    aside#panel { grid-column: 2; grid-row: 3; overflow-y: auto; border-left: 1px solid var(--line); background: var(--surface-2); padding: 0.9rem 1rem; font-size: 0.85rem; }
+    aside#panel { grid-column: 2; grid-row: 4; overflow-y: auto; border-left: 1px solid var(--line); background: var(--surface-2); padding: 0.9rem 1rem; font-size: 0.85rem; }
     aside#panel h2 { font-size: 1.05rem; margin: 0 0 0.3rem; }
     aside#panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin: 1rem 0 0.3rem; }
     aside#panel ul { margin: 0; padding-left: 1.1rem; }
@@ -123,9 +139,9 @@
     details { margin: 0.4rem 0; }
     summary { cursor: pointer; }
     @media (max-width: 800px) {
-      .viz-root { grid-template-columns: 1fr; grid-template-rows: auto auto 60vh auto; height: auto; }
+      .viz-root { grid-template-columns: 1fr; grid-template-rows: auto auto auto 60vh auto; height: auto; }
       body.graph-page { overflow: auto; }
-      aside#panel { grid-column: 1; grid-row: 4; border-left: none; border-top: 1px solid var(--line); }
+      aside#panel { grid-column: 1; grid-row: 5; border-left: none; border-top: 1px solid var(--line); }
     }
   </style>
 </head>
@@ -140,16 +156,45 @@
 
   <section class="g-controls" aria-label="Explorer controls">
     <span class="seg" role="group" aria-label="Layout">
-      <button id="l-network" aria-pressed="true">Network</button>
+      <button id="l-bands" aria-pressed="true">Bands</button>
+      <button id="l-network" aria-pressed="false">Network</button>
       <button id="l-time" aria-pressed="false">By date</button>
     </span>
+    <span class="ctl-group" role="group" aria-label="Show node types">
+      <span class="ctl-label">Show</span>
+      <label><input type="checkbox" id="n-theory" checked /> <span class="key key-theory"></span> theories</label>
+      <label><input type="checkbox" id="n-archetype" checked /> <span class="key key-archetype"></span> archetypes</label>
+      <label><input type="checkbox" id="n-figure" checked /> <span class="key key-figure"></span> figures</label>
+    </span>
     <select id="g-archetype"><option value="">All archetypes</option></select>
-    <label><input type="checkbox" id="t-historical" checked /> <span class="swatch sw-historical"></span> historical</label>
-    <label><input type="checkbox" id="t-resemblance" checked /> <span class="swatch sw-resemblance"></span> resemblance</label>
-    <label><input type="checkbox" id="t-member" checked /> <span class="swatch sw-member"></span> instance of</label>
-    <label><input type="checkbox" id="t-theory" checked /> <span class="swatch sw-theory"></span> theories</label>
+    <span class="ctl-group" role="group" aria-label="Show link types">
+      <span class="ctl-label">Links</span>
+      <label><input type="checkbox" id="t-historical" checked /> <span class="swatch sw-historical"></span> historical</label>
+      <label><input type="checkbox" id="t-resemblance" checked /> <span class="swatch sw-resemblance"></span> resemblance</label>
+      <label><input type="checkbox" id="t-member" checked /> <span class="swatch sw-member"></span> instance of</label>
+      <label><input type="checkbox" id="t-theory" checked /> <span class="swatch sw-theory"></span> theory links</label>
+    </span>
     <label><input type="checkbox" id="g-proposed" checked /> show proposed</label>
-    <span class="note">Thicker line = higher confidence · faded or hollow = proposed, not yet sourced · dashed box = contested archetype · purple = theories: solid arrow from an earlier theory, dotted line = a theory's claim</span>
+  </section>
+  <section class="g-controls g-order" id="order-controls" aria-label="Band order">
+    <span class="ctl-label">Order</span>
+    <label>Theories <select id="o-theory">
+      <option value="date">by date</option>
+      <option value="origin">by discipline of origin</option>
+    </select></label>
+    <label>Archetypes <select id="o-archetype">
+      <option value="date">by earliest figure</option>
+      <option value="continent">by continent of earliest figure</option>
+      <option value="origin">by region of earliest figure</option>
+      <option value="size">by number of figures</option>
+    </select></label>
+    <label>Figures <select id="o-figure">
+      <option value="date">by first attested date</option>
+      <option value="continent">by continent</option>
+      <option value="origin">by culture region</option>
+    </select></label>
+    <span class="note">Dates are first records, not origins. A figure's continent comes from its culture region; an archetype's is that of its earliest attested figure. Theories have no continent in the data yet, so they group by the discipline of their catalog entry.</span>
+    <span class="note legend-note">Thicker line = higher confidence · faded or hollow = proposed, not yet sourced · dashed box = contested archetype · purple = theories: solid arrow from an earlier theory, dotted line = a theory's claim</span>
   </section>
 
   <div id="graph">

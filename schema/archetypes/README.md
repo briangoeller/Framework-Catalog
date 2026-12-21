@@ -48,7 +48,7 @@ Checks that need more than one record, such as resolving ids or confirming that 
 
 ## Reference regions
 
-`regions.json` lists 18 broad regions, each with an `id`, `label` and `group` (`cradle`, `continuous-tradition` or `other`). Every figure must name one in `culture_region`; the checker rejects any other value. The list is coarse on purpose: it exists so coverage can be counted, not to locate a figure precisely. Use `region` for places such as cult centres.
+`regions.json` lists 18 broad regions, each with an `id`, `label`, `group` (`cradle`, `continuous-tradition` or `other`) and `continent` (the region's main continent, which the archetype explorer groups by; the file's description names the three regions that straddle continents). Every figure must name one in `culture_region`; the checker rejects any other value. The list is coarse on purpose: it exists so coverage can be counted, not to locate a figure precisely. Use `region` for places such as cult centres.
 
 ## Example
 

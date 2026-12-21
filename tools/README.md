@@ -48,6 +48,26 @@ Exits 1 on any error, so it can gate CI later. Warnings (such as a historical ed
 
 Like `verify.py`, it does not verify facts: a record that passes is consistent, not true.
 
+## `research_threads.py`
+
+Lists research threads in the archetype catalog: patterns in the data worth a person's attention. Each section is a fixed, named query, so the same data always gives the same threads, and new records surface new threads without anyone writing commentary. The report says what the data shows and leaves the reading to you.
+
+| Query | Finds |
+| --- | --- |
+| `recorded-out-of-order` | Historical edges whose source is written down after its target, often an oral tradition recorded late |
+| `disputed` | Edges with counter-evidence, and archetypes marked contested |
+| `unexplained-resemblance` | Medium or high resemblance with no chain of historical edges between the figures |
+| `one-way-dating` | Resemblance pairs where dates rule out influence in one direction |
+| `unsourced-claims` | Confident historical edges with no evidence yet |
+| `multi-archetype` | Figures that are instances of two or more archetypes |
+
+```
+python3 tools/research_threads.py                    # print the report
+python3 tools/research_threads.py --out threads.md   # save it
+```
+
+Run `verify_archetypes.py` first; this script assumes the records are valid. Standard library only.
+
 ## `build_graph.py`
 
 Builds the interactive lineage graph for the static site. Reads `parent_of`, `child_of`, `siblings` and `derived_from` from every JSONL entry (with the manifest override applied, via `build_site.load_entries`) and writes:

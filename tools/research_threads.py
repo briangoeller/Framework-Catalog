@@ -19,6 +19,8 @@ Queries:
   unsourced-claims        Historical edges asserted with high or medium
                           confidence but no evidence yet.
   multi-archetype         Figures that are instances of two or more archetypes.
+  coverage-gaps           Reference regions with no figure at all, and for each
+                          archetype the regions it has no figure from yet.
 
 Usage:
   python3 tools/research_threads.py                  # jsonl/archetypes/*.jsonl
@@ -36,6 +38,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIR = ROOT / "jsonl" / "archetypes"
+REGIONS = json.loads((ROOT / "schema" / "archetypes" / "regions.json").read_text(encoding="utf-8"))["regions"]
 STRONG = {"high", "medium"}
 
 
@@ -197,6 +200,36 @@ def multi_archetype(c):
     return out
 
 
+def coverage_gaps(c):
+    out = []
+    label = {r["id"]: r["label"] for r in REGIONS}
+    used = defaultdict(set)
+    for f in c.figures:
+        for i in f.get("instance_of", []):
+            used[i["archetype"]].add(f.get("culture_region"))
+    anywhere = set().union(*used.values()) if used else set()
+    empty = [r for r in REGIONS if r["id"] not in anywhere]
+    if empty:
+        out.append("No figure from: " + ", ".join(f"{r['label']} ({r['group']})" for r in empty) + ".")
+    else:
+        out.append(f"Every one of the {len(REGIONS)} reference regions has at least one figure.")
+    per = defaultdict(int)
+    for f in c.figures:
+        per[f.get("culture_region")] += 1
+    counts = sorted(((per[r["id"]], label[r["id"]]) for r in REGIONS), key=lambda x: (x[0], x[1]))
+    out.append("Figures per region, fewest first (shows where the data is thin): "
+               + "; ".join(f"{lab} {n}" for n, lab in counts) + ".")
+    for a in c.archetypes:
+        missing = [r for r in REGIONS if r["id"] not in used[a["id"]]]
+        have = len(REGIONS) - len(missing)
+        cradles = [label[r["id"]] for r in missing if r["group"] == "cradle"]
+        line = f"`{a['id']}` ({a['label']}): figures from {have} of {len(REGIONS)} regions."
+        if cradles:
+            line += f" Missing cradles: {', '.join(cradles)}."
+        out.append(line)
+    return out
+
+
 QUERIES = [
     ("recorded-out-of-order", "Recorded out of order", recorded_out_of_order,
      "Historical edges where the source is written down after the target. Usually a sign that a tradition is older than its first record."),
@@ -210,6 +243,8 @@ QUERIES = [
      "Historical claims asserted with confidence but no cited evidence yet."),
     ("multi-archetype", "Figures in more than one archetype", multi_archetype,
      "Overlaps that may show two archetypes are not cleanly separate."),
+    ("coverage-gaps", "Coverage gaps by region", coverage_gaps,
+     "A gap means no figure has been entered yet, or the evidence has not survived. It is not evidence that the archetype was absent."),
 ]
 
 

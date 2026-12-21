@@ -37,14 +37,14 @@ Re-run after pass III edits to confirm the bloat is reduced and confidence distr
 Checks the archetype catalog records defined in `schema/archetypes/`. It is separate from `verify.py` because the record types and rules are different.
 
 - **Schema layer:** validates each record against its JSON Schema. Needs `pip install jsonschema`; without it this layer is skipped with a warning.
-- **Cross-record layer (standard library only):** unique ids, every reference resolves, date ranges run forward, no self-loops or duplicate edges, `framework_refs` name real entries in `jsonl/`, and a historical edge cannot run backwards in time (the source figure's earliest attested date may not be later than the target's latest).
+- **Cross-record layer (standard library only):** unique ids, every reference resolves, date ranges run forward, no self-loops or duplicate edges, `framework_refs` name real entries in `jsonl/`, every figure's `culture_region` is in `schema/archetypes/regions.json`, and a historical edge cannot run backwards in time (the source figure's earliest attested date may not be later than the target's latest).
 
 ```
 python3 tools/verify_archetypes.py                       # all of jsonl/archetypes/
 python3 tools/verify_archetypes.py schema/archetypes/examples/worked-example.jsonl
 ```
 
-Exits 1 on any error, so it can gate CI later. Warnings (such as a historical edge with no dates to check) exit 0. `schema/archetypes/examples/invalid-example.jsonl` is a fixture that should produce 7 errors.
+Exits 1 on any error, so it can gate CI later. Warnings (such as a historical edge with no dates to check) exit 0. `schema/archetypes/examples/invalid-example.jsonl` is a fixture that should produce 8 errors.
 
 Like `verify.py`, it does not verify facts: a record that passes is consistent, not true.
 
@@ -60,6 +60,7 @@ Lists research threads in the archetype catalog: patterns in the data worth a pe
 | `one-way-dating` | Resemblance pairs where dates rule out influence in one direction |
 | `unsourced-claims` | Confident historical edges with no evidence yet |
 | `multi-archetype` | Figures that are instances of two or more archetypes |
+| `coverage-gaps` | Figures per reference region, and the cradle regions each archetype has no figure from yet |
 
 ```
 python3 tools/research_threads.py                    # print the report

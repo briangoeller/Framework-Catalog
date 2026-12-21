@@ -1,0 +1,23 @@
+{
+  "description": "Reference culture regions for coverage checks. 'cradle' marks the six regions where civilization is generally held to have arisen independently. 'continuous-tradition' marks regions whose traditions are known mainly from oral transmission, late recording, or archaeology. Every figure's culture_region must be one of these ids.",
+  "regions": [
+    {"id": "mesopotamia-levant", "label": "Mesopotamia and the Levant", "group": "cradle"},
+    {"id": "nile", "label": "Egypt and the Nile", "group": "cradle"},
+    {"id": "south-asia", "label": "South Asia (incl. the Indus)", "group": "cradle"},
+    {"id": "east-asia", "label": "China and East Asia", "group": "cradle"},
+    {"id": "mesoamerica", "label": "Mesoamerica", "group": "cradle"},
+    {"id": "andes", "label": "The Andes", "group": "cradle"},
+    {"id": "mediterranean", "label": "Greece, Rome and the Mediterranean", "group": "other"},
+    {"id": "europe-north-west", "label": "Northern and Western Europe", "group": "other"},
+    {"id": "anatolia-caucasus-iran", "label": "Anatolia, the Caucasus and Iran", "group": "other"},
+    {"id": "steppe-central-asia", "label": "The Eurasian steppe and Central Asia", "group": "other"},
+    {"id": "arctic-siberia", "label": "The Arctic and Siberia", "group": "continuous-tradition"},
+    {"id": "west-central-africa", "label": "West and Central Africa", "group": "continuous-tradition"},
+    {"id": "southern-east-africa", "label": "Southern and East Africa", "group": "continuous-tradition"},
+    {"id": "australia", "label": "Aboriginal Australia and the Torres Strait", "group": "continuous-tradition"},
+    {"id": "oceania", "label": "Oceania and Island Southeast Asia", "group": "continuous-tradition"},
+    {"id": "north-america", "label": "Indigenous North America", "group": "continuous-tradition"},
+    {"id": "amazonia-lowland-sa", "label": "Amazonia and lowland South America", "group": "continuous-tradition"},
+    {"id": "caribbean-diaspora", "label": "The Caribbean and African diaspora", "group": "other"}
+  ]
+}

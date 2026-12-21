@@ -11,7 +11,7 @@ Every record is one JSON object per line (JSONL) with a `type` field naming its 
 | `type` | Schema | What it is | Id prefix |
 | --- | --- | --- | --- |
 | `archetype` | `archetype.schema.json` | Abstract, cross-cultural pattern (the Trickster). No culture or date. | `arch:` |
-| `figure` | `figure.schema.json` | Culture-bound instance (Hermes, Loki). Carries culture, region, era. | `fig:` |
+| `figure` | `figure.schema.json` | Culture-bound instance (Hermes, Loki). Carries culture, reference region, era. | `fig:` |
 | `attestation` | `attestation.schema.json` | One dated appearance of a figure in a primary witness. The only record that sets dates. | `att:` |
 | `name` | `name.schema.json` | A native-language name with structured etymology and root. | `name:` |
 | `edge` | `edge.schema.json` | A typed, evidence-backed claim between two figures or archetypes. | `edge:` |
@@ -38,6 +38,10 @@ Shared pieces (era, language, place, confidence, status, evidence) are in `commo
 
 Checks that need more than one record, such as resolving ids or confirming that a historical edge runs forward in time, are in `tools/verify_archetypes.py`. See `tools/README.md`.
 
+## Reference regions
+
+`regions.json` lists 18 broad regions, each with an `id`, `label` and `group` (`cradle`, `continuous-tradition` or `other`). Every figure must name one in `culture_region`; the checker rejects any other value. The list is coarse on purpose: it exists so coverage can be counted, not to locate a figure precisely. Use `region` for places such as cult centres.
+
 ## Example
 
 `examples/invalid-example.jsonl` is a deliberately broken fixture for the checker.
@@ -46,7 +50,7 @@ Checks that need more than one record, such as resolving ids or confirming that 
 
 ## Seed archetypes
 
-The first data set will cover Flood hero, Trickster, Dying-and-rising figure, Great Mother and Culture hero. They were chosen because each puts a different strain on the model. The Flood hero has a strong textual chain, the Trickster shows resemblance with no known contact, and Dying-and-rising is a category scholars dispute.
+The first data set covered Flood hero, Trickster, Dying-and-rising figure, Great Mother and Culture hero, each chosen to put a different strain on the model. The second added Sky father, Dragon-slayer, Persecuted heroine, Divine twins, World tree and Creator serpent so the seeds reach every reference region. See `jsonl/archetypes/README.md`.
 
 ## Index references
 

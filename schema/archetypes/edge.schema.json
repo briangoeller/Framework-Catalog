@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/edge.schema.json",
   "title": "Edge",
-  "description": "A typed, evidence-backed claim connecting two figures or archetypes. Historical and resemblance families are never mixed in one score or one line style.",
+  "description": "A typed, evidence-backed claim connecting two figures, archetypes or theories. Historical and resemblance families are never mixed in one score or one line style. Intellectual and theory-claim edges describe what scholars said, never what happened between figures.",
   "type": "object",
   "required": ["type", "id", "from", "to", "family", "relation", "directed", "confidence", "status"],
   "additionalProperties": false,
@@ -11,7 +11,7 @@
     "id": { "$ref": "common.schema.json#/$defs/edge_id" },
     "from": { "$ref": "common.schema.json#/$defs/node_id" },
     "to": { "$ref": "common.schema.json#/$defs/node_id" },
-    "family": { "enum": ["historical", "resemblance", "classification"] },
+    "family": { "enum": ["historical", "resemblance", "classification", "intellectual", "theory-claim"] },
     "relation": { "type": "string" },
     "directed": { "type": "boolean" },
     "evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidence" } },
@@ -50,7 +50,9 @@
       "then": {
         "properties": {
           "relation": { "enum": ["shares-motif", "structural-parallel", "functional-analogue", "name-similarity"] },
-          "directed": { "const": false }
+          "directed": { "const": false },
+          "from": { "$ref": "common.schema.json#/$defs/entity_id" },
+          "to": { "$ref": "common.schema.json#/$defs/entity_id" }
         },
         "required": ["method"]
       }
@@ -69,8 +71,37 @@
         "properties": {
           "relation": { "enum": ["instance-of", "sub-archetype-of"] },
           "directed": { "const": true },
+          "from": { "$ref": "common.schema.json#/$defs/entity_id" },
           "to": { "$ref": "common.schema.json#/$defs/archetype_id" }
         }
+      }
+    },
+    {
+      "if": { "properties": { "family": { "const": "intellectual" } } },
+      "then": {
+        "description": "Theory to theory, always from the earlier theory to the later one; the relation names what the later one does with the earlier (Plato -> Jung: borrows-term-from).",
+        "properties": {
+          "relation": { "enum": ["builds-on", "borrows-term-from", "uses-material-from", "critiques", "popularizes"] },
+          "directed": { "const": true },
+          "from": { "$ref": "common.schema.json#/$defs/theory_id" },
+          "to": { "$ref": "common.schema.json#/$defs/theory_id" }
+        },
+        "not": { "anyOf": [ { "required": ["score"] }, { "required": ["method"] } ] }
+      }
+    },
+    {
+      "if": { "properties": { "family": { "const": "theory-claim" } } },
+      "then": {
+        "description": "What a theory says about an archetype (coins, adopts, redefines, rejects) or which figure it cites as evidence. A claim, never evidence inside the data.",
+        "properties": {
+          "relation": { "enum": ["coins", "adopts", "redefines", "rejects", "cites-as-evidence"] },
+          "directed": { "const": true },
+          "from": { "$ref": "common.schema.json#/$defs/theory_id" }
+        },
+        "not": { "anyOf": [ { "required": ["score"] }, { "required": ["method"] } ] },
+        "if": { "properties": { "relation": { "const": "cites-as-evidence" } } },
+        "then": { "properties": { "to": { "$ref": "common.schema.json#/$defs/figure_id" } } },
+        "else": { "properties": { "to": { "$ref": "common.schema.json#/$defs/archetype_id" } } }
       }
     }
   ]

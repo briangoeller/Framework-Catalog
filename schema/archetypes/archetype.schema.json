@@ -25,6 +25,7 @@
       }
     },
     "framework_refs": { "description": "Names of existing catalog entries (jsonl/) that define or discuss this archetype.", "type": "array", "items": { "type": "string" } },
+    "coined_by": { "description": "The theory that introduced this category, when one did (Frazer for the dying-and-rising god). Tests of that theory against this archetype are flagged as circular.", "$ref": "common.schema.json#/$defs/theory_id" },
     "sources": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/source_id" } },
     "contested": { "description": "Set when scholars dispute that the category exists at all.", "type": "boolean" },
     "wikidata": { "$ref": "common.schema.json#/$defs/wikidata" },

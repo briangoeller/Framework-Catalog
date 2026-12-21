@@ -8,3 +8,7 @@
 {"type":"edge","id":"edge:loki-to-hermes","from":"fig:norse.loki","to":"fig:greek.hermes","family":"historical","relation":"derived-from","directed":true,"confidence":"low","evidence":[{"source":"src:test","attestations":["att:greek.hermes.linearb"]}],"status":"sourced"}
 {"type":"edge","id":"edge:self","from":"fig:greek.hermes","to":"fig:greek.hermes","family":"resemblance","relation":"structural-parallel","directed":false,"method":"manual","confidence":"speculative","status":"proposed"}
 {"type":"edge","id":"edge:dangling","from":"fig:greek.hermes","to":"fig:egyptian.thoth","family":"resemblance","relation":"functional-analogue","directed":false,"method":"manual","confidence":"low","evidence":[{"source":"src:missing"}],"status":"sourced"}
+{"type":"theory","id":"thy:bad.plato","label":"Plato's Forms","framework_ref":"Plato's Theory of Forms","era":{"earliest":-380,"latest":-360,"basis":"scholarly-estimate"},"mechanism":"none","status":"proposed"}
+{"type":"theory","id":"thy:bad.campbell","label":"Campbell's monomyth","framework_ref":"Hero's Journey","era":{"earliest":1949,"latest":1949,"basis":"attestation"},"mechanism":"inherited-psyche","status":"proposed"}
+{"type":"edge","id":"edge:bad.campbell-plato","from":"thy:bad.campbell","to":"thy:bad.plato","family":"intellectual","relation":"builds-on","directed":true,"confidence":"low","status":"proposed"}
+{"type":"edge","id":"edge:bad.campbell-loki","from":"thy:bad.campbell","to":"fig:norse.loki","family":"theory-claim","relation":"adopts","directed":true,"confidence":"low","status":"proposed"}

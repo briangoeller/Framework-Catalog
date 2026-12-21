@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/theory.schema.json",
+  "title": "Theory",
+  "description": "A theory about archetypes (Jung, Frazer, Witzel). The framework catalog entry it names is the canonical record; this one holds only what tests against the data need: dates, mechanism and predictions.",
+  "type": "object",
+  "required": ["type", "id", "label", "framework_ref", "era", "mechanism", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "theory" },
+    "id": { "$ref": "common.schema.json#/$defs/theory_id" },
+    "label": { "type": "string" },
+    "framework_ref": { "description": "Exact name of the parent entry in the framework catalog (jsonl/). Required: a theory cannot exist here without one.", "type": "string" },
+    "originators": { "type": "array", "items": { "type": "string" } },
+    "era": { "description": "From first publication to the last version that counts as this theory.", "$ref": "common.schema.json#/$defs/era" },
+    "mechanism": {
+      "description": "Why the theory says the pattern recurs. inherited-psyche = innate in every mind (Bastian, Jung). common-descent = inherited from an ancestral tradition (Dumezil, Witzel). diffusion = spread by contact. ritual-origin = grew out of rites (Frazer). nature-allegory = stories about sun, sky or seasons (Muller). structural = a fixed form, silent on origin (Propp, Levi-Strauss). social-function = serves a social need. prescriptive = a recipe for writers, which predicts nothing (Vogler). none = the record is a source of terms or ideas only (Plato).",
+      "enum": ["inherited-psyche", "common-descent", "diffusion", "ritual-origin", "nature-allegory", "structural", "social-function", "prescriptive", "none"]
+    },
+    "predicts": {
+      "description": "Predictions a query can count. present-in-all-regions and resemblance-without-path suit inherited-psyche; resemblance-with-path suits diffusion; present-in-group and absent-from-group take a region group or region ids (Witzel).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["present-in-all-regions", "resemblance-without-path", "resemblance-with-path", "present-in-regions", "absent-from-regions"] },
+          "archetype": { "description": "Limit the prediction to one archetype; omit for every archetype the theory adopts.", "$ref": "common.schema.json#/$defs/archetype_id" },
+          "regions": { "description": "Region ids from regions.json, for present-in-regions and absent-from-regions.", "type": "array", "items": { "type": "string", "pattern": "^[a-z-]+$" } },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/source_id" } },
+    "wikidata": { "$ref": "common.schema.json#/$defs/wikidata" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  },
+  "if": { "properties": { "status": { "enum": ["sourced", "reviewed"] } } },
+  "then": { "required": ["sources"], "properties": { "sources": { "minItems": 1 } } }
+}

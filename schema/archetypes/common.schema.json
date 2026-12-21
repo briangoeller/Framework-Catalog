@@ -9,14 +9,20 @@
     "name_id": { "type": "string", "pattern": "^name:[a-z0-9][a-z0-9._-]*$" },
     "edge_id": { "type": "string", "pattern": "^edge:[a-z0-9][a-z0-9._-]*$" },
     "source_id": { "type": "string", "pattern": "^src:[a-z0-9][a-z0-9._-]*$" },
+    "theory_id": { "type": "string", "pattern": "^thy:[a-z0-9][a-z0-9._-]*$" },
+    "survey_id": { "type": "string", "pattern": "^svy:[a-z0-9][a-z0-9._-]*$" },
     "motif_code": {
       "description": "A Thompson motif (tmi:) or ATU tale type (atu:), stored exactly as printed, e.g. tmi:S51.1 or atu:510A.",
       "type": "string",
       "pattern": "^(tmi:[A-Z][0-9]+(\\.[0-9]+)*|atu:[0-9]+[A-Z]?\\**)$"
     },
-    "node_id": {
-      "description": "Anything an edge can connect: an archetype or a figure.",
+    "entity_id": {
+      "description": "An archetype or a figure.",
       "anyOf": [ { "$ref": "#/$defs/archetype_id" }, { "$ref": "#/$defs/figure_id" } ]
+    },
+    "node_id": {
+      "description": "Anything an edge can connect: an archetype, a figure or a theory. Each edge family narrows this.",
+      "anyOf": [ { "$ref": "#/$defs/archetype_id" }, { "$ref": "#/$defs/figure_id" }, { "$ref": "#/$defs/theory_id" } ]
     },
     "wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
     "confidence": {

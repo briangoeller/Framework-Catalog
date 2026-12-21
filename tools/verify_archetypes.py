@@ -14,7 +14,10 @@ Two layers:
      - evidence attestations belong to one of the edge's two figures
      - no self-loops; no duplicate edges
      - archetype framework_refs name real entries in jsonl/
-     - figure culture_region is a region in schema/archetypes/regions.json
+     - figure and survey culture_region is a region in schema/archetypes/regions.json
+     - every theory names a real framework-catalog entry (its parent)
+     - an intellectual edge cannot run backwards in time (theory eras)
+     - edge ends have the record types their family allows
 
 It does not verify facts. A record that passes is well-formed and internally
 consistent, not true.
@@ -38,7 +41,14 @@ FRAMEWORK_DIR = ROOT / "jsonl"
 
 REGION_IDS = {r["id"] for r in json.loads((SCHEMA_DIR / "regions.json").read_text(encoding="utf-8"))["regions"]}
 
-RECORD_TYPES = ["archetype", "figure", "attestation", "name", "edge", "source", "motif"]
+RECORD_TYPES = ["archetype", "figure", "attestation", "name", "edge", "source", "motif", "theory", "survey"]
+
+# Record types allowed at each end of an edge, by family: (from, to)
+EDGE_ENDS = {
+    "intellectual": (["theory"], ["theory"]),
+    "theory-claim": (["theory"], ["archetype", "figure"]),
+}
+DEFAULT_ENDS = (["figure", "archetype"], ["figure", "archetype"])
 
 
 class Report:
@@ -168,7 +178,13 @@ def cross_layer(records, rep):
             return b[0], b[1], "figure era"
         return None
 
-    fw_names = None
+    fw_cache = []
+
+    def fw_names_once():
+        if not fw_cache:
+            fw_cache.append(framework_names())
+        return fw_cache[0]
+
     seen_edges = Counter()
 
     for where, rec in records:
@@ -176,11 +192,10 @@ def cross_layer(records, rep):
         if t == "archetype":
             for s in rec.get("sources", []):
                 ref(where, s, ["source"], "sources")
+            ref(where, rec.get("coined_by"), ["theory"], "coined_by")
             if rec.get("framework_refs"):
-                if fw_names is None:
-                    fw_names = framework_names()
                 for n in rec["framework_refs"]:
-                    if n not in fw_names:
+                    if n not in fw_names_once():
                         rep.warn(where, f"framework_refs '{n}' is not an entry name in jsonl/")
         elif t == "figure":
             check_era(where, rec.get("era"), "era")
@@ -206,13 +221,33 @@ def cross_layer(records, rep):
             for i, step in enumerate(rec.get("etymology", [])):
                 ref(where, step.get("source"), ["source"], f"etymology[{i}].source")
             ref(where, (rec.get("root") or {}).get("source"), ["source"], "root.source")
+        elif t == "theory":
+            check_era(where, rec.get("era"), "era")
+            for s in rec.get("sources", []):
+                ref(where, s, ["source"], "sources")
+            n = rec.get("framework_ref")
+            if n is not None and n not in fw_names_once():
+                rep.error(where, f"framework_ref '{n}' is not an entry name in jsonl/ (a theory needs its catalog entry first)")
+            for i, pr in enumerate(rec.get("predicts", []) or []):
+                ref(where, pr.get("archetype"), ["archetype"], f"predicts[{i}].archetype")
+                for r in pr.get("regions", []) or []:
+                    if r not in REGION_IDS:
+                        rep.error(where, f"predicts[{i}].regions '{r}' is not in schema/archetypes/regions.json")
+                if pr.get("kind") in ("present-in-regions", "absent-from-regions") and not pr.get("regions"):
+                    rep.error(where, f"predicts[{i}]: {pr['kind']} needs regions")
+        elif t == "survey":
+            ref(where, rec.get("archetype"), ["archetype"], "archetype")
+            ref(where, rec.get("source"), ["source"], "source")
+            if rec.get("culture_region") and rec["culture_region"] not in REGION_IDS:
+                rep.error(where, f"culture_region '{rec['culture_region']}' is not in schema/archetypes/regions.json")
         elif t == "motif":
             if rec.get("parent"):
                 ref(where, rec["parent"], ["motif"], "parent")
         elif t == "edge":
             f, to, fam, rel = rec.get("from"), rec.get("to"), rec.get("family"), rec.get("relation")
-            ref(where, f, ["figure", "archetype"], "from")
-            ref(where, to, ["figure", "archetype"], "to")
+            ends = EDGE_ENDS.get(fam, DEFAULT_ENDS)
+            ref(where, f, ends[0], "from")
+            ref(where, to, ends[1], "to")
             check_evidence(where, rec.get("evidence"), "evidence")
             check_evidence(where, rec.get("counter_evidence"), "counter_evidence")
             if f == to:
@@ -237,6 +272,16 @@ def cross_layer(records, rep):
                         f"historical edge runs backwards in time: {f} is first dated {sf[0]} "
                         f"({sf[2]}), after {to}'s latest date {st[1]} ({st[2]})",
                     )
+
+        if t == "edge" and rec.get("family") == "intellectual" and kind_of(rec.get("from")) == "theory" and kind_of(rec.get("to")) == "theory":
+            ef = era_bounds(by_id[rec["from"]][1].get("era"))
+            et = era_bounds(by_id[rec["to"]][1].get("era"))
+            if ef and et and ef[0] > et[1]:
+                rep.error(
+                    where,
+                    f"intellectual edge runs backwards in time: {rec['from']} begins {ef[0]}, "
+                    f"after {rec['to']} ends {et[1]}",
+                )
 
     # Motif codes used but not in the lookup table: informational only
     used = set()

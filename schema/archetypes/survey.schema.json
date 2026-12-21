@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/survey.schema.json",
+  "title": "Survey",
+  "description": "A recorded search: a source looked for an archetype in a stated body of material and did not find it. Only surveyed absences count against a theory; a region with no figure and no survey is simply not entered yet.",
+  "type": "object",
+  "required": ["type", "id", "archetype", "culture", "culture_region", "scope", "result", "source", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "survey" },
+    "id": { "$ref": "common.schema.json#/$defs/survey_id" },
+    "archetype": { "$ref": "common.schema.json#/$defs/archetype_id" },
+    "culture": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": { "label": { "type": "string" } }
+    },
+    "culture_region": { "description": "Reference region id from regions.json.", "type": "string", "pattern": "^[a-z-]+$" },
+    "scope": { "description": "What was searched: the corpus, collection or index, so others can repeat it.", "type": "string" },
+    "result": { "description": "absent = searched and not found. inconclusive = the material is too thin to say.", "enum": ["absent", "inconclusive"] },
+    "source": { "$ref": "common.schema.json#/$defs/source_id" },
+    "confidence": { "$ref": "common.schema.json#/$defs/confidence" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  }
+}

@@ -17,6 +17,8 @@ Every record is one JSON object per line (JSONL) with a `type` field naming its 
 | `edge` | `edge.schema.json` | A typed, evidence-backed claim between two figures or archetypes. | `edge:` |
 | `source` | `source.schema.json` | An edition, translation or study that other records cite. | `src:` |
 | `motif` | `motif.schema.json` | Lookup record for a Thompson motif or ATU tale type. | `tmi:` / `atu:` |
+| `theory` | `theory.schema.json` | A theory about archetypes (Jung, Frazer). Its parent is a framework-catalog entry; this record holds only its dates, mechanism and testable predictions. | `thy:` |
+| `survey` | `survey.schema.json` | A recorded search that looked for an archetype in a stated body of material and did not find it. | `svy:` |
 
 Shared pieces (era, language, place, confidence, status, evidence) are in `common.schema.json`.
 
@@ -32,6 +34,11 @@ Shared pieces (era, language, place, confidence, status, evidence) are in `commo
   - `historical` edges (`derived-from`, `borrowed-from`, `syncretized-with`, `literary-reception`, `cognate-name`) connect figures, run from the earlier to the later (`directed: true`), and may not carry a similarity `score`. The one exception is `shared-tradition`: two versions of one tradition where it is unclear which came first. It is undirected.
   - `resemblance` edges (`shares-motif`, `structural-parallel`, `functional-analogue`, `name-similarity`) are undirected and must say which `method` found them. A `shares-motif` edge must list the shared codes. A `name-similarity` edge can only be `low` or `speculative` confidence.
   - `classification` edges (`instance-of`, `sub-archetype-of`) point at an archetype.
+  - `intellectual` edges (`builds-on`, `borrows-term-from`, `uses-material-from`, `critiques`, `popularizes`) connect two theories. They always run from the earlier theory to the later one, and the relation names what the later one does with the earlier. They record how ideas travelled between scholars and never count as historical links between figures.
+  - `theory-claim` edges run from a theory to an archetype (`coins`, `adopts`, `redefines`, `rejects`) or to a figure (`cites-as-evidence`). They record what a theory says, not evidence inside the data.
+- **Theories sit under the framework catalog.** Every `theory` names its catalog entry in `framework_ref`, and the checker rejects a name that is not in `jsonl/`. The catalog entry holds the summary and criticisms; the theory record adds a `mechanism` (why the pattern recurs) and `predicts` (what the data should then show).
+- **Theory-made categories are marked.** An archetype's `coined_by` names the theory that introduced the category. A test of that theory against its own category is circular, and the research report will flag it.
+- **Absence needs a search.** A region with no figure means "not entered yet". Only a `survey` record, which names its source and what it searched, says an archetype was looked for and not found.
 - **Dates are ranges.** An era is `earliest` and `latest` as signed integer years (negative = BCE) plus the `basis` they rest on. An attestation must have a `composed` date, a `witnessed` date (oldest surviving copy), or both. It can also have `refers_to`, the date of the events it reports, when those are earlier than the text (Livy writing about 204 BCE).
 - **Inferred dates are labelled.** When a tradition must be older than its first record because a dated tradition derives from it, its date uses `basis: inferred-from-transmission` and says how in `note`. Oral traditions recorded late are the usual case.
 - **Index codes** are stored exactly as printed, as strings: `tmi:S51.1` for a Thompson motif, `atu:510A` for an ATU tale type. Attestations list both kinds in one `motifs` field.

@@ -17,8 +17,8 @@ Design:
   - Pure stdlib (no Jinja2, no external deps).
   - HTML built via small render_*() functions taking dict → string.
   - Carry-forward override: manifest is authoritative for 7 fields; JSONL is
-    authoritative for everything else. Mirrors the rule in
-    reference/backend_build_commitments.md.
+    authoritative for everything else.
+  - Everything the build needs is checked and loaded before docs/ is deleted.
 
 Run from the repo root:
   python3 tools/build_site.py
@@ -343,6 +343,15 @@ def build():
     # Build slug lookup for lineage resolution (case-insensitive on name)
     slug_lookup = {e["name"].lower(): "../entries/" + e["_slug"] for e in entries}
 
+    # Check inputs and load templates before deleting anything, so a missing
+    # file stops the build with docs/ still intact.
+    missing = [p for p in (TEMPLATE_DIR / "base.html", STATIC_DIR / "styles.css",
+                           STATIC_DIR / "filter.js") if not p.is_file()]
+    if missing:
+        sys.exit("Build stopped, docs/ not touched. Missing: "
+                 + ", ".join(str(p.relative_to(REPO_ROOT)) for p in missing))
+    base_template = load_template("base.html")
+
     # Clean output dir
     if OUTPUT_DIR.exists():
         shutil.rmtree(OUTPUT_DIR)
@@ -353,9 +362,6 @@ def build():
     for static_file in STATIC_DIR.iterdir():
         shutil.copy(static_file, OUTPUT_DIR / "static" / static_file.name)
     print(f"  static assets copied")
-
-    # Load templates
-    base_template = load_template("base.html")
 
     # Render entries
     for entry in entries:

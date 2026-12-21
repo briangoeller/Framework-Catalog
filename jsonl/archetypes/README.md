@@ -42,7 +42,29 @@ Chosen from the candidate list because each one either has a published phylogene
 | `smith-devil.jsonl` | Smith and the Devil (ATU 330) | reconstructed ancestor, Gambling Hansel | da Silva and Tehrani's phylogenetic dating to the Bronze Age |
 | `end-of-world.jsonl` | End of the world | Ragnarök, Revelation, the Five Suns, Pralaya | Witzel predicts it absent from Gondwana mythologies |
 
-`archetypes.jsonl` holds the twenty-one archetype records, `sources.jsonl` the 97 cited works, and `motifs.jsonl` the motif lookup.
+## Fourth set: Tier 2 candidates
+
+Chosen for coverage of the continuous traditions and for theories not yet in the data (Müller, Eliade, the historic-geographic method). Several reuse figures already entered: Moses and Romulus gain Exposed infant, the storm gods of Dragon-slayer gain Storm god, Hermes gains Psychopomp, Pangu gains Cosmic egg, and Ranginui and Papatūānuku gain Separation of sky and earth.
+
+| File | Archetype | Figures | Why it was chosen |
+| --- | --- | --- | --- |
+| `exposed-infant.jsonl` | Exposed infant | Sargon, Karna, Perseus, plus Moses and Romulus | Rank's birth-of-the-hero pattern; a possible borrowing chain from Sargon to Moses |
+| `sun-deity.jsonl` | Sun deity | Ra, Surya, Helios, Amaterasu, Inti, Tonatiuh | Present in every cradle; the core of Müller's solar mythology |
+| `moon-rabbit.jsonl` | Rabbit in the moon | Chinese moon hare, Sasa Jataka, Aztec moon rabbit | The same image in Asia and Mesoamerica with no known path |
+| `storm-god.jsonl` | Storm god | Teshub, Shango, Tlaloc, plus Baal, Tarhunz, Thor, Indra, Zeus | A documented chain of identifications across the Near East |
+| `shaman-journey.jsonl` | Shaman's soul journey | Evenk shaman, Iglulik angakkuq, Ju\|'hoan healer, Desana payé | Eliade's theory; the oldest continuous traditions |
+| `master-of-animals.jsonl` | Master of animals | Sedna, Vaí-mahsë, Artemis | Hunter-gatherer traditions; linked to the shamans who visit them |
+| `underworld-ruler.jsonl` | Underworld ruler | Ereshkigal, Hades, Yama, Mictlantecuhtli, Hel | Coverage of the cradles; links to Orpheus and Dying-and-rising |
+| `psychopomp.jsonl` | Psychopomp | Anubis, Xolotl, Valkyries, plus Hermes | Dog guides of the dead with no known contact; Hermanubis as a documented merger |
+| `swan-maiden.jsonl` | Swan maiden (ATU 400) | Urvashi, hagoromo, Völundarkviða swan maidens, Khori Buryat ancestress | Hatto's North Eurasian origin test |
+| `animal-bridegroom.jsonl` | Animal bridegroom (ATU 425) | Cupid and Psyche, Beauty and the Beast, East of the Sun | A second phylogenetic date from da Silva and Tehrani |
+| `star-husband.jsonl` | Star husband | North American star husband tales, Feather Woman | Thompson's textbook historic-geographic study |
+| `cosmic-egg.jsonl` | Cosmic egg | Phanes, Hiranyagarbha, the Kalevala teal's egg, plus Pangu | Witzel's Laurasian creation sequence |
+| `sky-earth-separation.jsonl` | Separation of sky and earth | Shu and Nut, An and Enlil, Ouranos, plus Ranginui and Papatūānuku | Witzel's Laurasian creation sequence; parallels the Kumarbi cycle |
+| `miraculous-conception.jsonl` | Miraculous conception | Huitzilopochtli, Jesus, Alan Qo'a, plus Karna | How often independent invention happens |
+| `hostile-twins.jsonl` | Hostile twins | Jacob and Esau, Iouskeha and Tawiscaron, Ohrmazd and Ahriman, plus Romulus | Separates rival twins from the cooperative Divine twins |
+
+`archetypes.jsonl` holds the thirty-six archetype records, `sources.jsonl` the 122 cited works, and `motifs.jsonl` the motif lookup.
 
 ## Coverage of first cultures
 
@@ -74,7 +96,7 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 
 ## Theories
 
-`theories.jsonl` holds 13 theories about archetypes, from Plato's Forms to Witzel (2012), with 11 intellectual edges between them and 15 claims about the seed archetypes and figures. Each theory's parent is a framework-catalog entry; seven parents that the catalog lacked were added as short entries in `jsonl/batch_46_archetype_theories.jsonl`, all marked `needs_verification`.
+`theories.jsonl` holds 16 theories about archetypes, from Plato's Forms to Witzel (2012), with 13 intellectual edges between them and 48 claims about the seed archetypes and figures. Each theory's parent is a framework-catalog entry; ten parents that the catalog lacked were added as short entries in `jsonl/batch_46_archetype_theories.jsonl` and `jsonl/batch_47_archetype_theories.jsonl`, all marked `needs_verification`.
 
 | Theory | Catalog parent | Mechanism | Claims about the seeds |
 | --- | --- | --- | --- |
@@ -82,14 +104,17 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 | Neoplatonic and Hermetic *archetypos* | Neo-Platonic Emanation | none | Jung borrows the term |
 | Bastian's elementary ideas | Elementargedanken | inherited-psyche | Influences Jung and Campbell |
 | Frazer | The Golden Bough | ritual-origin | Coins Dying-and-rising; cites Adonis, Osiris, Dumuzi, and two African origin-of-death stories |
-| Rank and Raglan | Rank-Raglan Hero Pattern | ritual-origin | Coins Hero; cites eight heroes with their Raglan scores |
+| Rank and Raglan | Rank-Raglan Hero Pattern | ritual-origin | Coins Hero; cites eight heroes with their Raglan scores; adopts Exposed infant and cites Rank's birth cases |
 | Jung | Jungian Archetypes | inherited-psyche | Adopts Great Mother, Trickster and Hero; cites Hermes |
 | Propp | Morphology of the Folktale | structural | Critiqued by Lévi-Strauss |
 | Campbell | Hero's Journey | inherited-psyche | Builds on Jung and Bastian; adopts Hero and predicts it in every region |
 | Neumann | Jungian Archetypes | inherited-psyche | Redefines Great Mother |
 | Lévi-Strauss | Structural Anthropology | structural | Adopts Trickster |
 | Dumézil | Trifunctional Hypothesis | common-descent | Adopts Divine twins; cites the Ashvins |
-| Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster, Primordial giant, End of the world; predicts them absent from sub-Saharan Africa and Australia |
+| Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster, Primordial giant, End of the world, Cosmic egg, Separation of sky and earth; predicts them absent from sub-Saharan Africa and Australia |
 | Vogler | Vogeler's Writer's Journey | prescriptive | Adopts Trickster |
+| Müller | Solar Mythology | nature-allegory | Adopts Sun deity; cites Surya and Helios; predicts links within Indo-European |
+| Eliade | Archaic Shamanism | common-descent | Adopts Shaman's soul journey; cites the Evenk shaman; predicts it in every region |
+| Krohn, Aarne, Thompson | Historic-Geographic Method | diffusion | Adopts Star husband and Swan maiden; predicts historical paths between swan-maiden versions |
 
 `arch:dying-rising` now has `coined_by: thy:frazer.golden-bough`, so a test of Frazer on that category will be flagged as circular. Jung's Shadow, Anima, Animus, Self and Persona are psychological archetypes with no myth figures, so they are not linked. The explorer draws theories in purple above the archetypes, and the research report has four theory queries (lineage, evidence base, theory-born categories and prediction tests).

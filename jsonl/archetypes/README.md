@@ -64,7 +64,22 @@ Chosen for coverage of the continuous traditions and for theories not yet in the
 | `miraculous-conception.jsonl` | Miraculous conception | Huitzilopochtli, Jesus, Alan Qo'a, plus Karna | How often independent invention happens |
 | `hostile-twins.jsonl` | Hostile twins | Jacob and Esau, Iouskeha and Tawiscaron, Ohrmazd and Ahriman, plus Romulus | Separates rival twins from the cooperative Divine twins |
 
-`archetypes.jsonl` holds the thirty-six archetype records, `sources.jsonl` the 122 cited works, and `motifs.jsonl` the motif lookup.
+## Fifth set: Tier 3 candidates
+
+Four of these categories were made by the theories that would be tested on them, so each carries `coined_by` and the report flags those tests as circular. They are kept because they record what 20th-century theory claimed: the Devouring mother, for example, is central to Jung and Neumann. The other four are narrow but defined by index codes.
+
+| File | Archetype | Figures | Why it was chosen |
+| --- | --- | --- | --- |
+| `divine-child.jsonl` | Divine child | Harpokrates, the child Krishna, the infant Zeus, plus Hermes | Coined by Jung and Kerényi (1941) |
+| `wise-old-man.jsonl` | Wise old man (mentor) | Merlin, Nestor, Odin as wanderer, Väinämöinen | Coined by Jung; Campbell's 'supernatural aid' and Vogler's 'mentor' |
+| `sacred-king.jsonl` | Sacred king and scapegoat | Rex Nemorensis, the Shilluk reth, the Greek pharmakos | Coined by Frazer; contested (Evans-Pritchard 1948) |
+| `devouring-mother.jsonl` | Devouring mother | Kali, Baba Yaga, plus Tiamat and the Hansel and Gretel witch | Jung's Terrible Mother (1912), redefined by Neumann (1955) |
+| `ogress.jsonl` | Ogress or child-eating witch (ATU 327) | Hansel and Gretel's witch, Yamauba, plus Baba Yaga | Index-defined overlap with the Devouring mother |
+| `sleeping-hero.jsonl` | Sleeping hero under the mountain | Barbarossa, Holger Danske, plus Arthur | A legend that attaches to whichever hero a nation needs |
+| `tower-to-heaven.jsonl` | Tower to heaven | Babel, African tower tales, Cholula | African versions collected by Frazer |
+| `golden-age.jsonl` | Golden age and lost paradise | Hesiod's golden race, Dilmun, Satya Yuga, plus Eden | Pairs with End of the world as the two ends of a cycle |
+
+`archetypes.jsonl` holds the forty-four archetype records, `sources.jsonl` the 139 cited works, and `motifs.jsonl` the motif lookup.
 
 ## Coverage of first cultures
 
@@ -96,19 +111,19 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 
 ## Theories
 
-`theories.jsonl` holds 16 theories about archetypes, from Plato's Forms to Witzel (2012), with 13 intellectual edges between them and 48 claims about the seed archetypes and figures. Each theory's parent is a framework-catalog entry; ten parents that the catalog lacked were added as short entries in `jsonl/batch_46_archetype_theories.jsonl` and `jsonl/batch_47_archetype_theories.jsonl`, all marked `needs_verification`.
+`theories.jsonl` holds 16 theories about archetypes, from Plato's Forms to Witzel (2012), with 13 intellectual edges between them and 60 claims about the seed archetypes and figures. Each theory's parent is a framework-catalog entry; ten parents that the catalog lacked were added as short entries in `jsonl/batch_46_archetype_theories.jsonl` and `jsonl/batch_47_archetype_theories.jsonl`, all marked `needs_verification`.
 
 | Theory | Catalog parent | Mechanism | Claims about the seeds |
 | --- | --- | --- | --- |
 | Plato's Forms | Theory of Forms | none | Jung borrows the term |
 | Neoplatonic and Hermetic *archetypos* | Neo-Platonic Emanation | none | Jung borrows the term |
 | Bastian's elementary ideas | Elementargedanken | inherited-psyche | Influences Jung and Campbell |
-| Frazer | The Golden Bough | ritual-origin | Coins Dying-and-rising; cites Adonis, Osiris, Dumuzi, and two African origin-of-death stories |
+| Frazer | The Golden Bough | ritual-origin | Coins Dying-and-rising and Sacred king; cites Adonis, Osiris, Dumuzi, and two African origin-of-death stories |
 | Rank and Raglan | Rank-Raglan Hero Pattern | ritual-origin | Coins Hero; cites eight heroes with their Raglan scores; adopts Exposed infant and cites Rank's birth cases |
-| Jung | Jungian Archetypes | inherited-psyche | Adopts Great Mother, Trickster and Hero; cites Hermes |
+| Jung | Jungian Archetypes | inherited-psyche | Adopts Great Mother, Trickster and Hero; coins Divine child, Wise old man and Devouring mother; cites Hermes |
 | Propp | Morphology of the Folktale | structural | Critiqued by Lévi-Strauss |
 | Campbell | Hero's Journey | inherited-psyche | Builds on Jung and Bastian; adopts Hero and predicts it in every region |
-| Neumann | Jungian Archetypes | inherited-psyche | Redefines Great Mother |
+| Neumann | Jungian Archetypes | inherited-psyche | Redefines Great Mother and Devouring mother |
 | Lévi-Strauss | Structural Anthropology | structural | Adopts Trickster |
 | Dumézil | Trifunctional Hypothesis | common-descent | Adopts Divine twins; cites the Ashvins |
 | Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster, Primordial giant, End of the world, Cosmic egg, Separation of sky and earth; predicts them absent from sub-Saharan Africa and Australia |

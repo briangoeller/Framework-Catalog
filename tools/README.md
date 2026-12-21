@@ -83,3 +83,16 @@ python3 tools/build_graph.py
 Edge model: `parent_of`/`child_of` merge into one parent → child edge; `derived_from` becomes source → derived; `siblings` is undirected. Each edge records which entry asserted it, so links listed by only one side are shown dashed as "one-sided". A reference that matches only an entry's alias (not its name) is linked but flagged "alias match". References that match nothing are listed, not drawn.
 
 To preview locally, serve the folder (the page fetches JSON, so opening the file directly won't work): `python3 -m http.server -d docs`.
+
+## `build_archetypes.py`
+
+Builds the archetype explorer (`docs/archetypes.html`) from `jsonl/archetypes/`. It writes `docs/data/archetypes.json`, with figures carrying their attestations and names and edges carrying their cited sources and the research threads, and copies the page and script from `tools/archetypes/`.
+
+```
+python3 tools/verify_archetypes.py && python3 tools/build_archetypes.py
+```
+
+The page shows archetypes as boxes and figures as dots. Historical links are solid blue, with an arrow when directed. Resemblances are dashed orange. Thicker means higher confidence, and faded or hollow means `proposed`. Click anything to see its evidence. "By date" places figures on a time axis at their earliest attested date. The side panel lists the research threads, with links into the graph. Deep links work: `archetypes.html#fig:akan.anansi`.
+
+`build_site.py` deletes and recreates `docs/`, which removes the graph and explorer pages. After running it, run `build_graph.py` and `build_archetypes.py` again.
+

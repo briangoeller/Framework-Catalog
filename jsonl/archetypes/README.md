@@ -10,7 +10,34 @@ First records for the archetype catalog. The schema is in `schema/archetypes/` a
 | `great-mother.jsonl` | Great Mother | Kubaba, Cybele, Magna Mater, Isis, Demeter | Documented cult transfers alongside a disputed origin |
 | `culture-hero.jsonl` | Culture hero | Prometheus, Amirani, Maui, Quetzalcoatl | Fire-bringers; overlaps with Trickster |
 
-`archetypes.jsonl` holds the five archetype records, `sources.jsonl` the 27 cited works, and `motifs.jsonl` the motif lookup.
+### Second set: first cultures
+
+Added so the seeds cover both the six early civilizations (the "cradles") and the oldest continuous traditions. The first five files also gained figures: Yu the Great (flood hero), Eshu, |Kaggen, Raven and Kutkh (trickster), Viracocha (culture hero), Pachamama and Papatūānuku (Great Mother), and Hainuwele (dying-and-rising).
+
+| File | Archetype | Figures | Why it was chosen |
+| --- | --- | --- | --- |
+| `sky-father.jsonl` | Sky father | reconstructed *Dyēus, Dyaus Pita, Zeus, Jupiter, Dievas, An, Tian, Ranginui, Olorun | The best case of a shared name inherited from a reconstructed ancestor, set beside sky gods with no linguistic link |
+| `dragon-slayer.jsonl` | Dragon-slayer | reconstructed *Trito, Indra, Thor, Marduk, Tarhunz, plus Zeus and Baal | A plot pattern found both within one language family and across families |
+| `persecuted-heroine.jsonl` | Persecuted heroine (ATU 510A) | Rhodopis, Ye Xian, Cenerentola, Cendrillon, Aschenputtel | A tale type with a 9th-century Chinese record that predates every European one |
+| `divine-twins.jsonl` | Divine twins | reconstructed twins, Ashvins, Dioskouroi, Ašvieniai, Maya Hero Twins, Ibeji, Tupinambá twins | Cognate twins in one family, unrelated twins in the Americas and West Africa |
+| `world-tree.jsonl` | World tree | Yggdrasil, Ashvattha, Maya ceiba, Siberian shamanic tree, Sanxingdui bronze tree | An object archetype, and the only one with a purely archaeological witness |
+| `creator-serpent.jsonl` | Creator serpent | Ngalyod (Kunwinjku), Wagyl (Noongar), plus Quetzalcoatl | Aboriginal Australian traditions, among the oldest continuous ones |
+
+Three figures are reconstructions from comparative linguistics (Proto-Indo-European *Dyēus, *Trito and the divine twins). Their era basis is `linguistic-reconstruction`, and the date and homeland are both debated.
+
+`archetypes.jsonl` holds the eleven archetype records, `sources.jsonl` the 58 cited works, and `motifs.jsonl` the motif lookup.
+
+## Coverage of first cultures
+
+Every figure carries a `culture_region`, one of the 18 reference regions in `schema/archetypes/regions.json`. Six are the cradles of early civilization (Mesopotamia and the Levant, the Nile, South Asia, China, Mesoamerica, the Andes). Seven are regions of the oldest continuous traditions (the Arctic and Siberia, West and Central Africa, Southern and East Africa, Australia, Oceania, North America, Amazonia). The `coverage-gaps` query in `tools/research_threads.py` counts figures per region and lists, for each archetype, the cradles it has no figure from yet.
+
+Every region now has at least one figure, but the spread is uneven: the Mediterranean has 11 and four regions have one. Read a gap as "not entered yet, or the evidence did not survive", never as "absent".
+
+Some limits are built into the evidence rather than the data:
+
+- The Indus script is undeciphered, so South Asia is represented by later Vedic texts.
+- Oral traditions in Africa, Australia, the Americas and the Arctic are known mainly from recordings made since the 19th century. Their first dates are the dates of recording.
+- For Aboriginal Australian figures only published, public material is used. Some related knowledge is restricted, and that boundary should be checked with the communities concerned.
 
 ## How much to trust it
 

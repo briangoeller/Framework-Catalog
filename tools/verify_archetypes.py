@@ -14,6 +14,7 @@ Two layers:
      - evidence attestations belong to one of the edge's two figures
      - no self-loops; no duplicate edges
      - archetype framework_refs name real entries in jsonl/
+     - figure culture_region is a region in schema/archetypes/regions.json
 
 It does not verify facts. A record that passes is well-formed and internally
 consistent, not true.
@@ -34,6 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = ROOT / "schema" / "archetypes"
 DEFAULT_GLOB = ROOT / "jsonl" / "archetypes"
 FRAMEWORK_DIR = ROOT / "jsonl"
+
+REGION_IDS = {r["id"] for r in json.loads((SCHEMA_DIR / "regions.json").read_text(encoding="utf-8"))["regions"]}
 
 RECORD_TYPES = ["archetype", "figure", "attestation", "name", "edge", "source", "motif"]
 
@@ -181,6 +184,8 @@ def cross_layer(records, rep):
                         rep.warn(where, f"framework_refs '{n}' is not an entry name in jsonl/")
         elif t == "figure":
             check_era(where, rec.get("era"), "era")
+            if rec.get("culture_region") and rec["culture_region"] not in REGION_IDS:
+                rep.error(where, f"culture_region '{rec['culture_region']}' is not in schema/archetypes/regions.json")
             for i, inst in enumerate(rec.get("instance_of", [])):
                 ref(where, inst.get("archetype"), ["archetype"], f"instance_of[{i}].archetype")
                 check_evidence(where, inst.get("evidence"), f"instance_of[{i}].evidence")

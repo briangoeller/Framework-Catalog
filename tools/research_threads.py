@@ -28,6 +28,8 @@ Queries:
   theory-born-categories  Archetypes that a theory coined, beside any dispute.
   theory-tests            Each theory prediction counted against the data,
                           flagged when the theory defined the category itself.
+  outside-tests           What recorded tests on outside data say about each
+                          theory, for and against.
 
 Usage:
   python3 tools/research_threads.py                  # jsonl/archetypes/*.jsonl
@@ -71,6 +73,7 @@ class Catalog:
         self.figures = [r for r in records if r["type"] == "figure"]
         self.archetypes = [r for r in records if r["type"] == "archetype"]
         self.theories = sorted((r for r in records if r["type"] == "theory"), key=lambda t: t["era"]["earliest"])
+        self.tests = [r for r in records if r["type"] == "test"]
         self.surveys = [r for r in records if r["type"] == "survey"]
         self.first_written = {}
         self.span = {}
@@ -399,6 +402,12 @@ def theory_tests(c):
     return out
 
 
+def outside_tests(c):
+    word = {"consistent-with": "is consistent with", "counts-against": "counts against", "undecided": "cannot decide on"}
+    return [f"`{f['theory']}`: {t['label']} ({t['run_on']}, `{t['id']}`) {word[f['bearing']]} {c.label(f['theory'])}. {f['statement']}"
+            for t in c.tests for f in t["findings"]]
+
+
 def shared_traits(c):
     """Trait words that recur across figures of different archetypes and regions."""
     by_trait = defaultdict(list)
@@ -441,6 +450,8 @@ QUERIES = [
      "Archetypes that exist as categories because a theory defined them. Testing that theory on its own category proves nothing."),
     ("theory-tests", "Theory predictions against the data", theory_tests,
      "Counts, not verdicts. The figures were chosen by hand and many regions are not yet entered, so a count can only point to where to look next."),
+    ("outside-tests", "Theories tested on outside data", outside_tests,
+     "Findings from statistical tests on data collected independently of this catalog. Each test record lists its limits."),
     ("shared-traits", "Dispositions shared across archetypes", shared_traits,
      "Trait words from figure dispositions that recur in at least three figures, two archetypes and two regions."),
 ]

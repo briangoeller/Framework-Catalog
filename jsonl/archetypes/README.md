@@ -79,7 +79,7 @@ Four of these categories were made by the theories that would be tested on them,
 | `tower-to-heaven.jsonl` | Tower to heaven | Babel, African tower tales, Cholula | African versions collected by Frazer |
 | `golden-age.jsonl` | Golden age and lost paradise | Hesiod's golden race, Dilmun, Satya Yuga, plus Eden | Pairs with End of the world as the two ends of a cycle |
 
-`archetypes.jsonl` holds the forty-four archetype records, `sources.jsonl` the 139 cited works, and `motifs.jsonl` the motif lookup.
+`archetypes.jsonl` holds the forty-four archetype records, `sources.jsonl` the 141 works cited there, `motifs.jsonl` the motif lookup, and `tests.jsonl` the statistical tests run on outside data (method and output in `analysis/`).
 
 ## Coverage of first cultures
 

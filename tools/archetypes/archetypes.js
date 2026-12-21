@@ -595,6 +595,9 @@
       const tests = data.threads.filter((th) => th.key === "theory-tests")
         .flatMap((th) => th.items.filter((x) => x.startsWith("`" + t.id + "`")))
         .map((x) => `<li>${threadItem(x)}</li>`);
+      const outside = data.threads.filter((th) => th.key === "outside-tests")
+        .flatMap((th) => th.items.filter((x) => x.startsWith("`" + t.id + "`")))
+        .map((x) => `<li>${threadItem(x)}</li>`);
       panel.innerHTML = back +
         `<h2>${esc(t.label)}</h2>` +
         `<p class="p-meta">theory · ${esc(era(t.era))} · ${esc(t.mechanism)} ${statusTag(t.status)}<br>` +
@@ -605,6 +608,7 @@
         block("Taken up by", lines((l) => l.family === "intellectual" && l.source.id === t.id)) +
         block("Claims", lines((l) => l.family === "theory-claim")) +
         block("Predicts", preds) + block("Tested against the data", tests) +
+        block("Tested on outside data", outside) +
         ((t.sources || []).length ? `<h3>Sources</h3>${t.sources.map((sid) => cite(sid)).join("")}` : "") +
         `<p class="note"><code>${esc(t.id)}</code></p>`;
     }

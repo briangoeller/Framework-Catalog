@@ -19,6 +19,7 @@ Every record is one JSON object per line (JSONL) with a `type` field naming its 
 | `motif` | `motif.schema.json` | Lookup record for a Thompson motif or ATU tale type. | `tmi:` / `atu:` |
 | `theory` | `theory.schema.json` | A theory about archetypes (Jung, Frazer). Its parent is a framework-catalog entry; this record holds only its dates, mechanism and testable predictions. | `thy:` |
 | `survey` | `survey.schema.json` | A recorded search that looked for an archetype in a stated body of material and did not find it. | `svy:` |
+| `test` | `test.schema.json` | A statistical test on outside data, with its limits and what it says about each theory. | `tst:` |
 
 Shared pieces (era, language, place, confidence, status, evidence) are in `common.schema.json`.
 
@@ -40,6 +41,7 @@ Shared pieces (era, language, place, confidence, status, evidence) are in `commo
 - **Theory-made categories are marked.** An archetype's `coined_by` names the theory that introduced the category. A test of that theory against its own category is circular, and the research report will flag it.
 - **Dispositions describe, they do not classify.** A figure's optional `disposition` says how it characteristically acts, as conditional tendencies ("when the waters are held back, kills the serpent"), with a `bearer` (person, being, group, object, place, age or event), a one-line `summary`, short `traits` words that can be counted, and the `basis` sources it reads from. It is an interpretation, so it carries its own `status`, and it is never used to decide `instance_of`.
 - **Absence needs a search.** A region with no figure means "not entered yet". Only a `survey` record, which names its source and what it searched, says an archetype was looked for and not found.
+- **Tests are evidence about theories only.** A `test` record names its analysis folder in `analysis/`, and each finding says whether it is `consistent-with` a theory, `counts-against` it, or leaves it `undecided`. It never creates a link between figures.
 - **Dates are ranges.** An era is `earliest` and `latest` as signed integer years (negative = BCE) plus the `basis` they rest on. An attestation must have a `composed` date, a `witnessed` date (oldest surviving copy), or both. It can also have `refers_to`, the date of the events it reports, when those are earlier than the text (Livy writing about 204 BCE).
 - **Inferred dates are labelled.** When a tradition must be older than its first record because a dated tradition derives from it, its date uses `basis: inferred-from-transmission` and says how in `note`. Oral traditions recorded late are the usual case.
 - **Index codes** are stored exactly as printed, as strings: `tmi:S51.1` for a Thompson motif, `atu:510A` for an ATU tale type. Attestations list both kinds in one `motifs` field.

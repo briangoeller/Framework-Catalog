@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/briangoeller/Framework-Catalog/schema/archetypes/test.schema.json",
+  "title": "Test",
+  "description": "A statistical test run on outside data, and what it says about each theory. The method and pass marks live in the analysis folder it names. Its findings are evidence about theories, never historical links between figures.",
+  "type": "object",
+  "required": ["type", "id", "label", "question", "run_on", "analysis", "data_sources", "sample", "result", "findings", "limits", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "test" },
+    "id": { "$ref": "common.schema.json#/$defs/test_id" },
+    "label": { "type": "string" },
+    "question": { "type": "string" },
+    "run_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "analysis": { "description": "Folder in this repo with the protocol, code and full output.", "type": "string" },
+    "data_sources": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/source_id" } },
+    "sample": { "type": "string" },
+    "result": { "description": "The main numbers, in plain words.", "type": "string" },
+    "archetypes": { "description": "Archetypes in this catalog that the tested material stands for.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/archetype_id" } },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["theory", "bearing", "statement"],
+        "additionalProperties": false,
+        "properties": {
+          "theory": { "$ref": "common.schema.json#/$defs/theory_id" },
+          "bearing": { "description": "consistent-with = the theory expected this result. counts-against = it expected otherwise. undecided = the test cannot tell.", "enum": ["consistent-with", "counts-against", "undecided"] },
+          "statement": { "type": "string" }
+        }
+      }
+    },
+    "limits": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "notes": { "type": "string" }
+  }
+}

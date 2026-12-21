@@ -65,6 +65,7 @@ Lists research threads in the archetype catalog: patterns in the data worth a pe
 | `theory-evidence` | The regions of the figures each theory cites, and how widely the archetypes it adopts are attested |
 | `theory-born-categories` | Archetypes a theory coined, with any dispute; tests of that theory on them are circular |
 | `theory-tests` | Each theory prediction counted against the data, flagged when the theory defined the category |
+| `outside-tests` | What recorded tests on outside data say about each theory |
 
 ```
 python3 tools/research_threads.py                    # print the report

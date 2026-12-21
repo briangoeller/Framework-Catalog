@@ -1,0 +1,77 @@
+peoples 642 missing codes {'theft-of-fire': ['d4aa']}
+{'trickster': (72, 488), 'hero': (20, 351), 'devouring-mother': (16, 178), 'wonder-child': (11, 152), 'flood': (13, 93), 'earth-diver': (7, 146), 'cosmic-hunt': (14, 112), 'origin-of-death': (20, 201), 'theft-of-fire': (16, 157), 'magic-flight': (9, 163), 'magic-wife': (10, 142), 'sky-axis': (12, 157)} (motifs, peoples)
+CHECK 1 relatives >3000km, archetype sets: +0.336 sd, p=0.0010, about 608 related pairs per set
+  whole catalogue: +1.078 sd p=0.0033 pairs 3945
+CHECK 2 synthetic no-geography: mean r +0.0020, sd 0.0039, significant 2/100
+
+== Main
+PRIMARY all archetypes: r=-0.195 p=0.0010 shuffled sd=0.003
+  trickster: r=-0.301 p=0.0033 shuffled sd=0.004
+  hero: r=-0.218 p=0.0033 shuffled sd=0.005
+  devouring-mother: r=-0.258 p=0.0033 shuffled sd=0.012
+  wonder-child: r=-0.130 p=0.0033 shuffled sd=0.013
+  flood: r=-0.209 p=0.0033 shuffled sd=0.014
+  earth-diver: r=-0.205 p=0.0033 shuffled sd=0.014
+  cosmic-hunt: r=-0.175 p=0.0033 shuffled sd=0.013
+  origin-of-death: r=-0.181 p=0.0033 shuffled sd=0.009
+  theft-of-fire: r=-0.158 p=0.0033 shuffled sd=0.009
+  magic-flight: r=-0.184 p=0.0033 shuffled sd=0.011
+  magic-wife: r=-0.197 p=0.0033 shuffled sd=0.011
+  sky-axis: r=-0.123 p=0.0033 shuffled sd=0.010
+Jung four: r=-0.227 p=0.0010 shuffled sd=0.005
+other eight: r=-0.179 p=0.0010 shuffled sd=0.004
+great-circle distance: r=-0.183 p=0.0010 shuffled sd=0.003
+same family, distance matched: +0.336 sd p=0.0010
+bands all [(0, 0.296), (1000, 0.152), (2500, 0.055), (5000, -0.019), (10000, -0.045), (15000, -0.059), (20000, -0.028)]
+bands jung [(0, 0.279), (1000, 0.155), (2500, 0.067), (5000, 0.002), (10000, -0.044), (15000, -0.051), (20000, -0.04)]
+bands other [(0, 0.305), (1000, 0.151), (2500, 0.049), (5000, -0.03), (10000, -0.045), (15000, -0.063), (20000, -0.022)]
+
+== Stress tests
+r with latitude gap -0.132
+distance, latitude gap held fixed -0.159
+unrelated families only -0.157
+pairs over 1000 km only -0.158
+pairs over 3000 km only -0.082
+pairs over 5000 km only -0.041
+pairs over 10000 km only -0.008
+within Africa: r=-0.133 p=0.0033 shuffled sd=0.019
+within North America: r=-0.201 p=0.0033 shuffled sd=0.009
+within South America: r=-0.154 p=0.0033 shuffled sd=0.015
+within Asia: r=-0.222 p=0.0033 shuffled sd=0.008
+no Europe: r=-0.182 p=0.0033 shuffled sd=0.004
+100+ motifs recorded: r=-0.240 p=0.0033 shuffled sd=0.005
+trickster without animal-identity motifs: r=-0.366 p=0.0033 shuffled sd=0.007
+leave one out [('trickster', np.float64(-0.185)), ('hero', np.float64(-0.193)), ('devouring-mother', np.float64(-0.189)), ('wonder-child', np.float64(-0.201)), ('flood', np.float64(-0.194)), ('earth-diver', np.float64(-0.194)), ('cosmic-hunt', np.float64(-0.197)), ('origin-of-death', np.float64(-0.196)), ('theft-of-fire', np.float64(-0.198)), ('magic-flight', np.float64(-0.196)), ('magic-wife', np.float64(-0.195)), ('sky-axis', np.float64(-0.202))]
+
+== Jung sets against matched random motif sets
+trickster: r=-0.301; matched random sets mean -0.257 sd 0.034; flatter than 10% of them
+hero: r=-0.218; matched random sets mean -0.261 sd 0.061; flatter than 76% of them
+devouring-mother: r=-0.258; matched random sets mean -0.308 sd 0.106; flatter than 63% of them
+wonder-child: r=-0.130; matched random sets mean -0.291 sd 0.113; flatter than 94% of them
+Jung four pooled: -0.227; random mean -0.279, 5th to 95th percentile -0.355 to -0.210; flatter than 90% (pass mark was 95%)
+
+== Presence
+well-recorded peoples 282
+trickster 98% {'Africa': '14/14', 'Asia': '118/121', 'Australia': '0/0', 'Europe': '46/46', 'Khoisan': '0/0', 'North America': '68/69', 'Oceania': '0/0', 'South America': '30/32'} | all 40+: {'Australia': '3/3', 'Khoisan': '2/2', 'Oceania': '13/25'}
+hero 94% {'Africa': '11/14', 'Asia': '110/121', 'Australia': '0/0', 'Europe': '45/46', 'Khoisan': '0/0', 'North America': '68/69', 'Oceania': '0/0', 'South America': '30/32'} | all 40+: {'Australia': '0/3', 'Khoisan': '2/2', 'Oceania': '18/25'}
+devouring-mother 78% {'Africa': '12/14', 'Asia': '88/121', 'Australia': '0/0', 'Europe': '37/46', 'Khoisan': '0/0', 'North America': '60/69', 'Oceania': '0/0', 'South America': '24/32'} | all 40+: {'Australia': '2/3', 'Khoisan': '1/2', 'Oceania': '15/25'}
+wonder-child 70% {'Africa': '12/14', 'Asia': '100/121', 'Australia': '0/0', 'Europe': '41/46', 'Khoisan': '0/0', 'North America': '30/69', 'Oceania': '0/0', 'South America': '15/32'} | all 40+: {'Australia': '1/3', 'Khoisan': '0/2', 'Oceania': '6/25'}
+flood 52% {'Africa': '7/14', 'Asia': '68/121', 'Australia': '0/0', 'Europe': '13/46', 'Khoisan': '0/0', 'North America': '31/69', 'Oceania': '0/0', 'South America': '27/32'} | all 40+: {'Australia': '1/3', 'Khoisan': '0/2', 'Oceania': '5/25'}
+earth-diver 37% {'Africa': '0/14', 'Asia': '46/121', 'Australia': '0/0', 'Europe': '12/46', 'Khoisan': '0/0', 'North America': '43/69', 'Oceania': '0/0', 'South America': '3/32'} | all 40+: {'Australia': '1/3', 'Khoisan': '0/2', 'Oceania': '1/25'}
+cosmic-hunt 33% {'Africa': '3/14', 'Asia': '46/121', 'Australia': '0/0', 'Europe': '6/46', 'Khoisan': '0/0', 'North America': '28/69', 'Oceania': '0/0', 'South America': '11/32'} | all 40+: {'Australia': '2/3', 'Khoisan': '2/2', 'Oceania': '1/25'}
+origin-of-death 52% {'Africa': '8/14', 'Asia': '71/121', 'Australia': '0/0', 'Europe': '23/46', 'Khoisan': '0/0', 'North America': '24/69', 'Oceania': '0/0', 'South America': '22/32'} | all 40+: {'Australia': '3/3', 'Khoisan': '2/2', 'Oceania': '17/25'}
+theft-of-fire 44% {'Africa': '2/14', 'Asia': '34/121', 'Australia': '0/0', 'Europe': '11/46', 'Khoisan': '0/0', 'North America': '50/69', 'Oceania': '0/0', 'South America': '28/32'} | all 40+: {'Australia': '2/3', 'Khoisan': '2/2', 'Oceania': '13/25'}
+magic-flight 65% {'Africa': '6/14', 'Asia': '90/121', 'Australia': '0/0', 'Europe': '41/46', 'Khoisan': '0/0', 'North America': '38/69', 'Oceania': '0/0', 'South America': '7/32'} | all 40+: {'Australia': '0/3', 'Khoisan': '1/2', 'Oceania': '7/25'}
+magic-wife 65% {'Africa': '7/14', 'Asia': '92/121', 'Australia': '0/0', 'Europe': '34/46', 'Khoisan': '0/0', 'North America': '23/69', 'Oceania': '0/0', 'South America': '26/32'} | all 40+: {'Australia': '1/3', 'Khoisan': '1/2', 'Oceania': '12/25'}
+sky-axis 51% {'Africa': '9/14', 'Asia': '70/121', 'Australia': '0/0', 'Europe': '15/46', 'Khoisan': '0/0', 'North America': '24/69', 'Oceania': '0/0', 'South America': '26/32'} | all 40+: {'Australia': '3/3', 'Khoisan': '2/2', 'Oceania': '22/25'}
+{'trickster': 72, 'hero': 20, 'devouring-mother': 16, 'wonder-child': 11, 'flood': 13, 'earth-diver': 7, 'cosmic-hunt': 14, 'origin-of-death': 20, 'theft-of-fire': 16, 'magic-flight': 9, 'magic-wife': 10, 'sky-axis': 12}
+Share of well-recorded peoples (100+ motifs) with any motif of the set, against 300 matched random sets
+trickster 98%; random 99% (5-95%: 98%-100%); wider than 4%
+hero 94%; random 93% (5-95%: 88%-96%); wider than 54%
+devouring-mother 78%; random 76% (5-95%: 70%-83%); wider than 69%
+wonder-child 70%; random 76% (5-95%: 68%-82%); wider than 12%
+Arnham Land 66 [('m29a', 'Trickster-raven'), ('m29u', 'Trickster is the Moon')]
+Bushmen 60 [('f61', 'Trickster rapes a woman who carries him on her back'), ('k32', 'The false wife'), ('m29b', 'Trickster-fox, jackal or coyote')]
+Central Australia 41 [('m29u', 'Trickster is the Moon')]
+Khoikhoi 70 [('k32', 'The false wife'), ('m29b', 'Trickster-fox, jackal or coyote')]
+SE Australia 81 [('m29a', 'Trickster-raven')]

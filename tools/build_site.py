@@ -184,13 +184,13 @@ def render_entry_page(entry, slug_lookup, template):
 </header>
 
 <section class="extended-summary">
-  <p>{esc(entry.get("extended_summary", ""))}</p>
+  <p>{dates.render_html(entry, entry.get("extended_summary", ""), circa=False)}</p>
 </section>
 
 <section class="metadata-grid">
   <div class="field">
     <h3>Originators</h3>
-    <p>{esc(entry.get("originators", "—"))} {confidence_badge(entry.get("originators_confidence"))}</p>
+    <p>{dates.render_html(entry, entry.get("originators", "—"), circa=False)} {confidence_badge(entry.get("originators_confidence"))}</p>
   </div>
   <div class="field">
     <h3>Year / Decade</h3>

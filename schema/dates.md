@@ -13,7 +13,7 @@ How the framework catalog shows that a date is approximate, doubtful, disputed o
 - A wrong date gets no mark. Correct it.
 - Decades, centuries and ranges stay plain. "1970s" already states its precision.
 - An unchecked date gets no `?`. Use `?` only with a specific reason.
-- Marks go in `year_or_decade`. `?` may also be used in `primary_sources`, as in `Coerver, W. (1981?).`
+- `~` and "or" go in `year_or_decade` only. `?` may also be used in `primary_sources`, `originators` and `extended_summary`, as in `Coerver, W. (1981?).` Mark the date everywhere it appears in those fields.
 - `~` and `?` come from ISO 8601-2 (Extended Date/Time Format). That standard writes `~` after the date; the catalog writes it before.
 
 ## Fields
@@ -25,10 +25,10 @@ All three are optional.
   - `sourced`: every date has been looked up and `date_sources` says where. No date may still carry `?`.
   - `reviewed`: a person has confirmed the dates.
 - `date_sources`: a list of the sources used.
-- `date_notes`: one item for each `?` or "or" date, with `date` (exactly as written), `reason`, and `founding: true` if it is the framework's founding date.
+- `date_notes`: one item for each `?` or "or" date, with `date` (exactly as written), `reason`, `founding: true` if it is the framework's founding date, and `main_source: true` if the doubt is about the framework's main source.
 
 ```json
-"date_notes": [{"date": "1981?", "reason": "Title not found in any library record.", "founding": true}]
+"date_notes": [{"date": "1981?", "reason": "Title not found in any library record.", "founding": true, "main_source": true}]
 ```
 
 ## Effect on confidence
@@ -38,6 +38,11 @@ All three are optional.
 - Founding date marked `?`: `low`, and `needs_verification` is true.
 - Founding date disputed: `medium` at most.
 - `~` has no effect. An approximate date can be well established.
+
+`sources_confidence` follows the same pattern.
+
+- Main source marked `?`: `low`, and `needs_verification` is true.
+- Main source disputed, or any other source marked `?`: `medium` at most.
 
 ## Check
 

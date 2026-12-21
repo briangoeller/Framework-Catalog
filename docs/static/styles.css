@@ -213,7 +213,8 @@ code { font-family: var(--mono); font-size: 0.85em; }
 .conf-missing { color: var(--muted); }
 
 /* ---- Date marks (schema/dates.md) ---- */
-.metadata-grid .field p { position: relative; }
+.metadata-grid .field p,
+.extended-summary p { position: relative; }
 .date-mark {
   border-bottom: 2px dotted var(--flag);
   cursor: help;

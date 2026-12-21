@@ -19,6 +19,7 @@ STATUS_LABELS = {
 _ERA = r"(?:\s?(?:BCE|CE))?"
 DOUBTFUL = re.compile(r"~?\d+s?" + _ERA + r"\?")
 DISPUTED = re.compile(r"~?\d+s?" + _ERA + r" or ~?\d+s?" + _ERA)
+MARK_FIELDS = ("year_or_decade", "primary_sources", "originators", "extended_summary")
 OLD_CIRCA = re.compile(r"\b(?:c|ca)\.\s?(?=\d)|\bcirca\s(?=\d)", re.IGNORECASE)
 
 
@@ -28,11 +29,12 @@ def status_of(entry):
 
 
 def find_marks(entry):
-    """Every marked date, in the two fields where marks are allowed."""
+    """Every marked date. '?' is allowed in four fields, 'or' only in the date field."""
     year = str(entry.get("year_or_decade") or "")
-    sources = str(entry.get("primary_sources") or "")
-    return (set(DOUBTFUL.findall(year)) | set(DISPUTED.findall(year))
-            | set(DOUBTFUL.findall(sources)))
+    marks = set(DISPUTED.findall(year))
+    for field in MARK_FIELDS:
+        marks |= set(DOUBTFUL.findall(str(entry.get(field) or "")))
+    return marks
 
 
 def check_entry(entry):
@@ -42,6 +44,7 @@ def check_entry(entry):
     notes = entry.get("date_notes") or []
     marks = find_marks(entry)
     conf = entry.get("year_confidence")
+    src_conf = entry.get("sources_confidence")
     flagged = entry.get("needs_verification") in (True, "true", "True")
 
     if status not in STATUSES:
@@ -64,6 +67,15 @@ def check_entry(entry):
             if " or " in date and conf == "high":
                 errors.append(f"founding date '{date}' is disputed, so year_confidence "
                               "cannot be high")
+        if note.get("main_source"):
+            if date.endswith("?") and not (src_conf == "low" and flagged):
+                errors.append(f"main source '{date}' is doubtful, so sources_confidence "
+                              "must be low and needs_verification true")
+            if " or " in date and src_conf == "high":
+                errors.append(f"main source '{date}' is disputed, so sources_confidence "
+                              "cannot be high")
+    if DOUBTFUL.search(str(entry.get("primary_sources") or "")) and src_conf == "high":
+        errors.append("a source is marked '?', so sources_confidence cannot be high")
     for mark in sorted(marks - noted):
         errors.append(f"marked date '{mark}' has no reason in date_notes")
 

@@ -8,8 +8,9 @@ Two layers:
      - ids are unique
      - every reference resolves (figures, archetypes, attestations, sources)
      - era ranges have earliest <= latest
-     - a historical edge cannot run backwards in time: the source figure's
-       earliest attested date must not be later than the target's latest
+     - a directed historical edge cannot run backwards in time: the source
+       figure's earliest attested date must not be later than the target's
+       latest (dates from composed, witnessed and refers_to)
      - evidence attestations belong to one of the edge's two figures
      - no self-loops; no duplicate edges
      - archetype framework_refs name real entries in jsonl/
@@ -149,7 +150,7 @@ def cross_layer(records, rep):
     attested = defaultdict(list)
     for where, rec in records:
         if rec["type"] == "attestation":
-            for field in ("composed", "witnessed"):
+            for field in ("composed", "witnessed", "refers_to"):
                 b = era_bounds(rec.get(field))
                 if b:
                     attested[rec.get("figure")].append(b)
@@ -194,6 +195,7 @@ def cross_layer(records, rep):
             ref(where, rec.get("source"), ["source"], "source")
             check_era(where, rec.get("composed"), "composed")
             check_era(where, rec.get("witnessed"), "witnessed")
+            check_era(where, rec.get("refers_to"), "refers_to")
         elif t == "name":
             ref(where, rec.get("figure"), ["figure"], "figure")
             for i, step in enumerate(rec.get("etymology", [])):
@@ -219,7 +221,7 @@ def cross_layer(records, rep):
                     hit = by_id.get(a)
                     if hit and hit[1]["type"] == "attestation" and hit[1].get("figure") not in (f, to):
                         rep.warn(where, f"evidence attestation '{a}' attests neither {f} nor {to}")
-            if fam == "historical" and kind_of(f) == "figure" and kind_of(to) == "figure":
+            if fam == "historical" and rec.get("directed") and kind_of(f) == "figure" and kind_of(to) == "figure":
                 sf, st = span(f), span(to)
                 if sf is None or st is None:
                     missing = f if sf is None else to

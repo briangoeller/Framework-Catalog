@@ -29,10 +29,11 @@ Shared pieces (era, language, place, confidence, status, evidence) are in `commo
   - `low`: single source, or proposed by Claude.
   - `speculative`: a research lead only.
 - **Edge families never mix.**
-  - `historical` edges (`derived-from`, `borrowed-from`, `syncretized-with`, `literary-reception`, `cognate-name`) connect figures, run from the earlier to the later (`directed: true`), and may not carry a similarity `score`.
+  - `historical` edges (`derived-from`, `borrowed-from`, `syncretized-with`, `literary-reception`, `cognate-name`) connect figures, run from the earlier to the later (`directed: true`), and may not carry a similarity `score`. The one exception is `shared-tradition`: two versions of one tradition where it is unclear which came first. It is undirected.
   - `resemblance` edges (`shares-motif`, `structural-parallel`, `functional-analogue`, `name-similarity`) are undirected and must say which `method` found them. A `shares-motif` edge must list the shared codes. A `name-similarity` edge can only be `low` or `speculative` confidence.
   - `classification` edges (`instance-of`, `sub-archetype-of`) point at an archetype.
-- **Dates are ranges.** An era is `earliest` and `latest` as signed integer years (negative = BCE) plus the `basis` they rest on. An attestation must have a `composed` date, a `witnessed` date (oldest surviving copy), or both.
+- **Dates are ranges.** An era is `earliest` and `latest` as signed integer years (negative = BCE) plus the `basis` they rest on. An attestation must have a `composed` date, a `witnessed` date (oldest surviving copy), or both. It can also have `refers_to`, the date of the events it reports, when those are earlier than the text (Livy writing about 204 BCE).
+- **Inferred dates are labelled.** When a tradition must be older than its first record because a dated tradition derives from it, its date uses `basis: inferred-from-transmission` and says how in `note`. Oral traditions recorded late are the usual case.
 - **Index codes** are stored exactly as printed, as strings: `tmi:S51.1` for a Thompson motif, `atu:510A` for an ATU tale type. Attestations list both kinds in one `motifs` field.
 
 Checks that need more than one record, such as resolving ids or confirming that a historical edge runs forward in time, are in `tools/verify_archetypes.py`. See `tools/README.md`.

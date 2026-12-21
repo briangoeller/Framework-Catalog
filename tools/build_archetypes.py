@@ -56,7 +56,9 @@ def build(records):
             span=list(span) if span else None,
         ))
 
-    edges = [e for e in by_type["edge"]]
+    # Theory edges get their own layer in a later step; until then the
+    # explorer shows figure and archetype edges only.
+    edges = [e for e in by_type["edge"] if e["family"] not in ("intellectual", "theory-claim")]
     degree = Counter()
     for e in edges:
         degree[e["from"]] += 1

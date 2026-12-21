@@ -54,3 +54,25 @@ Entering real cases exposed four gaps. Three are fixed in the schema; the fourth
 2. **Oral traditions recorded late.** Fixed: era `basis: inferred-from-transmission`. Anansi was written down in Ghana (1930) after the Jamaican Anancy (1907); its earlier date is now labelled as inferred from that transmission.
 3. **Texts that report earlier events.** Fixed: attestation `refers_to`. Livy wrote about 27 BCE to 17 CE, and reports the Magna Mater's arrival in 204 BCE.
 4. **Influence argued from a late-recorded tradition.** Not a schema change. Some scholars argue the Caucasian Amirani legend influenced Prometheus, but Amirani is recorded about 2,500 years after Hesiod. Without a cited older date there is nothing to put in the data, so the pair stays a resemblance edge and `tools/research_threads.py` lists it under one-way dating. A source that dates the Amirani tradition earlier could be recorded with `inferred-from-transmission` or `scholarly-estimate`.
+
+## Theories
+
+`theories.jsonl` holds 13 theories about archetypes, from Plato's Forms to Witzel (2012), with 11 intellectual edges between them and 15 claims about the seed archetypes and figures. Each theory's parent is a framework-catalog entry; seven parents that the catalog lacked were added as short entries in `jsonl/batch_46_archetype_theories.jsonl`, all marked `needs_verification`.
+
+| Theory | Catalog parent | Mechanism | Claims about the seeds |
+| --- | --- | --- | --- |
+| Plato's Forms | Theory of Forms | none | Jung borrows the term |
+| Neoplatonic and Hermetic *archetypos* | Neo-Platonic Emanation | none | Jung borrows the term |
+| Bastian's elementary ideas | Elementargedanken | inherited-psyche | Influences Jung and Campbell |
+| Frazer | The Golden Bough | ritual-origin | Coins Dying-and-rising; cites Adonis, Osiris, Dumuzi |
+| Rank and Raglan | Rank-Raglan Hero Pattern | ritual-origin | None yet: needs a Hero archetype |
+| Jung | Jungian Archetypes | inherited-psyche | Adopts Great Mother and Trickster; cites Hermes |
+| Propp | Morphology of the Folktale | structural | Critiqued by Lévi-Strauss |
+| Campbell | Hero's Journey | inherited-psyche | Builds on Jung and Bastian |
+| Neumann | Jungian Archetypes | inherited-psyche | Redefines Great Mother |
+| Lévi-Strauss | Structural Anthropology | structural | Adopts Trickster |
+| Dumézil | Trifunctional Hypothesis | common-descent | Adopts Divine twins; cites the Ashvins |
+| Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster; predicts them absent from sub-Saharan Africa and Australia |
+| Vogler | Vogeler's Writer's Journey | prescriptive | Adopts Trickster |
+
+`arch:dying-rising` now has `coined_by: thy:frazer.golden-bough`, so a test of Frazer on that category will be flagged as circular. Jung's Shadow, Anima, Animus, Self and Persona are psychological archetypes with no myth figures, so they are not linked. The explorer does not draw theory edges yet; that comes with the theory queries.

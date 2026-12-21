@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lineage graph — Framework Catalog</title>
+  <link rel="stylesheet" href="static/styles.css" />
+  <style>
+    /* Graph view. Edge colours are the first three slots of the validated
+       reference palette (all-pairs safe for 3 series), light and dark steps. */
+    .viz-root {
+      color-scheme: light;
+      --surface-1: #fdfdfb;
+      --surface-2: #f4f2ed;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6a6a6a;
+      --line: #d8d4cc;
+      --node: #5c5c5c;
+      --node-dim: #d9d6cf;
+      --edge-hierarchy: #257de0;
+      --edge-derived: #f47230;
+      --edge-sibling: #00b894;
+      --flag: #b8542a;
+      --focus: #1a1a1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:where(:not([data-theme="light"])) .viz-root {
+        color-scheme: dark;
+        --surface-1: #191919;
+        --surface-2: #232323;
+        --text-primary: #efefef;
+        --text-secondary: #9c9c9c;
+        --line: #3a3a3a;
+        --node: #b5b5b5;
+        --node-dim: #3a3a3a;
+        --edge-hierarchy: #338ced;
+        --edge-derived: #e76624;
+        --edge-sibling: #00a888;
+        --flag: #e07a4a;
+        --focus: #ffffff;
+      }
+    }
+    html, body { height: 100%; }
+    body.graph-page { margin: 0; overflow: hidden; }
+    .viz-root {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      grid-template-rows: auto auto 1fr;
+      height: 100vh;
+      background: var(--surface-1);
+      color: var(--text-primary);
+      font-family: var(--sans);
+    }
+    .g-header { grid-column: 1 / -1; padding: 0.8rem 1.2rem 0.3rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .g-header h1 { font-size: 1.3rem; margin: 0; }
+    .g-header a { color: var(--text-secondary); font-size: 0.9rem; }
+    .g-stats { color: var(--text-secondary); font-size: 0.85rem; }
+    .g-controls {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; align-items: center;
+      padding: 0.5rem 1.2rem; border-bottom: 1px solid var(--line); font-size: 0.85rem;
+    }
+    .g-controls input[type=search], .g-controls select {
+      font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--line); border-radius: 4px;
+      background: var(--surface-1); color: var(--text-primary);
+    }
+    .g-controls input[type=search] { width: 15rem; }
+    .g-controls label { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+    .swatch { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; }
+    .swatch.dashed { border-top-style: dashed; }
+    .sw-hierarchy { border-color: var(--edge-hierarchy); }
+    .sw-derived { border-color: var(--edge-derived); }
+    .sw-sibling { border-color: var(--edge-sibling); }
+    .ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--flag); vertical-align: middle; }
+    #graph { grid-column: 1; grid-row: 3; position: relative; overflow: hidden; }
+    #graph svg { width: 100%; height: 100%; display: block; cursor: grab; }
+    #graph svg:active { cursor: grabbing; }
+    .edge { fill: none; stroke-width: 1.2; stroke-opacity: 0.55; }
+    .edge.hierarchy { stroke: var(--edge-hierarchy); }
+    .edge.derived { stroke: var(--edge-derived); }
+    .edge.sibling { stroke: var(--edge-sibling); stroke-opacity: 0.4; }
+    .edge.one-sided { stroke-dasharray: 4 3; }
+    .edge.alias { stroke-dasharray: 1 3; }
+    .node circle { fill: var(--node); stroke: var(--surface-1); stroke-width: 1.5; cursor: pointer; }
+    .node.flagged circle { stroke: var(--flag); stroke-width: 2; }
+    .node text {
+      font-size: 10px; fill: var(--text-primary); pointer-events: none;
+      paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round;
+      display: none;
+    }
+    .node.hub text, .labels-all .node text { display: block; }
+    .node.hub text { font-size: 13px; font-weight: 600; }
+    .focus-mode .node { opacity: 0.15; }
+    .focus-mode .edge { opacity: 0.08; }
+    .focus-mode .node.lit { opacity: 1; }
+    .focus-mode .node.lit text { display: block; }
+    .focus-mode .edge.lit { opacity: 1; stroke-opacity: 0.9; stroke-width: 2; }
+    .node.selected circle { stroke: var(--focus); stroke-width: 3; }
+    .node.hidden, .edge.hidden { display: none; }
+    #tooltip {
+      position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+      border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12); max-width: 280px; display: none; z-index: 5;
+    }
+    #tooltip .t-meta { color: var(--text-secondary); }
+    .zoom-btns { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .zoom-btns button {
+      width: 30px; height: 30px; font: inherit; border: 1px solid var(--line); border-radius: 4px;
+      background: var(--surface-1); color: var(--text-primary); cursor: pointer;
+    }
+    aside#panel {
+      grid-column: 2; grid-row: 3; overflow-y: auto; border-left: 1px solid var(--line);
+      background: var(--surface-2); padding: 0.9rem 1rem; font-size: 0.85rem;
+    }
+    aside#panel h2 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+    aside#panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin: 1rem 0 0.3rem; }
+    aside#panel ul { margin: 0; padding-left: 1.1rem; }
+    aside#panel li { margin: 0.15rem 0; }
+    aside#panel a { color: inherit; }
+    .p-meta { color: var(--text-secondary); margin: 0 0 0.4rem; }
+    .linkbtn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+    .tag { display: inline-block; font-size: 0.7rem; padding: 0 0.3rem; border: 1px solid var(--line); border-radius: 3px; color: var(--text-secondary); margin-left: 0.2rem; }
+    table.threads { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    table.threads td, table.threads th { padding: 0.2rem 0.25rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    table.threads th { color: var(--text-secondary); font-weight: 600; }
+    .note { color: var(--text-secondary); font-size: 0.78rem; }
+    @media (max-width: 800px) {
+      .viz-root { grid-template-columns: 1fr; grid-template-rows: auto auto 60vh auto; height: auto; }
+      body.graph-page { overflow: auto; }
+      aside#panel { grid-column: 1; grid-row: 4; border-left: none; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body class="graph-page">
+<div class="viz-root">
+  <header class="g-header">
+    <h1>Lineage graph</h1>
+    <a href="index.html">← Catalog list</a>
+    <span class="g-stats" id="stats">Loading…</span>
+  </header>
+
+  <section class="g-controls" aria-label="Graph controls">
+    <input type="search" id="g-search" list="g-names" placeholder="Find an entry…" autocomplete="off" />
+    <datalist id="g-names"></datalist>
+    <label><input type="checkbox" id="t-hierarchy" checked /> <span class="swatch sw-hierarchy"></span> parent → child</label>
+    <label><input type="checkbox" id="t-derived" checked /> <span class="swatch sw-derived"></span> source → derived</label>
+    <label><input type="checkbox" id="t-sibling" checked /> <span class="swatch sw-sibling"></span> sibling</label>
+    <select id="g-discipline"><option value="">All disciplines</option></select>
+    <label><input type="checkbox" id="g-cross" /> cross-discipline links only</label>
+    <label><input type="checkbox" id="g-isolated" /> hide unlinked entries</label>
+    <span class="note"><span class="swatch dashed" style="border-color:var(--text-secondary)"></span> claimed by one side only
+      &nbsp;<span class="ring"></span> flagged for verification &nbsp;size = number of links</span>
+  </section>
+
+  <div id="graph">
+    <div id="tooltip" role="tooltip"></div>
+    <div class="zoom-btns">
+      <button id="z-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="z-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="z-reset" title="Reset view" aria-label="Reset view">⟲</button>
+    </div>
+  </div>
+
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+
+<script src="static/d3.v7.min.js"></script>
+<script src="static/graph.js"></script>
+</body>
+</html>

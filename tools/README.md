@@ -31,3 +31,19 @@ Output is a printed report. No external dependencies; pure standard library.
 - Extended summary length: 0/50 within methodology range of 500–800 chars (median 1018; bloated rather than wrong)
 
 Re-run after pass III edits to confirm the bloat is reduced and confidence distribution looks more credible.
+
+## `build_graph.py`
+
+Builds the interactive lineage graph for the static site. Reads `parent_of`, `child_of`, `siblings` and `derived_from` from every JSONL entry (with the manifest override applied, via `build_site.load_entries`) and writes:
+
+- `docs/data/graph.json`: nodes, typed edges, unresolved names, summary stats
+- `docs/graph.html` + `docs/static/graph.js`: the view (sources in `tools/graph/`)
+- `docs/static/d3.v7.min.js`: vendored D3 7.9.2 (ISC licence, `tools/graph/d3.LICENSE`)
+
+```
+python3 tools/build_graph.py
+```
+
+Edge model: `parent_of`/`child_of` merge into one parent → child edge; `derived_from` becomes source → derived; `siblings` is undirected. Each edge records which entry asserted it, so links listed by only one side are shown dashed as "one-sided". A reference that matches only an entry's alias (not its name) is linked but flagged "alias match". References that match nothing are listed, not drawn.
+
+To preview locally, serve the folder (the page fetches JSON, so opening the file directly won't work): `python3 -m http.server -d docs`.

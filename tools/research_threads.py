@@ -399,6 +399,25 @@ def theory_tests(c):
     return out
 
 
+def shared_traits(c):
+    """Trait words that recur across figures of different archetypes and regions."""
+    by_trait = defaultdict(list)
+    for f in c.figures:
+        for t in (f.get("disposition") or {}).get("traits", []):
+            by_trait[t].append(f)
+    out = []
+    for t, figs in sorted(by_trait.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        archs = sorted({i["archetype"] for f in figs for i in f.get("instance_of", [])})
+        regions = sorted({f.get("culture_region") for f in figs})
+        if len(figs) < 3 or len(archs) < 2 or len(regions) < 2:
+            continue
+        names = ", ".join(f["label"] for f in sorted(figs, key=lambda f: f["label"]))
+        out.append(f"'{t}': {len(figs)} figures in {len(archs)} archetypes and {len(regions)} regions ({names}).")
+    if out:
+        out.insert(0, "Trait words are Claude's proposed readings (status proposed), so a shared word shows a shared description, not a demonstrated shared nature.")
+    return out
+
+
 QUERIES = [
     ("recorded-out-of-order", "Recorded out of order", recorded_out_of_order,
      "Historical edges where the source is written down after the target. Usually a sign that a tradition is older than its first record."),
@@ -422,6 +441,8 @@ QUERIES = [
      "Archetypes that exist as categories because a theory defined them. Testing that theory on its own category proves nothing."),
     ("theory-tests", "Theory predictions against the data", theory_tests,
      "Counts, not verdicts. The figures were chosen by hand and many regions are not yet entered, so a count can only point to where to look next."),
+    ("shared-traits", "Dispositions shared across archetypes", shared_traits,
+     "Trait words from figure dispositions that recur in at least three figures, two archetypes and two regions."),
 ]
 
 

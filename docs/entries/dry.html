@@ -28,15 +28,15 @@
 <section class="metadata-grid">
   <div class="field">
     <h3>Originators</h3>
-    <p>Andy Hunt; Dave Thomas <span class="conf conf-medium">medium</span></p>
+    <p>Andy Hunt; Dave Thomas <span class="conf conf-high">high</span></p>
   </div>
   <div class="field">
     <h3>Year / Decade</h3>
-    <p>1999 (The Pragmatic Programmer) <span class="conf conf-medium">medium</span> <span class="date-status date-proposed">dates not checked</span></p>
+    <p>1999 (The Pragmatic Programmer) <span class="conf conf-high">high</span> <span class="date-status date-sourced">founding date checked</span></p>
   </div>
   <div class="field">
     <h3>Primary sources</h3>
-    <p>Hunt, A. &amp; Thomas, D. (1999, 2nd ed. 2019). The Pragmatic Programmer, Metz, S. (2014). &#x27;The Wrong Abstraction&#x27; (sandimetz.com) <span class="conf conf-medium">medium</span></p>
+    <p>Hunt, A. &amp; Thomas, D. (1999, 2nd ed. 2019). The Pragmatic Programmer, Metz, S. (2016). &#x27;The Wrong Abstraction&#x27; (sandimetz.com, the line comes from her RailsConf 2014 talk) <span class="conf conf-high">high</span></p>
   </div>
   <p class="conf-note">High: checked against an outside source. Medium: not yet checked, or only partly confirmed. Low: doubtful.</p>
   
@@ -54,7 +54,7 @@
 
 <section class="field-block">
   <h3>Common criticisms</h3>
-  <ul><li>Often misapplied as &#x27;don&#x27;t have any code that looks similar&#x27; rather than the original &#x27;don&#x27;t duplicate knowledge&#x27;, leading to premature and incorrect abstractions</li><li>Sandi Metz, Dan Abramov, and others have argued the wrong abstraction is more costly than duplication and recommend duplicating until the right abstraction reveals itself</li><li>cross-cutting abstractions (DRY at all costs) often produce coupling that makes systems harder to change</li><li>the &#x27;rule of three&#x27; (Hunt and Thomas&#x27;s later refinement: extract abstraction only after the third occurrence) is often forgotten</li><li>DRY can mask domain differences that should be preserved, particularly when applied across bounded contexts</li><li>mechanical de-duplication tools enforce DRY at the syntactic level rather than the knowledge level Hunt and Thomas intended.</li></ul>
+  <ul><li>Often misapplied as &#x27;don&#x27;t have any code that looks similar&#x27; rather than the original &#x27;don&#x27;t duplicate knowledge&#x27;, leading to premature and incorrect abstractions</li><li>Sandi Metz, Dan Abramov, and others have argued the wrong abstraction is more costly than duplication and recommend duplicating until the right abstraction reveals itself</li><li>cross-cutting abstractions (DRY at all costs) often produce coupling that makes systems harder to change</li><li>the &#x27;rule of three&#x27; (credited to Don Roberts and popularized in Martin Fowler&#x27;s Refactoring: extract abstraction only after the third occurrence) is often forgotten</li><li>DRY can mask domain differences that should be preserved, particularly when applied across bounded contexts</li><li>mechanical de-duplication tools enforce DRY at the syntactic level rather than the knowledge level Hunt and Thomas intended.</li></ul>
 </section>
 
 <section class="lineage">

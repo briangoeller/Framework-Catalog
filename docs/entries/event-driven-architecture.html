@@ -11,7 +11,7 @@
 
 <header class="entry-header">
   <p class="breadcrumb"><a href="../index.html">← Catalog</a></p>
-  <h1>Event-Driven Architecture <span class="needs-verify-marker" title="Flagged for verification">⚑</span></h1>
+  <h1>Event-Driven Architecture</h1>
   <p class="aliases">Also known as: EDA</p>
   <p class="meta">
     <span class="meta-type">framework</span> ·
@@ -22,21 +22,21 @@
 </header>
 
 <section class="extended-summary">
-  <p>Event-Driven Architecture organizes system components around the production, detection, and reaction to events — discrete records of something that has happened in the system or its environment. Components communicate by emitting events to a shared infrastructure (event bus, message broker, log) rather than calling each other directly, with consumers subscribing to event types they care about. The architecture was articulated as a distinct style by Brenda Michelson and others in the mid-2000s, building on earlier publish-subscribe and message-oriented middleware traditions. Two principal patterns within EDA: Event Notification (lightweight &#x27;something happened&#x27; messages where consumers fetch additional data if needed) and Event-Carried State Transfer (events carry the full state needed for downstream consumers to operate independently). Event Sourcing is a related but distinct pattern in which events are also the canonical record of system state. Modern event-driven systems are commonly built on Apache Kafka, AWS Kinesis, RabbitMQ, or cloud-provider event services, and EDA has substantially shaped microservices integration patterns.</p>
+  <p>Event-Driven Architecture organizes system components around the production, detection, and reaction to events — discrete records of something that has happened in the system or its environment. Components communicate by emitting events to a shared infrastructure (event bus, message broker, log) rather than calling each other directly, with consumers subscribing to event types they care about. Gartner&#x27;s Roy Schulte promoted the term in 2003, Brenda Michelson and others described the style in the mid-2000s, and both built on earlier publish-subscribe and message-oriented middleware traditions. Two principal patterns within EDA: Event Notification (lightweight &#x27;something happened&#x27; messages where consumers fetch additional data if needed) and Event-Carried State Transfer (events carry the full state needed for downstream consumers to operate independently). Event Sourcing is a related but distinct pattern in which events are also the canonical record of system state. Modern event-driven systems are commonly built on Apache Kafka, AWS Kinesis, RabbitMQ, or cloud-provider event services, and EDA has substantially shaped microservices integration patterns.</p>
 </section>
 
 <section class="metadata-grid">
   <div class="field">
     <h3>Originators</h3>
-    <p>Multiple lineage; codified by Brenda Michelson, Hugh Taylor, Roy Schulte, Mani Chandy among others; foundational publish-subscribe work decades earlier <span class="conf conf-medium">medium</span></p>
+    <p>Roy Schulte (Gartner, 2003); Brenda Michelson (2006 overview); K. Mani Chandy (2007, with Schulte); Hugh Taylor and co-authors (2009 book); foundational publish-subscribe work decades earlier <span class="conf conf-high">high</span></p>
   </div>
   <div class="field">
     <h3>Year / Decade</h3>
-    <p>Mid-2000s codification; foundational pub-sub patterns from 1980s-90s <span class="conf conf-medium">medium</span> <span class="date-status date-proposed">dates not checked</span></p>
+    <p>2003 (Gartner promotes the term); 2006 (Michelson overview); foundational pub-sub patterns from 1980s-90s <span class="conf conf-high">high</span> <span class="date-status date-sourced">founding date checked</span></p>
   </div>
   <div class="field">
     <h3>Primary sources</h3>
-    <p>Michelson, B. (2006). &#x27;Event-Driven Architecture Overview&#x27;, Patricia Seybold Group, Hohpe, G. &amp; Woolf, B. (2003). Enterprise Integration Patterns, Fowler, M. (2017). &#x27;What do you mean by &#x27;Event-Driven&#x27;?&#x27; <span class="conf conf-medium">medium</span></p>
+    <p>Michelson, B. (2006). &#x27;Event-Driven Architecture Overview&#x27;, Patricia Seybold Group, Hohpe, G. &amp; Woolf, B. (2003). Enterprise Integration Patterns, Fowler, M. (2017). &#x27;What do you mean by &#x27;Event-Driven&#x27;?&#x27; <span class="conf conf-high">high</span></p>
   </div>
   <p class="conf-note">High: checked against an outside source. Medium: not yet checked, or only partly confirmed. Low: doubtful.</p>
   
@@ -67,7 +67,7 @@
   </dl>
 </section>
 
-<aside class="needs-verify-banner">This entry is flagged for verification. Originator, date, or source attribution is uncertain.</aside>
+
 
 <footer class="entry-footer">
   <p>Source batch: <code>batch_08.jsonl</code></p>

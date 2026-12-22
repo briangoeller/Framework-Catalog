@@ -28,15 +28,15 @@
 <section class="metadata-grid">
   <div class="field">
     <h3>Originators</h3>
-    <p>Adam Wiggins (Heroku) <span class="conf conf-medium">medium</span></p>
+    <p>Adam Wiggins (Heroku) <span class="conf conf-high">high</span></p>
   </div>
   <div class="field">
     <h3>Year / Decade</h3>
-    <p>2011 (12factor.net publication) <span class="conf conf-medium">medium</span> <span class="date-status date-proposed">dates not checked</span></p>
+    <p>2011 (12factor.net publication); 2024 (released as an open source project) <span class="conf conf-high">high</span> <span class="date-status date-sourced">founding date checked</span></p>
   </div>
   <div class="field">
     <h3>Primary sources</h3>
-    <p>Wiggins, A. (2011). The Twelve-Factor App (12factor.net), Hoffman, K. (2016). Beyond the Twelve-Factor App <span class="conf conf-medium">medium</span></p>
+    <p>Wiggins, A. (2011). The Twelve-Factor App (12factor.net), Hoffman, K. (2016). Beyond the Twelve-Factor App <span class="conf conf-high">high</span></p>
   </div>
   <p class="conf-note">High: checked against an outside source. Medium: not yet checked, or only partly confirmed. Low: doubtful.</p>
   
@@ -54,7 +54,7 @@
 
 <section class="field-block">
   <h3>Common criticisms</h3>
-  <ul><li>Some factors (e.g., port binding) reflect Heroku&#x27;s specific platform design more than universal cloud-native principles</li><li>&#x27;stateless processes&#x27; oversimplifies for stateful workloads (databases, queues, caches) which most systems require</li><li>logs as event streams can produce log-volume explosions in modern microservices contexts</li><li>doesn&#x27;t address security, observability, or contemporary concerns adequately (Beyond Twelve-Factor addresses some)</li><li>methodology is twelve years old and predates Kubernetes, serverless, and edge computing</li><li>can be cargo-culted as compliance checklist without underlying understanding</li><li>some factors (Dependencies, Config) are universal good practice while others (Concurrency model) are platform-specific.</li></ul>
+  <ul><li>Some factors (e.g., port binding) reflect Heroku&#x27;s specific platform design more than universal cloud-native principles</li><li>&#x27;stateless processes&#x27; oversimplifies for stateful workloads (databases, queues, caches) which most systems require</li><li>logs as event streams can produce log-volume explosions in modern microservices contexts</li><li>doesn&#x27;t address security, observability, or contemporary concerns adequately (Beyond Twelve-Factor addresses some)</li><li>methodology dates from 2011 and predates Kubernetes, serverless, and edge computing</li><li>can be cargo-culted as compliance checklist without underlying understanding</li><li>some factors (Dependencies, Config) are universal good practice while others (Concurrency model) are platform-specific.</li></ul>
 </section>
 
 <section class="lineage">

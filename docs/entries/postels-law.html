@@ -22,21 +22,21 @@
 </header>
 
 <section class="extended-summary">
-  <p>Postel&#x27;s Law, also known as the Robustness Principle, was articulated by Jon Postel in RFC 760 (1980) and stated more memorably in RFC 761 (1980, the original TCP specification): &#x27;TCP implementations should follow a general principle of robustness: be conservative in what you do, be liberal in what you accept from others.&#x27; The principle reflects a pragmatic approach to interoperability: implementations should produce strictly conformant output (so that other implementations can rely on what they receive) but accept moderately non-conformant input (so that minor protocol variations don&#x27;t break communication entirely). The principle was foundational to the early Internet&#x27;s interoperability across heterogeneous implementations and is widely cited as a software-engineering virtue. However, contemporary thinking is more skeptical: Eric Allman, Mark Nottingham, and others have argued that liberal acceptance enables ambiguity to persist in protocols, leading to long-term maintenance burdens, security vulnerabilities, and divergence — once non-conformant input is accepted, removing that acceptance breaks downstream consumers, locking in the original ambiguity (compare Hyrum&#x27;s Law). The IETF&#x27;s 2018 draft &#x27;The Harmful Consequences of the Robustness Principle&#x27; formalized this critique. Modern protocol design increasingly favors strict-acceptance approaches (TLS 1.3, HTTP/2 frames) over Postel-style liberalism.</p>
+  <p>Postel&#x27;s Law, also known as the Robustness Principle, was first written down by Jon Postel in the 1979 IPv4 specification (IEN 111) and is best known from RFC 761 (1980, an early TCP specification): &#x27;TCP implementations should follow a general principle of robustness: be conservative in what you do, be liberal in what you accept from others.&#x27; The principle reflects a pragmatic approach to interoperability: implementations should produce strictly conformant output (so that other implementations can rely on what they receive) but accept moderately non-conformant input (so that minor protocol variations don&#x27;t break communication entirely). The principle was foundational to the early Internet&#x27;s interoperability across heterogeneous implementations and is widely cited as a software-engineering virtue. However, contemporary thinking is more skeptical: Marshall Rose, Eric Allman, Martin Thomson, David Schinazi, and others have argued that liberal acceptance enables ambiguity to persist in protocols, leading to long-term maintenance burdens, security vulnerabilities, and divergence — once non-conformant input is accepted, removing that acceptance breaks downstream consumers, locking in the original ambiguity (compare Hyrum&#x27;s Law). An Internet Architecture Board draft titled &#x27;The Harmful Consequences of the Robustness Principle&#x27; formalized this critique and was published in 2023 as RFC 9413, &#x27;Maintaining Robust Protocols&#x27;. Modern protocol design increasingly favors strict-acceptance approaches (TLS 1.3, HTTP/2 frames) over Postel-style liberalism.</p>
 </section>
 
 <section class="metadata-grid">
   <div class="field">
     <h3>Originators</h3>
-    <p>Jon Postel <span class="conf conf-medium">medium</span></p>
+    <p>Jon Postel <span class="conf conf-high">high</span></p>
   </div>
   <div class="field">
     <h3>Year / Decade</h3>
-    <p>1980 (RFC 760, RFC 761) <span class="conf conf-medium">medium</span> <span class="date-status date-proposed">dates not checked</span></p>
+    <p>1979 (IEN 111); 1980 (RFC 760, RFC 761); 2023 (RFC 9413 critique) <span class="conf conf-high">high</span> <span class="date-status date-sourced">founding date checked</span></p>
   </div>
   <div class="field">
     <h3>Primary sources</h3>
-    <p>Postel, J. (1980). RFC 760: DoD Standard Internet Protocol, Postel, J. (1980). RFC 761: DoD Standard Transmission Control Protocol, Allman, E. (2011). &#x27;The Robustness Principle Reconsidered&#x27;, ACM Queue <span class="conf conf-medium">medium</span></p>
+    <p>Postel, J. (1980). RFC 760: DoD Standard Internet Protocol, Postel, J. (1980). RFC 761: DoD Standard Transmission Control Protocol, Allman, E. (2011). &#x27;The Robustness Principle Reconsidered&#x27;, ACM Queue, Thomson, M. &amp; Schinazi, D. (2023). RFC 9413: Maintaining Robust Protocols <span class="conf conf-high">high</span></p>
   </div>
   <p class="conf-note">High: checked against an outside source. Medium: not yet checked, or only partly confirmed. Low: doubtful.</p>
   
@@ -44,7 +44,7 @@
 
 <section class="field-block">
   <h3>Core components</h3>
-  <ul><li>Conservative in output (strict conformance)</li><li>Liberal in input (accept moderate variation)</li><li>Pragmatic interoperability mechanism</li><li>Foundational to early Internet interoperability</li><li>Tension with strict-acceptance modern designs (TLS 1.3, HTTP/2)</li><li>IETF draft critique &#x27;The Harmful Consequences of the Robustness Principle&#x27; (2018)</li><li>Connection to Hyrum&#x27;s Law (accepted variation becomes implicit interface)</li></ul>
+  <ul><li>Conservative in output (strict conformance)</li><li>Liberal in input (accept moderate variation)</li><li>Pragmatic interoperability mechanism</li><li>Foundational to early Internet interoperability</li><li>Tension with strict-acceptance modern designs (TLS 1.3, HTTP/2)</li><li>RFC 9413 critique, &#x27;Maintaining Robust Protocols&#x27; (2023)</li><li>Connection to Hyrum&#x27;s Law (accepted variation becomes implicit interface)</li></ul>
 </section>
 
 <section class="field-block">
@@ -54,7 +54,7 @@
 
 <section class="field-block">
   <h3>Common criticisms</h3>
-  <ul><li>Substantial contemporary critique argues Postel&#x27;s Law produces long-term harm: liberal acceptance enables ambiguity that Hyrum&#x27;s Law then locks in as implicit dependency</li><li>security vulnerabilities arise from accepting malformed input that should be rejected</li><li>protocol divergence as different implementations accept different non-conformant variations</li><li>once liberal acceptance is established, removing it breaks consumers, creating accumulated technical debt</li><li>Eric Allman&#x27;s 2011 &#x27;The Robustness Principle Reconsidered&#x27; (ACM Queue) and the 2018 IETF draft have substantially shifted modern protocol-design thinking toward strict acceptance</li><li>works best in early-internet&#x27;s small-scale interoperability context</li><li>less suitable for modern security-conscious protocol design.</li></ul>
+  <ul><li>Substantial contemporary critique argues Postel&#x27;s Law produces long-term harm: liberal acceptance enables ambiguity that Hyrum&#x27;s Law then locks in as implicit dependency</li><li>security vulnerabilities arise from accepting malformed input that should be rejected</li><li>protocol divergence as different implementations accept different non-conformant variations</li><li>once liberal acceptance is established, removing it breaks consumers, creating accumulated technical debt</li><li>Eric Allman&#x27;s 2011 &#x27;The Robustness Principle Reconsidered&#x27; (ACM Queue) and RFC 9413 (2023) have substantially shifted modern protocol-design thinking toward strict acceptance</li><li>works best in early-internet&#x27;s small-scale interoperability context</li><li>less suitable for modern security-conscious protocol design.</li></ul>
 </section>
 
 <section class="lineage">

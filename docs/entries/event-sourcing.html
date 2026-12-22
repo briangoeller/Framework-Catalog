@@ -28,15 +28,15 @@
 <section class="metadata-grid">
   <div class="field">
     <h3>Originators</h3>
-    <p>Greg Young; Martin Fowler (codification); long lineage in accounting and database internals <span class="conf conf-medium">medium</span></p>
+    <p>Greg Young; Martin Fowler (codification); long lineage in accounting and database internals <span class="conf conf-high">high</span></p>
   </div>
   <div class="field">
     <h3>Year / Decade</h3>
-    <p>Mid-2000s codification; Fowler&#x27;s seminal article 2005 <span class="conf conf-medium">medium</span> <span class="date-status date-proposed">dates not checked</span></p>
+    <p>Mid-2000s codification; Fowler&#x27;s seminal article 2005 <span class="conf conf-high">high</span> <span class="date-status date-sourced">founding date checked</span></p>
   </div>
   <div class="field">
     <h3>Primary sources</h3>
-    <p>Fowler, M. (2005). &#x27;Event Sourcing&#x27; (martinfowler.com), Young, G. (2010 onward). Various publications and presentations on Event Sourcing, Vernon, V. (2013). Implementing Domain-Driven Design (Event Sourcing chapter) <span class="conf conf-medium">medium</span></p>
+    <p>Fowler, M. (2005). &#x27;Event Sourcing&#x27; (martinfowler.com), Young, G. (2010 onward). Various publications and presentations on Event Sourcing, Vernon, V. (2013). Implementing Domain-Driven Design (Event Sourcing chapter) <span class="conf conf-high">high</span></p>
   </div>
   <p class="conf-note">High: checked against an outside source. Medium: not yet checked, or only partly confirmed. Low: doubtful.</p>
   
@@ -54,7 +54,7 @@
 
 <section class="field-block">
   <h3>Common criticisms</h3>
-  <ul><li>Schema evolution is genuinely hard — events written years ago must remain readable, requiring careful versioning discipline that many teams don&#x27;t maintain</li><li>cognitive load is high — developers must reason in terms of events rather than current state</li><li>debugging long event streams is operationally challenging</li><li>tooling support varies and many implementations have subtle correctness issues (e.g., handling concurrent writes to the same aggregate)</li><li>compliance with right-to-be-forgotten regulations (GDPR) creates fundamental tension with event-store immutability</li><li>Greg Young&#x27;s caution that &#x27;Event Sourcing is hard, do not use it unless your domain demands it&#x27; is widely quoted but often ignored</li><li>many implementations adopt Event Sourcing for systems that don&#x27;t justify its complexity.</li></ul>
+  <ul><li>Schema evolution is genuinely hard — events written years ago must remain readable, requiring careful versioning discipline that many teams don&#x27;t maintain</li><li>cognitive load is high — developers must reason in terms of events rather than current state</li><li>debugging long event streams is operationally challenging</li><li>tooling support varies and many implementations have subtle correctness issues (e.g., handling concurrent writes to the same aggregate)</li><li>compliance with right-to-be-forgotten regulations (GDPR) creates fundamental tension with event-store immutability</li><li>Greg Young&#x27;s caution that event sourcing is not a top-level architecture and should be applied selectively is often ignored</li><li>many implementations adopt Event Sourcing for systems that don&#x27;t justify its complexity.</li></ul>
 </section>
 
 <section class="lineage">

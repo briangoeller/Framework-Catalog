@@ -39,4 +39,4 @@ Then commit the changed `docs/` files. To change the site's look, edit `tools/te
 
 ## Status
 
-Pass II enrichment is complete. Pass III (fact verification, confidence calibration and cross-discipline lineage) is under way. A "high" confidence rating means the field was checked against an outside source; see `schema/confidence.md`. 46 entries are flagged `needs_verification`.
+Pass II enrichment is complete. Pass III (fact verification, confidence calibration and cross-discipline lineage) is under way. A "high" confidence rating means the field was checked against an outside source; see `schema/confidence.md`. 45 entries are flagged `needs_verification`.

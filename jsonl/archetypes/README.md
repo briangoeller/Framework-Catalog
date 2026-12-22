@@ -131,7 +131,7 @@ Every figure has a `disposition`: a summary of how it characteristically acts, t
 | Lévi-Strauss | Structural Anthropology | structural | Adopts Trickster |
 | Dumézil | Trifunctional Hypothesis | common-descent | Adopts Divine twins; cites the Ashvins |
 | Witzel | Laurasian-Gondwanan Hypothesis | common-descent | Adopts Sky father, Flood hero, Trickster, Primordial giant, End of the world, Cosmic egg, Separation of sky and earth; predicts them absent from sub-Saharan Africa and Australia |
-| Vogler | Vogeler's Writer's Journey | prescriptive | Adopts Trickster |
+| Vogler | Vogler's Writer's Journey | prescriptive | Adopts Trickster |
 | Müller | Solar Mythology | nature-allegory | Adopts Sun deity; cites Surya and Helios; predicts links within Indo-European |
 | Eliade | Archaic Shamanism | common-descent | Adopts Shaman's soul journey; cites the Evenk shaman; predicts it in every region |
 | Krohn, Aarne, Thompson | Historic-Geographic Method | diffusion | Adopts Star husband and Swan maiden; predicts historical paths between swan-maiden versions |

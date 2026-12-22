@@ -54,7 +54,7 @@ RICE Scoring,,tool,management,"Prioritizes features by Reach, Impact, Confidence
 ICE Scoring,,tool,management,"Prioritizes ideas on Impact, Confidence, and Ease — simpler RICE precursor.",organizing-schema,,high,enriched,v4
 Kano Model,,framework,management,"Classifies features as basic, performance, or delighters by their effect on customer satisfaction.",organizing-schema,,high,enriched,v4
 Pareto Analysis,80/20 Rule,tool,management,Identifies the vital few inputs accounting for the majority of outputs.,organizing-schema,,high,enriched,v4
-Pugh Matrix,Decision Matrix,tool,management,Concept selection by scoring alternatives against weighted criteria relative to a baseline.,organizing-schema,,high,enriched,v4
+Pugh Matrix,Decision Matrix,tool,management,Concept selection by scoring alternatives against a set of criteria relative to a baseline.,organizing-schema,,high,enriched,v4
 After Action Review,AAR,practice,management,"Structured reflection on what was intended, what happened, why, and what to do next.",organizing-schema,,high,enriched,v4
 Premortem,,technique,management,Imagine the project has failed and work backward to prevent the causes.,organizing-schema,,high,enriched,v4
 Five Whys,5 Whys,technique,management,"Iteratively ask 'why' to drill from symptom to root cause, originating in Toyota's TPS.",organizing-schema,,high,enriched,v4

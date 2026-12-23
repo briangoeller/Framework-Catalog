@@ -91,7 +91,7 @@ Crossing the Chasm,Technology Adoption Lifecycle,framework,marketing,Moore's ada
 Diffusion of Innovations,,framework,sociology,"Rogers' S-curve model of how innovations spread through innovators, adopters, and laggards.",structured-empirical,,high,enriched,v4
 StoryBrand,SB7,framework,marketing,"Donald Miller's seven-part brand-narrative framework casting customer as hero, brand as guide.",organizing-schema,,high,enriched,v4
 Net Promoter Score,NPS,tool,marketing,Single-question loyalty measure based on likelihood to recommend.,organizing-schema,,high,enriched,v4
-Customer Lifetime Value,"CLV, LTV",tool,marketing,Projected revenue from a customer relationship over its entire duration.,organizing-schema,,high,enriched,v4
+Customer Lifetime Value,"CLV, LTV",tool,marketing,Projected net profit from a customer relationship over its entire duration.,organizing-schema,,high,enriched,v4
 RFM Analysis,Recency Frequency Monetary,tool,marketing,"Customer segmentation by how recently, how often, and how much they purchased.",organizing-schema,,high,enriched,v4
 Means-End Theory,Means-End Chain,framework,marketing,Links product attributes to consumer values through a chain of consequences.,organizing-schema,,high,enriched,v4
 Ehrenberg-Bass Laws,How Brands Grow,framework,marketing,"Empirical regularities in buying behavior, including double jeopardy and brand penetration.",organizing-schema,,high,enriched,v4

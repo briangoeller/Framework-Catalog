@@ -91,7 +91,7 @@ Crossing the Chasm,Technology Adoption Lifecycle,framework,marketing,Moore's ada
 Diffusion of Innovations,,framework,sociology,"Rogers' S-curve model of how innovations spread through innovators, adopters, and laggards.",structured-empirical,,high,enriched,v4
 StoryBrand,SB7,framework,marketing,"Donald Miller's seven-part brand-narrative framework casting customer as hero, brand as guide.",organizing-schema,,high,enriched,v4
 Net Promoter Score,NPS,tool,marketing,Single-question loyalty measure based on likelihood to recommend.,organizing-schema,,high,enriched,v4
-Customer Lifetime Value,"CLV, LTV",tool,marketing,Projected revenue from a customer relationship over its entire duration.,organizing-schema,,high,enriched,v4
+Customer Lifetime Value,"CLV, LTV",tool,marketing,Projected net profit from a customer relationship over its entire duration.,organizing-schema,,high,enriched,v4
 RFM Analysis,Recency Frequency Monetary,tool,marketing,"Customer segmentation by how recently, how often, and how much they purchased.",organizing-schema,,high,enriched,v4
 Means-End Theory,Means-End Chain,framework,marketing,Links product attributes to consumer values through a chain of consequences.,organizing-schema,,high,enriched,v4
 Ehrenberg-Bass Laws,How Brands Grow,framework,marketing,"Empirical regularities in buying behavior, including double jeopardy and brand penetration.",organizing-schema,,high,enriched,v4
@@ -588,7 +588,7 @@ Design-Bid-Build,,framework,engineering,"Traditional construction project delive
 Design-Build,,framework,engineering,Construction project delivery method consolidating design and construction responsibilities under a single contract.,doctrinal-institutional,,high,pending,v4.2
 Annales School,,framework,history,"French historical school emphasizing long-duration structural history (longue durée), mentalités, and social-scientific integration over event-history.",philosophical-tradition,,high,pending,v4.2
 Marxist Historiography,Historical Materialism (history),framework,history,"Historical analysis treating class struggle, modes of production, and material conditions as the primary engines of historical change.",philosophical-tradition,,high,pending,v4.2
-Whig History,Whig Interpretation,framework,history,"Progressivist historical narrative reading the past as inevitable advance toward present liberal institutions, named and critiqued by Herbert Butterfield.",philosophical-tradition,,high,pending,v4.2
+Whig History,Whig Interpretation,framework,history,"Progressivist historical narrative reading the past as inevitable advance toward present liberal institutions, turned into a term of criticism by Herbert Butterfield.",philosophical-tradition,,high,pending,v4.2
 Great Man Theory,,framework,history,Carlyle's view of history as fundamentally the biography of exceptional individuals; widely critiqued and largely abandoned in academic history.,philosophical-tradition,,high,pending,v4.2
 Cambridge School,,framework,history,"Skinner and Pocock's contextualist approach to intellectual history, recovering historical meaning through linguistic and contextual reconstruction.",philosophical-tradition,,high,pending,v4.2
 Microhistory,,framework,history,Italian historical school using detailed reconstruction of small-scale events and individuals to illuminate broader historical patterns.,philosophical-tradition,,high,pending,v4.2

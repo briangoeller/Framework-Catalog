@@ -1,0 +1,770 @@
+name,gravity
+DISC Assessment,Understand
+Enneagram,Understand
+Jungian Archetypes,Understand
+King Warrior Magician Lover,Understand
+Myers-Briggs Type Indicator,Understand
+Net Promoter Score,Understand
+Personas,Understand
+Speech Act Theory,Understand
+Big Five,Understand
+CliftonStrengths,Understand
+HEXACO,Understand
+Hofstede's Cultural Dimensions,Understand
+Hogan Personality Inventory,Understand
+Multiple Intelligences,Understand
+PESTLE Analysis,Understand
+PMESII-PT,Understand
+RFM Analysis,Understand
+Trompenaars' Cultural Dimensions,Understand
+Counterfactual History,Understand
+Design of Experiments,Understand
+Hanlon's Razor,Understand
+Occam's Razor,Understand
+Principle of Charity,Understand
+Sturgeon's Law,Understand
+Biopsychosocial Model,Understand
+Cornell Note-Taking,Understand
+Determinants of Health,Understand
+Empathy Map,Understand
+FASB Conceptual Framework,Understand
+Functional Grammar,Understand
+IASB Conceptual Framework,Understand
+Knowledge Café,Understand
+SOAP Note,Understand
+Affinity Diagram,Understand
+Big History,Understand
+Customer Journey Mapping,Understand
+First Principles Thinking,Understand
+Historic-Geographic Method,Understand
+Oral History Methodology,Understand
+Prosopography,Understand
+Bayesian Inference,Understand
+Five Whys,Understand
+SECI Model,Understand
+Bloom's Taxonomy,Understand
+Causal Layered Analysis,Understand
+Cultural Materialism,Understand
+Levels of Organization,Understand
+SOLO Taxonomy,Understand
+Single-Loop and Double-Loop Learning,Understand
+Triple-Loop Learning,Understand
+Webb's Depth of Knowledge,Understand
+Pitch-Class Set Theory,Understand
+Revised Bloom's Taxonomy,Understand
+TPACK,Understand
+Locus of Control,Understand
+Saussurean Structuralism,Understand
+Ship of Theseus,Understand
+Structural Anthropology,Understand
+Tacit and Explicit Knowledge,Understand
+Source Criticism,Understand
+Bayesian Networks,Understand
+Bourdieu's Habitus,Understand
+Comparative Historical Analysis,Understand
+Concept Mapping,Understand
+Economic Complexity Index,Understand
+Effective Complexity,Understand
+Epidemiologic Triad,Understand
+Fishbone Diagram,Understand
+Fractal Dimension,Understand
+Generative Theory of Tonal Music,Understand
+Interpretive Anthropology,Understand
+Logical Depth,Understand
+Mind Mapping,Understand
+Neo-Riemannian Theory,Understand
+Regression Analysis,Understand
+Schenkerian Analysis,Understand
+Statistical Complexity,Understand
+Ethnography,Understand
+Microhistory,Understand
+Monte Carlo Methods,Understand
+Participant Observation,Understand
+Cynefin Framework,Decide
+Hayden White's Tropics,Decide
+MoSCoW,Decide
+ICE Scoring,Decide
+RICE Scoring,Decide
+Strategy Canvas,Decide
+Six Thinking Hats,Decide
+Backcasting,Decide
+Clinical Reasoning,Decide
+Differential Diagnosis,Decide
+IRAC,Decide
+Rational Emotive Behavior Therapy,Decide
+Reference Class Forecasting,Decide
+STP,Decide
+Scenario Planning (Wack),Decide
+Delphi Method,Decide
+Stare Decisis,Decide
+Ansoff Matrix,Decide
+Jobs to Be Done,Decide
+Kano Model,Decide
+Pugh Matrix,Decide
+SWOT Analysis,Decide
+Blue Ocean Strategy,Decide
+Foresight Cone,Decide
+Overton Window,Decide
+Porter's Generic Strategies,Decide
+Stoic Dichotomy of Control,Decide
+Hedgehog Concept,Decide
+Ignatian Discernment,Decide
+Intermediate Scrutiny,Decide
+Powell Doctrine,Decide
+Preponderance of Evidence,Decide
+Proportionality Test,Decide
+Rational Basis Review,Decide
+Reasonable Doubt Standard,Decide
+Reasonable Person Standard,Decide
+Strict Scrutiny,Decide
+VRIO Framework,Decide
+Decision Tree Analysis,Decide
+Hand Formula,Decide
+Job Characteristics Model,Decide
+Markov Decision Processes,Decide
+Optimality Theory,Decide
+Prediction Markets,Decide
+Wardley Mapping,Decide
+Fund Accounting,Allocate
+Triage,Allocate
+Throughput Accounting,Allocate
+Accrual Accounting,Allocate
+Cash Accounting,Allocate
+Lean Accounting,Allocate
+Tax Basis Accounting,Allocate
+Activity-Based Costing,Allocate
+Pomodoro Technique,Allocate
+BCG Growth-Share Matrix,Allocate
+Eisenhower Matrix,Allocate
+GE-McKinsey Nine-Box Matrix,Allocate
+Gantt Chart Methodology,Allocate
+Modern Portfolio Theory,Allocate
+Pareto Analysis,Allocate
+Capital Asset Pricing Model,Allocate
+Critical Chain Project Management,Allocate
+Critical Path Method,Allocate
+Customer Lifetime Value,Allocate
+Earned Value Management,Allocate
+Linear Programming,Allocate
+PERT,Allocate
+Pigouvian Taxation,Allocate
+Porter's Value Chain,Allocate
+Theory of Constraints,Allocate
+DACI,Organize
+Mintzberg's Configurations,Organize
+Balanced Scorecard,Organize
+Dialogic Organization Development,Organize
+Management by Objectives,Organize
+Mission Command,Organize
+Servant Leadership,Organize
+McKinsey 7S Framework,Organize
+Mintzberg's Management Roles,Organize
+OKRs,Organize
+Transformational Leadership,Organize
+Construction Manager at Risk,Organize
+Design-Bid-Build,Organize
+Federalism,Organize
+Five Dysfunctions of a Team,Organize
+Gottman Sound Relationship House,Organize
+Hoshin Kanri,Organize
+Level 5 Leadership,Organize
+SAFe,Organize
+Three Levels of War,Organize
+Three Lines Model,Organize
+Weber's Bureaucracy,Organize
+RACI Matrix,Organize
+Situational Leadership,Organize
+Spotify Model,Organize
+Theory X and Theory Y,Organize
+Actor-Network Theory,Organize
+Communities of Practice,Organize
+Design-Build,Organize
+Double-Entry Bookkeeping,Organize
+Holacracy,Organize
+Integrated Project Delivery,Organize
+LeSS,Organize
+Nexus,Organize
+Scrum at Scale,Organize
+Sociocracy,Organize
+Triple-Entry Accounting,Organize
+Porter's Five Forces,Contend
+AirLand Battle,Contend
+Counterinsurgency Doctrine,Contend
+Effects-Based Operations,Contend
+Evaluative Mediation,Contend
+Facilitative Mediation,Contend
+Interest-Based Relational Approach,Contend
+Maneuver Warfare,Contend
+Principled Negotiation,Contend
+Steelmanning,Contend
+Transformative Mediation,Contend
+DIME,Contend
+Difficult Conversations Framework,Contend
+Restorative Circles,Contend
+Crucial Conversations,Contend
+Cyber Kill Chain,Contend
+OODA Loop,Contend
+Thomas-Kilmann Conflict Mode Instrument,Contend
+Integrative vs Distributive Bargaining,Contend
+Just War Theory,Contend
+Centers of Gravity Analysis,Contend
+Diamond Model of Intrusion Analysis,Contend
+Iron Triangle,Contend
+Karpman Drama Triangle,Contend
+MITRE ATT&CK,Contend
+Trinity of War,Contend
+Two-Level Games,Contend
+ZOPA,Contend
+BATNA,Contend
+Andragogy,Change
+Inquiry-Based Learning,Change
+Marginal Gains,Change
+Problem-Based Learning,Change
+Project-Based Learning,Change
+Superforecasting,Change
+Trauma-Informed Care,Change
+Universal Design for Learning,Change
+Acceptance and Commitment Therapy,Change
+Deliberate Practice,Change
+Dialectical Behavior Therapy,Change
+Differentiated Instruction,Change
+Dynamic Capabilities,Change
+Evidence-Based Medicine,Change
+Five Disciplines,Change
+Fogg Behavior Model,Change
+ADKAR,Change
+After Action Review,Change
+Behavioral Activation,Change
+Box Breathing,Change
+Bridges' Transition Model,Change
+Cognitive Reframing,Change
+Crossing the Chasm,Change
+DMAIC,Change
+EMDR,Change
+Erikson's Stages,Change
+Feynman Technique,Change
+Flipped Classroom,Change
+Greiner's Growth Model,Change
+Kohlberg's Stages of Moral Development,Change
+Kotter's 8-Step Change Model,Change
+Lessons Learned,Change
+Lewin's Change Model,Change
+Long-Term Athlete Development,Change
+Motivational Interviewing,Change
+P3.express,Change
+Piaget's Stages,Change
+Rites of Passage,Change
+Six Sigma,Change
+Thought Records,Change
+Three Horizons Model,Change
+Tiny Habits,Change
+Transtheoretical Model,Change
+Tuckman's Stages,Change
+Atomic Habits,Change
+Experiential Learning,Change
+Hooked Model,Change
+Mastery Learning,Change
+Spaced Repetition,Change
+Coerver Method,Change
+Periodization,Change
+SAMR Model,Change
+Schema Therapy,Change
+Spiral Dynamics,Change
+Force Field Analysis,Change
+Herzberg's Two-Factor Theory,Change
+Inner Game,Change
+Family Constellations,Change
+Implementation Intentions,Change
+Internal Family Systems,Change
+Transactional Analysis,Change
+Active Recall,Change
+Journaling,Change
+Morning Pages,Change
+Crystal Methods,Make
+Disciplined Agile,Make
+GitFlow,Make
+Lateral Thinking,Make
+Refactoring,Make
+SCAMPER,Make
+Biomimicry,Make
+DRY,Make
+DSDM,Make
+Don Norman's Design Principles,Make
+Extreme Programming,Make
+Form Follows Function,Make
+Gestalt Principles,Make
+Human-Centered Design,Make
+Inclusive Design,Make
+KISS,Make
+Microservices,Make
+Postel's Law,Make
+REST,Make
+SOLID Principles,Make
+Service-Oriented Architecture,Make
+TRIZ,Make
+The Agile Manifesto,Make
+The Boy Scout Rule,Make
+The Reactive Manifesto,Make
+Trunk-Based Development,Make
+Twelve-Factor App,Make
+Universal Design,Make
+YAGNI,Make
+Business Model Canvas,Make
+Domain-Driven Design,Make
+Lean Canvas,Make
+ADDIE Model,Make
+Backward Design,Make
+Behavior-Driven Development,Make
+CI/CD,Make
+DMADV,Make
+Design Thinking,Make
+Double Diamond,Make
+Feature-Driven Development,Make
+Rational Unified Process,Make
+Stage-Gate Process,Make
+V-Model,Make
+Waterfall Model,Make
+Cradle to Cradle,Make
+Kaizen,Make
+Lean Startup,Make
+Scrum,Make
+Spiral Model,Make
+Test-Driven Development,Make
+Atomic Design,Make
+C4 Model,Make
+Clean Architecture,Make
+Hexagonal Architecture,Make
+Last Planner System,Make
+Onion Architecture,Make
+4+1 Architectural Views,Make
+Quality Function Deployment,Make
+Zachman Framework,Make
+CQRS,Make
+Nielsen's Ten Heuristics,Make
+Event Sourcing,Make
+Event-Driven Architecture,Make
+Kanban,Make
+Mob Programming,Make
+Pair Programming,Make
+Robust Design,Make
+Scrumban,Make
+Toyota Production System,Make
+Value Proposition Canvas,Make
+Rubber Duck Debugging,Make
+Speculative Design,Make
+Wireframing,Make
+Poka-Yoke,Protect
+STRIDE,Protect
+Failure Mode and Effects Analysis,Protect
+ACID Properties,Protect
+AI Bill of Rights,Protect
+BASE Properties,Protect
+FIPPs,Protect
+OECD AI Principles,Protect
+Privacy by Design,Protect
+Site Reliability Engineering,Protect
+Zero Trust Architecture,Protect
+ALCO Framework,Protect
+Singapore Model AI Governance Framework,Protect
+PASTA,Protect
+Premortem,Protect
+Defense in Depth,Protect
+Antifragility,Protect
+Bowtie Analysis,Protect
+Differential Privacy,Protect
+Fault Tree Analysis,Protect
+Separation of Powers,Protect
+Code Review,Protect
+Seven Deadly Sins,Value
+Triple Bottom Line,Value
+Beatitudes,Value
+Cardinal Virtues,Value
+Eightfold Path,Value
+Five Pillars of Islam,Value
+Four Pillars of Medical Ethics,Value
+Patient-Centered Care,Value
+Tao Te Ching Framework,Value
+Theological Virtues,Value
+Wu Wei,Value
+Yamas and Niyamas,Value
+Capability Approach,Value
+Choice Theory,Value
+Four Aims of Life,Value
+Therapeutic Jurisprudence,Value
+Three Marks of Existence,Value
+Eight Limbs of Yoga,Value
+Examen,Value
+Four Noble Truths,Value
+Four Stages of Life,Value
+Lectio Divina,Value
+Loving-Kindness Meditation,Value
+Reflective Equilibrium,Value
+Four Worlds,Value
+Maslow's Hierarchy of Needs,Value
+Sefirot,Value
+Integral Theory,Value
+Hegelian Dialectic,Value
+Trolley Problem,Value
+Veil of Ignorance,Value
+Gratitude Journaling,Value
+Memento Mori,Value
+Mindfulness Practice,Value
+Negative Visualization,Value
+Tikkun Olam,Value
+Figured Bass,Express
+Maqam System,Express
+Modal System,Express
+Nashville Number System,Express
+Pentatonic Theory,Express
+Polti's 36 Dramatic Situations,Express
+Raga System,Express
+Roman Numeral Analysis,Express
+Tala System,Express
+Cooperative Principle,Express
+In Medias Res,Express
+Show Don't Tell,Express
+Voice Leading Rules,Express
+4Cs of Marketing,Express
+4Ps of Marketing,Express
+7Ps of Marketing,Express
+Aristotle's Poetics,Express
+Fugue,Express
+AIDA,Express
+AIDAS,Express
+Blues Form,Express
+Five-Act Structure,Express
+Hero's Journey,Express
+Marketing Funnel,Express
+Morphology of the Folktale,Express
+Nonviolent Communication,Express
+Pirate Metrics,Express
+Pixar Story Spine,Express
+Rank-Raglan Hero Pattern,Express
+Save the Cat Beat Sheet,Express
+Sonata Form,Express
+Species Counterpoint,Express
+Story Circle,Express
+StoryBrand,Express
+Storyboarding,Express
+Three-Act Structure,Express
+Vogler's Writer's Journey,Express
+Pyramid Principle,Express
+Berklee Chord-Scale Theory,Express
+Circle of Fifths,Express
+Dramatica Theory,Express
+Equal Temperament,Express
+Functional Harmony,Express
+Goffman's Dramaturgy,Express
+Integral Serialism,Express
+Just Intonation,Express
+Tonal Pitch Space,Express
+Twelve-Tone Technique,Express
+Circle of Conflict,Contend
+Types of Organizational Change,Change
+Readiness for Change Scales,Change
+Multi-Armed Bandit,Allocate
+Risk Matrix,Protect
+Haddon Matrix,Protect
+Glasl's Conflict Escalation Model,Contend
+PDCA Cycle,Make
+ALARP,Protect
+Types of Strategic Change,Change
+High-Context and Low-Context Communication,Express
+ASC 606,Allocate
+ASC 805,Allocate
+ASC 815,Allocate
+ASC 842,Allocate
+Cost Accounting Standards,Allocate
+FASAB,Allocate
+GASB,Allocate
+IFRS,Allocate
+IFRS 15,Allocate
+IFRS 16,Allocate
+IFRS 17,Allocate
+IPSAS,Allocate
+Statutory Accounting Principles,Allocate
+US GAAP,Allocate
+CECL,Allocate
+IFRS 9,Allocate
+Community Reinvestment Act,Allocate
+Austrian School,Allocate
+Coase Theorem,Allocate
+Comparative Advantage,Allocate
+Efficient Market Hypothesis,Allocate
+Endogenous Growth Theory,Allocate
+Information Asymmetry,Allocate
+Keynesian Economics,Allocate
+Malthusian Trap,Allocate
+Mechanism Design,Allocate
+Monetarism,Allocate
+Network Effects,Allocate
+Phillips Curve,Allocate
+Signaling Theory,Allocate
+Solow Growth Model,Allocate
+Tragedy of the Commons,Allocate
+Two-Sided Markets,Allocate
+Optimization Theory,Allocate
+GAAS,Protect
+ISA,Protect
+PCAOB Auditing Standards,Protect
+Yellow Book,Protect
+CIS Controls,Protect
+CMMC,Protect
+FAIR,Protect
+FedRAMP,Protect
+HITRUST CSF,Protect
+Incident Response Life Cycle,Protect
+ISO/IEC 27001,Protect
+ISO/IEC 27002,Protect
+NIST 800-171,Protect
+NIST 800-53,Protect
+NIST AI Risk Management Framework,Protect
+NIST Cybersecurity Framework,Protect
+NIST Risk Management Framework,Protect
+PCI DSS,Protect
+Reliability Engineering,Protect
+Basel III,Protect
+BSA/AML,Protect
+CAMELS Rating,Protect
+CCAR,Protect
+CCPA,Protect
+COSO ERM,Protect
+COSO Internal Control-Integrated Framework,Protect
+DFAST,Protect
+Dodd-Frank Act,Protect
+EU AI Act,Protect
+FFIEC AIO Booklet,Protect
+FFIEC IT Examination Handbook,Protect
+GDPR,Protect
+HIPAA,Protect
+ISO 31000,Protect
+ISO/IEC 42001,Protect
+KYC,Protect
+Model Risk Management,Protect
+NIST Privacy Framework,Protect
+OCC Heightened Standards,Protect
+OCC Risk Governance Framework,Protect
+ORSA,Protect
+Sarbanes-Oxley,Protect
+SOC 2,Protect
+SSAE 18,Protect
+ICH-GCP,Protect
+Management of Risk,Protect
+Black Swan Theory,Protect
+Cultural Relativism,Understand
+Elementargedanken,Understand
+Laurasian-Gondwanan Hypothesis,Understand
+Liminality,Understand
+Practice Theory,Understand
+The Golden Bough,Understand
+Allostasis,Understand
+Cell Theory,Understand
+Central Dogma,Understand
+Endosymbiotic Theory,Understand
+Evolutionarily Stable Strategies,Understand
+Extended Evolutionary Synthesis,Understand
+General Adaptation Syndrome,Understand
+Inclusive Fitness,Understand
+Island Biogeography,Understand
+Modern Synthesis,Understand
+Niche Construction,Understand
+Predator-Prey Dynamics,Understand
+Punctuated Equilibrium,Understand
+Selfish Gene Theory,Understand
+Systems Biology,Understand
+Theory of Evolution by Natural Selection,Understand
+Solar Mythology,Understand
+Complexity Theory,Understand
+Annales School,Understand
+Cambridge School,Understand
+Cliometrics,Understand
+Environmental History,Understand
+Great Man Theory,Understand
+History from Below,Understand
+Linguistic Turn,Understand
+Marxist Historiography,Understand
+Postcolonial History,Understand
+Spenglerian Cycles,Understand
+Subaltern Studies,Understand
+Toynbee's Civilizations,Understand
+Vico's Corsi e Ricorsi,Understand
+Whig History,Understand
+Archaic Shamanism,Understand
+Conceptual Metaphor Theory,Understand
+Construction Grammar,Understand
+Frame Semantics,Understand
+Generative Grammar,Understand
+Sapir-Whorf Hypothesis,Understand
+Semiotics,Understand
+Universal Grammar,Understand
+Ehrenberg-Bass Laws,Understand
+Means-End Theory,Understand
+Causal Inference,Understand
+Chaos Theory,Understand
+Dynamical Systems Theory,Understand
+Frequentist Statistics,Understand
+Network Theory,Understand
+Power Laws,Understand
+Scale-Free Networks,Understand
+Self-Organized Criticality,Understand
+Small-World Networks,Understand
+Germ Theory,Understand
+The White Goddess,Understand
+Bayesian Epistemology,Understand
+Coherentism,Understand
+Falsificationism,Understand
+Foundationalism,Understand
+Hermeneutics,Understand
+Lakatosian Research Programmes,Understand
+Lindy Effect,Understand
+Neo-Platonic Emanation,Understand
+Paradigm Shift,Understand
+Phenomenology,Understand
+Pragmatism,Understand
+Reliabilism,Understand
+Theory of Forms,Understand
+Adlerian Individual Psychology,Understand
+Attachment Theory,Understand
+Cognitive Dissonance Theory,Understand
+Conservation of Resources Theory,Understand
+Jungian Analytical Psychology,Understand
+Learned Helplessness,Understand
+Object Relations Theory,Understand
+Orgone Theory,Understand
+Polyvagal Theory,Understand
+Self Psychology,Understand
+Trifunctional Hypothesis,Understand
+Demographic Transition Theory,Understand
+Foucault's Power-Knowledge,Understand
+Labeling Theory,Understand
+Liquid Modernity,Understand
+Looking-Glass Self,Understand
+Risk Society,Understand
+Social Construction of Reality,Understand
+Strain Theory,Understand
+Structural Functionalism,Understand
+Structuration Theory,Understand
+Symbolic Interactionism,Understand
+World-Systems Theory,Understand
+Brooks' Law,Organize
+Conway's Law,Organize
+New Institutional Economics,Organize
+Transaction Cost Economics,Organize
+Principal-Agent Problem,Organize
+CMMI,Organize
+COBIT,Organize
+TOGAF,Organize
+ITIL,Organize
+IPMA Competence Baseline,Organize
+OPM3,Organize
+P3M3,Organize
+Equity Theory,Organize
+Expectancy Theory,Organize
+Goal-Setting Theory,Organize
+Job Demands-Resources Model,Organize
+Institutional Theory,Organize
+Population Ecology of Organizations,Organize
+Resource Dependence Theory,Organize
+Social Capital Theory,Organize
+Strength of Weak Ties,Organize
+CAP Theorem,Make
+PACELC Theorem,Make
+DevOps,Make
+Hyrum's Law,Make
+No Silver Bullet,Make
+Service Design,Make
+NASA NPR 7120.5,Make
+Systems Engineering,Make
+ISO 9001,Make
+LEED,Make
+Total Quality Management,Make
+DoD 5000 Series,Make
+ISO 21500,Make
+ISO 21502,Make
+Managing Successful Programmes,Make
+PMBOK Guide,Make
+PRINCE2,Make
+PRINCE2 Agile,Make
+Behavioral Economics,Decide
+Bounded Rationality,Decide
+Hyperbolic Discounting,Decide
+Loss Aversion,Decide
+Mental Accounting,Decide
+Prospect Theory,Decide
+Law and Economics,Decide
+Living Constitutionalism,Decide
+Originalism,Decide
+Garbage Can Model,Decide
+Decision Theory,Decide
+Arrow's Impossibility Theorem,Decide
+Median Voter Theorem,Decide
+Public Choice Theory,Decide
+Dual-Process Theory,Decide
+Heuristics and Biases Program,Decide
+Naturalistic Decision Making,Decide
+Recognition-Primed Decision Making,Decide
+Kondratiev Waves,Change
+Path Dependence,Change
+Connectivism,Change
+Constructivism (Education),Change
+Health Belief Model,Change
+Mental Skills Training,Change
+Bowen Family Systems Theory,Change
+Broaden-and-Build Theory,Change
+Cognitive Behavioral Therapy,Change
+Neuro-Linguistic Programming,Change
+Self-Determination Theory,Change
+Self-Efficacy Theory,Change
+Social Learning Theory,Change
+Theory of Planned Behavior,Change
+Zone of Proximal Development,Change
+Diffusion of Innovations,Change
+Restorative Justice,Contend
+Disruptive Innovation Theory,Contend
+Resource-Based View,Contend
+Game Theory,Contend
+Asymmetric Warfare,Contend
+Network-Centric Warfare,Contend
+Strategy of the Indirect Approach,Contend
+Constructivism (IR),Contend
+Democratic Peace Theory,Contend
+Hegemonic Stability Theory,Contend
+Liberalism (IR),Contend
+Realism (IR),Contend
+Smart Power,Contend
+Soft Power,Contend
+Conflict Theory,Contend
+Critical Theory,Contend
+GRI,Value
+SASB,Value
+TCFD,Value
+Stakeholder Theory,Value
+Care Ethics,Value
+Consequentialism,Value
+Contractualism,Value
+Deontology,Value
+Epicureanism,Value
+Existentialism,Value
+Stoicism,Value
+Utilitarianism,Value
+Virtue Ethics,Value
+Flow Theory,Value
+Positive Psychology,Value
+Theory of Basic Human Values,Value
+A Course in Miracles,Value
+Anthroposophy,Value
+Fourth Way,Value
+Gnosticism,Value
+Hermetic Qabalah,Value
+Hermeticism,Value
+Karma Framework,Value
+Rosicrucianism,Value
+Swedenborgianism,Value
+Thelema,Value
+Theosophy,Value
+Relevance Theory,Express
+Information Theory,Express
+Tonal Harmony,Express
+Agenda-Setting Theory,Express
+Spiral of Silence,Express
+Theory of Communicative Action,Express

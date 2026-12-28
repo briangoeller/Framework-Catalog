@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>World of frameworks — Framework Catalog</title>
+<meta name="description" content="A globe of every entry in the Framework Catalog and the links between them. Ten continents stand for ten basic needs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--sea:#0a2540;--deep:#071a2e;--ink:#f3f8fc;--soft:#a9c4da;--line:#24486a;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px;height:100%;min-height:560px}
+#stage{position:relative;overflow:hidden;background:var(--deep)}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#c.drag{cursor:grabbing}
+#head{position:absolute;left:20px;top:16px;pointer-events:none;max-width:min(320px,60%);transition:opacity .2s}
+h1{font-size:32px;line-height:1.05;font-weight:800;margin:0}
+#head p{margin:6px 0 0;color:var(--soft);font-size:15px}
+#modes{position:absolute;left:20px;bottom:18px;display:flex;flex-wrap:wrap;gap:6px;right:84px}
+#modes button,#zoom button,.pill{min-height:44px;border:1px solid var(--line);background:#0e2f50;border-radius:22px;padding:0 16px;cursor:pointer}
+#modes button[aria-pressed=true]{background:var(--ink);color:#0a2540;border-color:var(--ink);font-weight:600}
+#zoom{position:absolute;right:20px;bottom:18px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px}
+aside{background:var(--sea);padding:18px 20px 28px;overflow-y:auto;border-left:1px solid var(--line)}
+label{font-weight:600;display:block;margin-bottom:6px}
+#q{width:100%;height:46px;font-size:16px;border:1px solid var(--line);background:var(--deep);border-radius:8px;padding:0 12px}
+#hits{display:grid;margin:4px 0 0}
+#panel h2{font-size:25px;line-height:1.15;margin:18px 0 4px;font-weight:800;overflow-wrap:anywhere}
+#panel h3{font-size:16px;margin:20px 0 4px}
+#panel p{margin:6px 0}
+.soft{color:var(--soft)}
+.row{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.row:hover{color:var(--sky)}
+.row span:nth-child(2){flex:1}
+.dot{flex:none;width:14px;height:14px;border-radius:50%}
+.row small{color:var(--soft);font-size:14px}
+a{color:var(--sky)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#0a2540;padding:4px 10px;border-radius:6px;font-size:14px;font-weight:600;max-width:240px;display:none}
+@media(max-width:860px){main{display:block;height:auto}#stage{height:min(74vh,640px);min-height:440px}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}h1{font-size:28px}}
+.site{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px}.site a{display:inline-flex;align-items:center;min-height:32px}
+select{width:100%;height:46px;font-size:16px;border:1px solid var(--line);background:var(--deep);border-radius:8px;padding:0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;border-bottom:1px solid var(--line)}summary::before{content:"+";width:22px;color:var(--sky)}details[open]>summary::before{content:"−"}
+.pair{padding:8px 0;border-bottom:1px solid var(--line)}.pair button{background:none;border:0;padding:4px 0;min-height:28px;text-align:left;cursor:pointer}.pair button:hover{color:var(--sky)}
+.flag{color:#ffb38a}
+</style></head><body>
+<main>
+<section id="stage" aria-label="Globe">
+<canvas id="c" tabindex="0" role="img" aria-label="Globe of ten continents. Arrow keys turn it, plus and minus zoom. Every entry can also be found with the search box."></canvas>
+<div id="head"><h1>World of frameworks</h1><p id="sub">Drawing the map…</p></div>
+<div id="tip"></div>
+<div id="modes" role="group" aria-label="Links between continents"><button id="m-fly" aria-pressed="true">Flight paths</button><button id="m-core" aria-pressed="false">Through the globe</button><button id="m-off" aria-pressed="false">No links</button></div>
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+</section>
+<aside><nav class="site" aria-label="Site"><a href="index.html">Catalog list</a><a href="archetypes.html">Archetypes</a></nav><noscript><p>The globe needs JavaScript. The <a href="index.html">catalog list</a> has every entry.</p></noscript><label for="q">Find an entry</label><input id="q" type="search" autocomplete="off" placeholder="PDCA, Stoicism, Basel…"><div id="hits"></div><div class="two"><div><label for="kind">Links</label><select id="kind"><option value="">All kinds</option><option value="h">Parent and child</option><option value="d">Derived from</option><option value="s">Siblings</option></select></div><div><label for="disc">Discipline</label><select id="disc"><option value="">All</option></select></div></div><div id="panel" aria-live="polite"></div></aside>
+</main>
+<script src="static/d3.v7.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),cx=cv.getContext('2d'),stage=$('stage');
+const COL=['#b9d3e8','#f2c14e','#a7c957','#e07a5f','#d1495b','#f4a6b8','#e9d8a6','#7fb7a3','#c8b6e2','#f79d65'];
+const SAY=['Making sense of the world','Choosing between options','Sharing out what is scarce','Arranging people and work','Dealing with rivals and disputes','Growing, learning and moving on','Designing and building','Guarding against harm','Working out what matters','Getting a message across'];
+let land,ent,edges,all,links,adj,cross,kind='',disc='',sel=null,cont=null,mode='fly',W=0,H=0,base=200,zoom=1,rot=[0,-15,0],hover=null,raf=0;
+const pr=d3.geoOrthographic().clipAngle(90).precision(.4),back=d3.geoOrthographic().clipAngle(90).precision(.8).reflectX(true);
+const path=d3.geoPath(pr,cx),bpath=d3.geoPath(back,cx),grat=d3.geoGraticule10();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const v3=([l,p])=>{l*=Math.PI/180;p*=Math.PI/180;return[Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]};
+let F;
+function frame(){const[a,b]=[-rot[0]*Math.PI/180,-rot[1]*Math.PI/180];F={f:[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),Math.sin(b)],r:[-Math.sin(a),Math.cos(a),0],u:[-Math.sin(b)*Math.cos(a),-Math.sin(b)*Math.sin(a),Math.cos(b)]}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const put=v=>{const k=base*zoom;return[W/2+k*dot(v,F.r),cy()-k*dot(v,F.u),dot(v,F.f)]};
+const cy=()=>H/2+(H>520?14:10);
+const ask=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+function size(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);base=Math.min(W/2-22,H/2-62);ask()}
+function clip(r){const a=d3.geoArea(r);if(a>2*Math.PI)r.coordinates.forEach(x=>x.reverse());return r}
+function arc(l,col,wd,al){const a=ent[l[0]].v,b=ent[l[1]].v;cx.strokeStyle=col;cx.lineWidth=wd;
+ if(mode==='core'&&ent[l[0]].g!==ent[l[1]].g){const p=put(a),q=put(b);const g=cx.createLinearGradient(p[0],p[1],q[0],q[1]),h=z=>al*(z>0?1:.35);cx.globalAlpha=1;const c=d3.color(col);c.opacity=h(p[2]);g.addColorStop(0,c+'');c.opacity=h(q[2]);g.addColorStop(1,c+'');cx.strokeStyle=g;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();return}
+ const w=Math.acos(Math.max(-1,Math.min(1,dot(a,b))))||1e-6,n=Math.max(6,Math.round(w*22)),up=ent[l[0]].g===ent[l[1]].g?.0:.03+.07*w;cx.globalAlpha=al;cx.beginPath();let on=0;
+ for(let i=0;i<=n;i++){const t=i/n,s=Math.sin(w),x=Math.sin((1-t)*w)/s,y=Math.sin(t*w)/s,h=1+up*Math.sin(Math.PI*t),v=[0,1,2].map(k=>(a[k]*x+b[k]*y)*h),p=put(v),vis=p[2]>0||Math.hypot(dot(v,F.r),dot(v,F.u))>1;if(vis){on?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);on=1}else on=0}
+ cx.stroke()}
+const chosen=()=>sel!==null?adj[sel]:cont!==null?cross.filter(l=>ent[l[0]].g===cont||ent[l[1]].g===cont):disc?links.filter(l=>ent[l[0]].d===disc||ent[l[1]].d===disc):null;
+const dim=e=>disc&&sel===null&&e.d!==disc;
+function text(s,x,y,f,fill,halo){cx.font=f;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';if(halo){cx.strokeStyle=halo;cx.lineWidth=4;cx.strokeText(s,x,y)}cx.fillStyle=fill;cx.fillText(s,x,y);return cx.measureText(s).width}
+function draw(){if(!land)return;frame();$('head').style.opacity=zoom>1.2?0:1;const k=base*zoom;pr.rotate(rot).scale(k).translate([W/2,cy()]);back.rotate([rot[0]+180,-rot[1],0]).scale(k).translate([W/2,cy()]);
+ cx.clearRect(0,0,W,H);cx.globalAlpha=1;const core=mode==='core';
+ const s=cx.createRadialGradient(W/2-k*.35,cy()-k*.4,k*.1,W/2,cy(),k);s.addColorStop(0,core?'#17466f':'#1d5a8c');s.addColorStop(1,core?'#0b2b4a':'#103a60');cx.fillStyle=s;cx.beginPath();cx.arc(W/2,cy(),k,0,7);cx.fill();
+ if(core)land.forEach((c,i)=>{cx.globalAlpha=.2;cx.fillStyle=COL[i];cx.beginPath();c.geo.forEach(g=>bpath(g));cx.fill()});
+ cx.globalAlpha=.16;cx.strokeStyle='#8fd3ff';cx.lineWidth=.7;cx.beginPath();path(grat);cx.stroke();
+ const pick=chosen();
+ land.forEach((c,i)=>{cx.globalAlpha=(core?.62:1)*(cont!==null&&cont!==i?.6:1);cx.fillStyle=COL[i];cx.strokeStyle='#0a2540';cx.lineWidth=1;cx.beginPath();c.geo.forEach(g=>path(g));cx.fill();cx.stroke();cx.globalAlpha=.4;cx.lineWidth=.9;cx.beginPath();path(c.bor);cx.stroke()});
+ cx.globalAlpha=1;
+ const near=zoom>2.1;if(near&&!pick)links.forEach(l=>{if(ent[l[0]].g===ent[l[1]].g&&put(ent[l[0]].v)[2]>0)arc(l,'#0a2540',.8,.35)});
+ const P=ent.map(e=>put(e.v));
+ ent.forEach((e,i)=>{const p=P[i];if(p[2]<.02||p[0]<-9||p[0]>W+9||p[1]<-9||p[1]>H+9)return;const r=(1.1+Math.sqrt(e.k)*.62)*Math.min(2.4,.75+zoom*.3);const on=disc&&sel===null&&e.d===disc;cx.globalAlpha=on?1:dim(e)?.22:.78;cx.fillStyle='#0a2540';cx.beginPath();cx.arc(p[0],p[1],on?r+1.6:r,0,7);cx.fill();if(on){cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.stroke()}});
+ if(mode!=='off'&&!pick)cross.forEach(l=>arc(l,'#fff',core?.9:1,core?.34:.42));
+ if(pick)pick.forEach(l=>arc(l,'#ff5c8a',sel!==null?2.4:1.3,sel!==null?1:.8));
+ cx.globalAlpha=1;const box=[],free=(x,y,w,h)=>{if(x-w/2<4||x+w/2>W-4||y<8||y>H-8)return false;for(const b of box)if(Math.abs(b[0]-x)<(b[2]+w)/2&&Math.abs(b[1]-y)<(b[3]+h)/2)return false;box.push([x,y,w,h]);return true};
+ const lab=(i,bold)=>{const e=ent[i],p=P[i];if(p[2]<.05)return;const f=(bold?'800 15px ':'600 13px ')+'-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif';cx.font=f;const w=cx.measureText(e.n).width;for(const y of[p[1]-14,p[1]+15])if(free(p[0],y,w+8,17)){text(e.n,p[0],y,f,bold?'#fff':'#0a2540',bold?'#0a2540':'rgba(255,255,255,.72)');break}};
+ if(sel!==null){const p=P[sel];if(p[2]>0){cx.fillStyle='#ff5c8a';cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.arc(p[0],p[1],7,0,7);cx.fill();cx.stroke()}lab(sel,1);adj[sel].forEach(l=>lab(l[0]===sel?l[1]:l[0],1))}
+ land.forEach((c,i)=>{const p=put(v3(c.at));if(p[2]<.22||near)return;const z=Math.max(14,Math.min(26,k*.05+Math.sqrt(c.land)*4));const f='800 '+z+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif';cx.font=f;if(free(p[0],p[1],cx.measureText(c.name).width+6,z))text(c.name,p[0],p[1],f,'#0a2540','rgba(255,255,255,.62)')});
+ if(zoom>1.35&&zoom<3.6)land.forEach(c=>c.countries.forEach(y=>{const p=put(v3(y.at));if(p[2]<.25)return;const f='600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif';cx.font=f;if(free(p[0],p[1],cx.measureText(y.label).width+8,17))text(y.label,p[0],p[1],f,'#0a2540','rgba(255,255,255,.62)')}));
+ if(zoom>2.6)order.forEach(i=>{const p=P[i];if(!dim(ent[i])&&p[2]>.1&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H)lab(i,0)});
+}
+let order=[];
+const fly=(at,z)=>{const a=[...rot],b=[-at[0],-at[1],0],z0=zoom,z1=z||zoom;b[0]=a[0]+((b[0]-a[0]+540)%360+360)%360-180;if(matchMedia('(prefers-reduced-motion:reduce)').matches){rot=b;zoom=z1;return ask()}const t0=performance.now();const go=t=>{const u=d3.easeCubicInOut(Math.min(1,(t-t0)/700));rot=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,0];zoom=z0+(z1-z0)*u;ask();if(u<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const row=(i,x)=>`<button class="row" data-e="${+i}"><span class="dot" style="background:${COL[ent[i].g]}"></span><span>${esc(ent[i].n)}</span><small>${esc(x)}</small></button>`;
+const crow=(i,x)=>`<button class="row" data-g="${+i}"><span class="dot" style="background:${COL[i]}"></span><span>${esc(land[i].name)}</span><small>${esc(x)}</small></button>`;
+const group=(t,a)=>a.length?`<h3>${t} (${a.length})</h3>${a.map(i=>row(i,ent[i].g===ent[sel].g?'':'on '+land[ent[i].g].name)).join('')}`:'';
+const pair=(l,m)=>`<div class="pair"><button data-e="${+l[0]}">${esc(ent[l[0]].n)}</button> ${m} <button data-e="${+l[1]}">${esc(ent[l[1]].n)}</button><br><small class="soft">${esc(ent[l[0]].d)} ${m} ${esc(ent[l[1]].d)}</small></div>`;
+const far=k=>edges.filter(l=>k.includes(l[2])&&ent[l[0]].d!==ent[l[1]].d);
+const more=(t,note,body)=>`<details><summary>${t}</summary><p class="soft">${note}</p>${body}</details>`;
+function panel(){let h='';
+ if(sel!==null){const e=ent[sel],to=k=>edges.filter(l=>l[2]===k&&l[0]===sel).map(l=>l[1]),of=k=>edges.filter(l=>l[2]===k&&l[1]===sel).map(l=>l[0]),show=k=>!kind||kind===k;
+  h=`<h2>${esc(e.n)}</h2><p class="soft">${esc(e.t.replace(/_/g,' '))}, ${esc(e.d)}, ${esc(e.b)}. On ${esc(land[e.g].name)}.${e.y?'<br>'+esc(e.y):''}</p>${e.f?'<p class="flag">This entry is flagged for verification.</p>':''}<p>${esc(e.s)}</p><p><a href="entries/${encodeURIComponent(e.u)}.html">Open the full entry</a></p>`+(show('h')?group('Part of',of('h'))+group('Includes',to('h')):'')+(show('d')?group('Derived from',of('d'))+group('Gave rise to',to('d')):'')+(show('s')?group('Siblings',[...to('s'),...of('s')]):'')+(!all[sel].length?'<p>No links recorded, so it sits on its own island.</p>':adj[sel].length?'':'<p>It has no links of the kind you picked.</p>')+'<p><button class="pill" data-x="1">Whole globe</button></p>'}
+ else if(cont!==null){const c=land[cont],ch=chosen(),to=d3.rollups(ch,v=>v.length,l=>ent[l[0]].g===cont?ent[l[1]].g:ent[l[0]].g).sort((a,b)=>b[1]-a[1]);const top=order.filter(i=>ent[i].g===cont).slice(0,8),inside=links.filter(l=>ent[l[0]].g===cont&&ent[l[1]].g===cont).length;
+  h=`<h2>${esc(c.name)}</h2><p>${SAY[cont]}.</p><p class="soft">${c.entries} entries, ${inside} links inside, ${ch.length} to other continents.</p>${to.length?'<h3>Strongest ties abroad</h3>':''}${to.slice(0,5).map(x=>crow(x[0],x[1]+(x[1]===1?' link':' links'))).join('')}<h3>Most connected entries</h3>${top.map(i=>row(i,ent[i].k+' links')).join('')}<p><button class="pill" data-x="1">Whole globe</button></p>`}
+ else if(disc){const m=order.filter(i=>ent[i].d===disc),on=d3.rollups(m,v=>v.length,i=>ent[i].g).sort((a,b)=>b[1]-a[1]);
+  h=`<h2>${esc(disc[0].toUpperCase()+disc.slice(1))}</h2><p class="soft">${m.length} ${m.length===1?'entry':'entries'}, ringed in white.</p><h3>Where they sit</h3>${on.map(x=>crow(x[0],x[1])).join('')}<h3>Most connected entries</h3>${m.slice(0,12).map(i=>row(i,ent[i].k+(ent[i].k===1?' link':' links'))).join('')}<p><button class="pill" data-x="1">Whole globe</button></p>`}
+ else{const a=far('hd'),b=far('s'),z=order.filter(i=>!ent[i].k);h=`<h2>Ten continents, one for each need</h2><p class="soft">Each entry sits on the need it serves most. Land grows with the number of links. Entries that share links sit close together, and borders follow clusters of linked entries.</p>${d3.range(10).sort((a,b)=>land[b].land-land[a].land).map(i=>crow(i,land[i].entries+' entries')).join('')}<h3>Threads to follow</h3>`+more('Ideas that moved between disciplines ('+a.length+')','The first entry came before or contains the second, and they belong to different disciplines.',a.map(l=>pair(l,'→')).join(''))+more('Siblings in different disciplines ('+b.length+')','Close neighbors that grew up in different disciplines.',b.map(l=>pair(l,'and')).join(''))+more('Entries without links ('+z.length+')','No connection recorded yet. Each is a small island.',z.map(i=>row(i,ent[i].d)).join(''))}
+ $('panel').innerHTML=h}
+function choose(i,move=true){sel=i;cont=null;$('hits').innerHTML='';panel();if(move)fly(ent[i].at,Math.max(zoom,1.5));else ask();save()}
+function pickc(i,move=true){cont=i;sel=null;panel();if(move)fly(land[i].at);else ask();save()}
+function reset(){sel=cont=null;disc=$('disc').value='';zoom=1;panel();ask();save()}
+const save=()=>{const h=sel!==null?'#'+encodeURIComponent(ent[sel].n):'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)};
+const follow=()=>{let n='';try{n=decodeURIComponent(location.hash.slice(1))}catch{}const i=n?ent.findIndex(e=>e.n===n):-1;if(i>=0&&i!==sel)choose(i)};addEventListener('hashchange',()=>ent&&follow());
+function filter(){links=pairs.filter(l=>!kind||l.k.includes(kind));adj=all.map(a=>a.filter(l=>!kind||l.k.includes(kind)));cross=links.filter(l=>ent[l[0]].g!==ent[l[1]].g)}
+let pairs;
+$('kind').onchange=()=>{kind=$('kind').value;filter();panel();ask()};$('disc').onchange=()=>{disc=$('disc').value;sel=cont=null;zoom=1;panel();ask();save()};
+document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)choose(+b.dataset.e);else if(b.dataset.g)pickc(+b.dataset.g);else if(b.dataset.x)reset()});
+$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();$('hits').innerHTML=q.length<2?'':order.filter(i=>ent[i].n.toLowerCase().includes(q)).sort((a,b)=>ent[b].n.toLowerCase().startsWith(q)-ent[a].n.toLowerCase().startsWith(q)).slice(0,7).map(i=>row(i,land[ent[i].g].name)).join('')||'<p class="soft">No entry has that name.</p>'});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()});
+const setMode=m=>{mode=m;for(const k of['fly','core','off'])$('m-'+k).setAttribute('aria-pressed',k===m);ask()};
+for(const k of['fly','core','off'])$('m-'+k).onclick=()=>setMode(k);
+const zm=f=>{zoom=Math.max(.8,Math.min(9,zoom*f));ask()};$('zin').onclick=()=>zm(1.4);$('zout').onclick=()=>zm(1/1.4);
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const hit=(x,y)=>{let b=null,d=13;frame();ent.forEach((e,i)=>{const p=put(e.v);if(p[2]>0){const q=Math.hypot(p[0]-x,p[1]-y);if(q<d){d=q;b=i}}});return b};
+const over=(x,y)=>{if(Math.hypot(x-W/2,y-cy())>base*zoom)return null;const g=pr.invert([x,y]);const i=land.findIndex(c=>c.geo.some(p=>d3.geoContains(p,g)));return i<0?null:i};
+const pts=new Map;let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,at(e));moved=0;pinch=0;cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{if(!land)return;const p=at(e);if(!pts.has(e.pointerId)){const i=hit(...p),t=$('tip');if(i!==null){t.textContent=ent[i].n;t.style.display='block';t.style.left=Math.min(W-t.offsetWidth-8,p[0]+14)+'px';t.style.top=p[1]+14+'px'}else t.style.display='none';return}
+ const o=pts.get(e.pointerId);pts.set(e.pointerId,p);if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=Math.max(.8,Math.min(9,zoom*d/pinch));pinch=d;moved=9;return ask()}
+ moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);const s=57.3/(base*zoom);rot=[rot[0]+(p[0]-o[0])*s,Math.max(-89,Math.min(89,rot[1]-(p[1]-o[1])*s)),0];ask()});
+const up=e=>{const had=pts.delete(e.pointerId);pinch=0;cv.classList.remove('drag');if(!had||!land||e.type==='pointercancel')return;if(moved<6){const p=at(e),i=hit(...p);if(i!==null&&(zoom>1.3||sel!==null))return choose(i,false);const g=over(...p);if(g!==null)pickc(g,false);else reset()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>$('tip').style.display='none');
+cv.addEventListener('wheel',e=>{e.preventDefault();zm(Math.exp(-e.deltaY*.0016))},{passive:false});
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();rot=[rot[0]+d[0],Math.max(-89,Math.min(89,rot[1]+d[1])),0];ask()}else if(e.key==='+'||e.key==='=')zm(1.3);else if(e.key==='-')zm(1/1.3)});
+(async()=>{try{
+ const r=await fetch('data/globe.json');if(!r.ok)throw r.status;({land,entries:ent,edges}=await r.json());
+ land.forEach(c=>{c.geo=c.rings.map(r=>{const q=r.slice();const a=q[0],b=q[q.length-1];if(a[0]!==b[0]||a[1]!==b[1])q.push(a);return clip({type:'Polygon',coordinates:[q]})});c.bor={type:'MultiLineString',coordinates:c.borders};const n=d3.rollup(c.countries,v=>v.length,y=>y.disc);c.countries.forEach(y=>{const d=y.disc[0].toUpperCase()+y.disc.slice(1);y.label=y.share>=.6&&n.get(y.disc)===1?d:y.hub})});
+ // Two entries can be linked in more than one way. Draw one line per pair.
+ const by=new Map;edges.forEach(([a,b,k])=>{const id=Math.min(a,b)+'-'+Math.max(a,b);let l=by.get(id);if(!l){by.set(id,l=[a,b]);l.k=''}l.k+=k});pairs=[...by.values()];
+ all=ent.map(()=>[]);pairs.forEach(l=>{all[l[0]].push(l);all[l[1]].push(l)});ent.forEach((e,i)=>{e.v=v3(e.at);e.k=all[i].length});order=d3.range(ent.length).sort((a,b)=>ent[b].k-ent[a].k);filter();
+ [...new Set(ent.map(e=>e.d))].sort().forEach(d=>$('disc').add(new Option(d,d)));
+ $('sub').textContent=`${ent.length} entries and ${pairs.length} links. ${Math.round(100-100*cross.length/links.length)}% of links stay on one continent.`;
+ rot=[-land[6].at[0],-land[6].at[1]*.6,0];new ResizeObserver(size).observe(stage);size();panel();follow()}catch(x){console.error(x);$('sub').textContent='The map data did not load. Reload the page to try again.'}})();
+}
+</script></body></html>

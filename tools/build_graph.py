@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Build the lineage graph for the static site.
+"""Build the lineage graph data for the static site.
 
 Reads the four lineage fields of every entry (parent_of, child_of, siblings,
 derived_from), turns them into one typed graph, and writes:
 
   docs/data/graph.json      nodes, edges, unresolved references, summary stats
-  docs/graph.html           interactive network view (copied from tools/graph/)
-  docs/static/graph.js      view logic
-  docs/static/d3.v7.min.js  vendored D3 7.9.2 (ISC licence, see tools/graph/)
+
+The page that shows these links is the globe, built by build_globe.py.
 
 Run from the repo root, after (or instead of) build_site.py:
   python3 tools/build_graph.py
@@ -32,7 +31,6 @@ Name resolution
 """
 
 import json
-import shutil
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -42,7 +40,6 @@ from build_site import load_entries  # noqa: E402
 from dates import display_text  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SRC_DIR = REPO_ROOT / "tools" / "graph"
 OUT_DIR = REPO_ROOT / "docs"
 
 LINEAGE_FIELDS = ["parent_of", "child_of", "siblings", "derived_from"]
@@ -200,13 +197,8 @@ def main():
     graph = build_graph(entries)
 
     (OUT_DIR / "data").mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "static").mkdir(parents=True, exist_ok=True)
     with open(OUT_DIR / "data" / "graph.json", "w", encoding="utf-8") as f:
         json.dump(graph, f, ensure_ascii=False, separators=(",", ":"))
-
-    shutil.copy(SRC_DIR / "graph.html", OUT_DIR / "graph.html")
-    shutil.copy(SRC_DIR / "graph.js", OUT_DIR / "static" / "graph.js")
-    shutil.copy(SRC_DIR / "d3.v7.min.js", OUT_DIR / "static" / "d3.v7.min.js")
 
     s = graph["stats"]
     print(f"Graph: {s['nodes']} nodes, {s['edges']} edges {s['edges_by_type']}")

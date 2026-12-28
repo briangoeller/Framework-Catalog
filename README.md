@@ -1,6 +1,6 @@
 # Framework Catalog
 
-A cross-disciplinary catalog of frameworks, and of the theories, standards, bodies of knowledge, tools, practices, and techniques around them: 765 entries across 33 disciplines. 746 come from the v4.2 manifest (555 from v4 and 191 from Manifest II), 10 are archetype-theory entries added in December 2026, and 9 were added in December 2026 to fill gaps found by sorting the catalog by shape and purpose. A separate archetype catalog lives in `jsonl/archetypes/`.
+A cross-disciplinary catalog of frameworks, and of the theories, standards, bodies of knowledge, tools, practices, and techniques around them: 769 entries across 33 disciplines. 746 come from the v4.2 manifest (555 from v4 and 191 from Manifest II), 10 are archetype-theory entries added in December 2026, and 13 were added in December 2026 to fill gaps found by sorting the catalog by shape and purpose. A separate archetype catalog lives in `jsonl/archetypes/`.
 
 Live site: https://briangoeller.github.io/Framework-Catalog/
 

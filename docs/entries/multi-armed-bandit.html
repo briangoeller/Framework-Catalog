@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Armed Bandit — Framework Catalog</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+</head>
+<body>
+<main class="page">
+
+<header class="entry-header">
+  <p class="breadcrumb"><a href="../index.html">← Catalog</a></p>
+  <h1>Multi-Armed Bandit</h1>
+  <p class="aliases">Also known as: Bandit problem; Bandit algorithms; Explore-exploit</p>
+  <p class="meta">
+    <span class="meta-type">technique</span> ·
+    <span class="meta-discipline">mathematics</span> ·
+    <span class="meta-band">formal-scientific</span>
+  </p>
+  <p class="one-liner">A method for dividing a limited resource among uncertain options, shifting it toward those that do best as results come in.</p>
+</header>
+
+<section class="extended-summary">
+  <p>The multi-armed bandit is named for a gambler choosing among slot machines with unknown payoffs. Each round, a share of a limited resource goes to each option, the results are observed, and the next round&#x27;s shares shift toward the options that did better. The core tension is between exploring options to learn about them and exploiting the best one found so far. Methods such as Thompson sampling and upper confidence bounds manage that trade-off, and success is measured by regret: the reward lost compared with always choosing the best option. Uses include clinical trials, online advertising and website testing.</p>
+</section>
+
+<section class="metadata-grid">
+  <div class="field">
+    <h3>Originators</h3>
+    <p>William R. Thompson (first statement, 1933); Herbert Robbins (modern formulation, 1952) <span class="conf conf-high">high</span></p>
+  </div>
+  <div class="field">
+    <h3>Year / Decade</h3>
+    <p>1933 (Thompson); 1952 (Robbins) <span class="conf conf-high">high</span> <span class="date-status date-sourced">founding date checked</span></p>
+  </div>
+  <div class="field">
+    <h3>Primary sources</h3>
+    <p>Thompson, W.R. (1933). On the Likelihood that One Unknown Probability Exceeds Another in View of the Evidence of Two Samples. Biometrika 25, 285-294, Robbins, H. (1952). Some Aspects of the Sequential Design of Experiments. Bulletin of the American Mathematical Society 58(5), 527-535 <span class="conf conf-high">high</span></p>
+  </div>
+  <p class="conf-note">High: checked against an outside source. Medium: not yet checked, or only partly confirmed. Low: doubtful.</p>
+  
+</section>
+
+<section class="field-block">
+  <h3>Core components</h3>
+  <ul><li>Competing options with unknown payoffs</li><li>Exploration versus exploitation</li><li>Sequential allocation</li><li>Updating from observed results</li><li>Regret</li><li>Thompson sampling</li><li>Upper confidence bounds</li></ul>
+</section>
+
+<section class="field-block">
+  <h3>Primary use case</h3>
+  <p>Dividing a limited budget, traffic or patient group among uncertain options while still learning which is best</p>
+</section>
+
+<section class="field-block">
+  <h3>Common criticisms</h3>
+  <ul><li>The basic model assumes that payoffs do not change over time, so separate nonstationary versions are needed when they do</li><li>shifting resources away from weak options leaves less data on them, so their effects are estimated less precisely than in an equal-split experiment</li><li>results must arrive quickly enough to guide the next round</li></ul>
+</section>
+
+<section class="lineage">
+  <h3>Lineage</h3>
+  <dl>
+    
+    
+    <dt>Siblings</dt><dd><a href="../entries/markov-decision-processes.html">Markov Decision Processes</a>, <a href="../entries/design-of-experiments.html">Design of Experiments</a></dd>
+    
+  </dl>
+</section>
+
+
+
+<footer class="entry-footer">
+  <p>Source batch: <code>batch_48_gap_finds.jsonl</code></p>
+</footer>
+
+</main>
+<script src="../static/filter.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Framework Catalog
 
-A cross-disciplinary catalog of frameworks, and of the theories, standards, bodies of knowledge, tools, practices, and techniques around them: 756 entries across 33 disciplines. 746 come from the v4.2 manifest (555 from v4 and 191 from Manifest II), and 10 are archetype-theory entries added in December 2026. A separate archetype catalog lives in `jsonl/archetypes/`.
+A cross-disciplinary catalog of frameworks, and of the theories, standards, bodies of knowledge, tools, practices, and techniques around them: 765 entries across 33 disciplines. 746 come from the v4.2 manifest (555 from v4 and 191 from Manifest II), 10 are archetype-theory entries added in December 2026, and 9 were added in December 2026 to fill gaps found by sorting the catalog by shape and purpose. A separate archetype catalog lives in `jsonl/archetypes/`.
 
 Live site: https://briangoeller.github.io/Framework-Catalog/
 
@@ -23,7 +23,7 @@ Live site: https://briangoeller.github.io/Framework-Catalog/
 ## Source of truth
 
 - **JSONL files** are the source of truth for enriched entry content.
-- **The manifest CSV** is authoritative for the seven carry-forward fields: `name`, `aliases`, `type`, `origin_discipline`, `rigor_band`, `band_notes`, `one_line_summary`. The build applies this override. The 10 archetype-theory entries (`batch_46` and `batch_47`) are not in the manifest, so their JSONL supplies all fields.
+- **The manifest CSV** is authoritative for the seven carry-forward fields: `name`, `aliases`, `type`, `origin_discipline`, `rigor_band`, `band_notes`, `one_line_summary`. The build applies this override. The entries in `batch_46`, `batch_47` and `batch_48` are not in the manifest, so their JSONL supplies all fields.
 - **`docs/`** is generated from these files and can be rebuilt at any time.
 
 ## Rebuild the site

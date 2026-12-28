@@ -185,7 +185,7 @@ Deontology,Kantian Ethics,framework,philosophy,"Ethics grounded in duty and univ
 Consequentialism,,framework,philosophy,Moral worth of action determined by its outcomes; utilitarianism is its most influential variant.,philosophical-tradition,,high,enriched,v4
 Utilitarianism,,framework,philosophy,"Maximize aggregate well-being; classical (Bentham, Mill) and contemporary variants.",philosophical-tradition,,high,enriched,v4
 Contractualism,,framework,philosophy,Scanlon's view that moral principles are those no one could reasonably reject.,philosophical-tradition,,high,enriched,v4
-Veil of Ignorance,Rawlsian Justice,framework,philosophy,Choose principles of justice without knowing your own position in society.,philosophical-tradition,,high,enriched,v4
+Veil of Ignorance,"Rawlsian Justice, Veil of Ignorance Method",technique,philosophy,Choose principles of justice without knowing your own position in society.,philosophical-tradition,,high,enriched,v4
 Capability Approach,,framework,economics,Sen and Nussbaum's framework evaluating well-being by what people can do and be.,philosophical-tradition,,high,enriched,v4
 Care Ethics,Ethics of Care,framework,philosophy,Gilligan and Noddings' framework grounding ethics in relationships and responsiveness rather than abstract principle.,philosophical-tradition,,high,enriched,v4
 Pragmatism,,framework,philosophy,"Peirce, James, Dewey: meaning and truth grounded in practical consequences and inquiry.",philosophical-tradition,,high,enriched,v4
@@ -210,7 +210,6 @@ First Principles Thinking,,technique,philosophy,Decomposing a problem to its fou
 Principle of Charity,Charitable Interpretation,technique,philosophy,Interpret others' arguments in their strongest plausible form.,philosophical-tradition,,high,enriched,v4
 Trolley Problem,,technique,philosophy,Foot and Thomson's thought experiment probing intuitions about killing vs letting die.,philosophical-tradition,,high,enriched,v4
 Ship of Theseus,,technique,philosophy,Thought experiment about identity through gradual replacement of parts.,philosophical-tradition,,high,enriched,v4
-Veil of Ignorance Method,,technique,philosophy,Reasoning device for fairness by stripping knowledge of one's own position.,philosophical-tradition,,high,enriched,v4
 Separation of Powers,,framework,political science,"Montesquieu's division of state authority among legislative, executive, and judicial branches.",organizing-schema,,high,enriched,v4
 Federalism,,framework,political science,Sovereignty divided constitutionally between national and subnational governments.,organizing-schema,,high,enriched,v4
 Public Choice Theory,,framework,political science,Buchanan and Tullock applying economic methods to political behavior.,organizing-schema,,high,enriched,v4

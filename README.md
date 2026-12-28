@@ -1,6 +1,6 @@
 # Framework Catalog
 
-A cross-disciplinary catalog of frameworks, tools, practices, and techniques: 757 entries across 33 disciplines. 747 come from the v4.2 manifest (556 from v4 and 191 from Manifest II), and 10 are archetype-theory entries added in December 2026. A separate archetype catalog lives in `jsonl/archetypes/`.
+A cross-disciplinary catalog of frameworks, and of the theories, standards, bodies of knowledge, tools, practices, and techniques around them: 757 entries across 33 disciplines. 747 come from the v4.2 manifest (556 from v4 and 191 from Manifest II), and 10 are archetype-theory entries added in December 2026. A separate archetype catalog lives in `jsonl/archetypes/`.
 
 Live site: https://briangoeller.github.io/Framework-Catalog/
 
@@ -13,7 +13,8 @@ Live site: https://briangoeller.github.io/Framework-Catalog/
 ├── manifest/     Carry-forward CSVs: authoritative for the seven core fields
 ├── schema/       JSON Schemas; schema/archetypes/ defines the archetype catalog records;
 │                 dates.md sets how uncertain dates are marked;
-│                 confidence.md sets what each rating means
+│                 confidence.md sets what each rating means;
+│                 definition.md defines a framework and each `type`
 ├── analysis/     Tests run on outside data, each with its protocol and results
 ├── tools/        Build, check and report scripts, with the site's templates and styles
 └── docs/         The generated site, served by GitHub Pages. Never edit by hand

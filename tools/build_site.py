@@ -127,6 +127,11 @@ CONFIDENCE_NOTE = ("High: checked against an outside source. Medium: not yet che
                    "partly confirmed. Low: doubtful.")
 
 
+def type_label(entry):
+    """The entry's type as shown to readers: body_of_knowledge -> body of knowledge."""
+    return entry.get("type", "").replace("_", " ")
+
+
 def confidence_badge(level):
     """Render a small confidence indicator. CSS handles the visual treatment."""
     level = (level or "").lower()
@@ -180,7 +185,7 @@ def render_entry_page(entry, slug_lookup, template):
   <h1>{esc(entry["name"])}{needs_verification_marker(entry)}</h1>
   {f'<p class="aliases">Also known as: {esc(entry["aliases"])}</p>' if entry.get("aliases") else ""}
   <p class="meta">
-    <span class="meta-type">{esc(entry.get("type", ""))}</span> ·
+    <span class="meta-type">{esc(type_label(entry))}</span> ·
     <span class="meta-discipline">{esc(entry.get("origin_discipline", ""))}</span> ·
     <span class="meta-band">{esc(entry.get("rigor_band", ""))}</span>
   </p>
@@ -253,7 +258,7 @@ def render_index_page(entries, template):
     bands = sorted({e.get("rigor_band", "") for e in entries if e.get("rigor_band")})
 
     def options(values):
-        return "".join(f'<option value="{esc(v)}">{esc(v)}</option>' for v in values)
+        return "".join(f'<option value="{esc(v)}">{esc(v.replace("_", " "))}</option>' for v in values)
 
     # Each entry card
     cards = []
@@ -271,7 +276,7 @@ def render_index_page(entries, template):
   data-search="{esc((e.get('name','') + ' ' + e.get('aliases','') + ' ' + e.get('one_line_summary','')).lower())}">
   <h2><a href="entries/{e['_slug']}.html">{esc(e['name'])}</a>{needs_verification_marker(e)}</h2>
   <p class="card-meta">
-    <span>{esc(e.get('type',''))}</span> ·
+    <span>{esc(type_label(e))}</span> ·
     <span>{esc(e.get('origin_discipline',''))}</span> ·
     <span>{esc(e.get('rigor_band',''))}</span>
   </p>

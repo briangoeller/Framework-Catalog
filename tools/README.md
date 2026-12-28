@@ -7,10 +7,10 @@ Scripts that build the site and check the catalog data.
 Builds the index and entry pages in `docs/` from the JSONL and the manifest. Uses the page template in `tools/templates/` and the stylesheet and filter script in `tools/static/`. Standard library only.
 
 ```
-python3 tools/build_site.py && python3 tools/build_graph.py && python3 tools/build_archetypes.py
+python3 tools/build_site.py && python3 tools/build_graph.py && python3 tools/build_globe.py && python3 tools/build_archetypes.py
 ```
 
-It deletes and recreates `docs/`, so always run the other two after it. If a template or static file is missing, it stops before deleting anything.
+It deletes and recreates `docs/`, so always run the other three after it. If a template or static file is missing, it stops before deleting anything.
 
 ## `dates.py`
 
@@ -94,17 +94,30 @@ Run `verify_archetypes.py` first; this script assumes the records are valid. Sta
 
 ## `build_graph.py`
 
-Builds the interactive lineage graph for the static site. Reads `parent_of`, `child_of`, `siblings` and `derived_from` from every JSONL entry (with the manifest override applied, via `build_site.load_entries`) and writes:
+Builds the lineage graph data for the static site. Reads `parent_of`, `child_of`, `siblings` and `derived_from` from every JSONL entry (with the manifest override applied, via `build_site.load_entries`) and writes:
 
 - `docs/data/graph.json`: nodes, typed edges, unresolved names, summary stats
-- `docs/graph.html` + `docs/static/graph.js`: the view (sources in `tools/graph/`)
-- `docs/static/d3.v7.min.js`: vendored D3 7.9.2 (ISC licence, `tools/graph/d3.LICENSE`)
+
+The globe page shows these links.
 
 ```
 python3 tools/build_graph.py
 ```
 
-Edge model: `parent_of`/`child_of` merge into one parent → child edge; `derived_from` becomes source → derived; `siblings` is undirected. Each edge records which entry asserted it, so links listed by only one side are shown dashed as "one-sided". A reference that matches only an entry's alias (not its name) is linked but flagged "alias match". References that match nothing are listed, not drawn.
+Edge model: `parent_of`/`child_of` merge into one parent → child edge; `derived_from` becomes source → derived; `siblings` is undirected. Each edge records which entry asserted it, so links listed by only one side are counted as "one-sided". A reference that matches only an entry's alias (not its name) is linked but flagged "alias match". References that match nothing are listed as unresolved.
+
+## `build_globe.py` and `globe/layout.py`
+
+Build the globe (`docs/globe.html`), which shows every entry and link. Each entry sits on one of ten continents, by the gravity it has in `manifest/gravities.csv`. The page source is `tools/globe/globe.html`. `docs/graph.html`, the address of the old lineage graph, sends visitors to the globe.
+
+```
+python3 tools/globe/layout.py    # only after entries, links or gravities change
+python3 tools/build_globe.py     # every build
+```
+
+`layout.py` works out coastlines, borders and positions and saves them in `tools/globe/layout.json`. It needs `numpy`, `scipy`, `networkx` and `contourpy`. `build_globe.py` uses the standard library only, and stops if an entry has no gravity or the layout is out of date. Continent centers are fixed in `layout.py`, so new links reshape a continent without moving it.
+
+It also copies the vendored D3 7.9.2 (ISC licence, `tools/globe/d3.LICENSE`) that the globe and the archetype explorer use. Deep links work: `globe.html#OODA%20Loop`.
 
 To preview locally, serve the folder (the page fetches JSON, so opening the file directly won't work): `python3 -m http.server -d docs`.
 
@@ -118,5 +131,5 @@ python3 tools/verify_archetypes.py && python3 tools/build_archetypes.py
 
 The page shows archetypes as boxes and figures as dots. Historical links are solid blue, with an arrow when directed. Resemblances are dashed orange. Thicker means higher confidence, and faded or hollow means `proposed`. Click anything to see its evidence. "By date" places figures on a time axis at their earliest attested date. The side panel lists the research threads, with links into the graph. Deep links work: `archetypes.html#fig:akan.anansi`.
 
-`build_site.py` deletes and recreates `docs/`, which removes the graph and explorer pages. After running it, run `build_graph.py` and `build_archetypes.py` again.
+`build_site.py` deletes and recreates `docs/`, which removes the globe and explorer pages. After running it, run `build_graph.py`, `build_globe.py` and `build_archetypes.py` again.
 

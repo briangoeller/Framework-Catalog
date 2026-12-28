@@ -136,7 +136,7 @@ def main():
     if stamped == page:
         raise SystemExit("archetypes.html no longer loads static/archetypes.js; cannot add the version stamp")
     (OUT_DIR / "archetypes.html").write_text(stamped, encoding="utf-8")
-    shutil.copy(REPO_ROOT / "tools" / "graph" / "d3.v7.min.js", OUT_DIR / "static" / "d3.v7.min.js")
+    shutil.copy(REPO_ROOT / "tools" / "globe" / "d3.v7.min.js", OUT_DIR / "static" / "d3.v7.min.js")
     s = data["stats"]
     print(f"Archetypes: {s['archetypes']} archetypes, {s['figures']} figures, "
           f"{s['attestations']} attestations, edges {s['edges_by_family']}, "

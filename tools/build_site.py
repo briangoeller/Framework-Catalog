@@ -332,7 +332,7 @@ def render_index_page(entries, template):
     index_html = f"""
 <header class="site-header">
   <h1>Framework Catalog</h1>
-  <p class="subtitle">{len(entries)} entries across {len(disciplines)} disciplines. Pass II enrichment baseline. <a href="graph.html">View the lineage graph →</a> <a href="archetypes.html">Explore archetypes →</a></p>
+  <p class="subtitle">{len(entries)} entries across {len(disciplines)} disciplines. Pass II enrichment baseline. <a href="globe.html">Explore the globe →</a> <a href="archetypes.html">Explore archetypes →</a></p>
 </header>
 {filters_html}
 <section class="entry-list">

@@ -18,6 +18,7 @@ Live site: https://briangoeller.github.io/Framework-Catalog/
 │                 gravities.md lists the ten needs that place entries on the globe
 ├── analysis/     Tests run on outside data, each with its protocol and results
 ├── tools/        Build, check and report scripts, with the site's templates and styles
+├── relay/        The small server behind the Finder page; holds no secrets (see its README)
 └── docs/         The generated site, served by GitHub Pages. Never edit by hand
 ```
 
@@ -29,13 +30,14 @@ Live site: https://briangoeller.github.io/Framework-Catalog/
 
 ## Rebuild the site
 
-Run all four, in this order, from the repository root. `build_site.py` deletes and recreates `docs/`, so the others must follow it.
+Run all five, in this order, from the repository root. `build_site.py` deletes and recreates `docs/`, so the others must follow it.
 
 ```
 python3 tools/build_site.py
 python3 tools/build_graph.py
 python3 tools/build_globe.py
 python3 tools/build_archetypes.py
+python3 tools/build_finder.py
 ```
 
 If you added an entry, give it a gravity in `manifest/gravities.csv` (see `schema/gravities.md`). After any change to entries, links or gravities, run `python3 tools/globe/layout.py` before `build_globe.py`, which stops with a reminder if you forget.

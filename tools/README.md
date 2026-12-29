@@ -7,10 +7,14 @@ Scripts that build the site and check the catalog data.
 Builds the index and entry pages in `docs/` from the JSONL and the manifest. Uses the page template in `tools/templates/` and the stylesheet and filter script in `tools/static/`. Standard library only.
 
 ```
-python3 tools/build_site.py && python3 tools/build_graph.py && python3 tools/build_globe.py && python3 tools/build_archetypes.py
+python3 tools/build_site.py && python3 tools/build_graph.py && python3 tools/build_globe.py && python3 tools/build_archetypes.py && python3 tools/build_finder.py
 ```
 
-It deletes and recreates `docs/`, so always run the other three after it. If a template or static file is missing, it stops before deleting anything.
+It deletes and recreates `docs/`, so always run the other four after it. If a template or static file is missing, it stops before deleting anything.
+
+## `build_finder.py`
+
+Builds `docs/finder.html`, where someone describes a situation and an AI picks entries that may help. Page, script, prompts and rules are in `tools/finder/`; the server that calls Claude is in `relay/`. Test the rules at no cost with `node tools/finder/test.mjs`. `--private DIR` makes a copy that runs on the viewer's own Claude account.
 
 ## `dates.py`
 

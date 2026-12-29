@@ -1,0 +1,14 @@
+name = "framework-finder"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+MODEL = "claude-sonnet-5-6"
+DAILY_LIMIT = "25"
+ALLOWED_ORIGIN = "https://briangoeller.github.io"
+CATALOG_URL = "https://briangoeller.github.io/Framework-Catalog/data/"
+
+# Counts how many questions were asked today. It never holds the questions.
+[[kv_namespaces]]
+binding = "COUNTS"
+id = "PASTE_THE_ID_FROM_STEP_3"

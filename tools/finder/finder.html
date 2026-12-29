@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framework finder</title>
+<meta name="claude:search" content="Describe a real situation, answer up to three questions, and get a few entries from the Framework Catalog with their weak spots and why they apply. A plain, bookish page with two text boxes, in the style of a reference catalog. Also called a framework recommender.">
+<meta name="description" content="Describe a situation, answer a few questions, and get entries from the Framework Catalog that may help.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="finder-relay" content="<!--RELAY-->">
+<meta name="finder-entries" content="<!--ENTRIES-->">
+<link rel="stylesheet" href="static/styles.css">
+<style>
+:root{color-scheme:light}
+body{overflow-wrap:anywhere}
+.page{max-width:760px}
+.step{margin:0 0 2rem}
+.step h2{font-size:1.15rem;margin:0 0 .5rem}
+.step label{display:block;font:600 1rem/1.4 var(--sans);margin:0 0 .4rem}
+textarea{display:block;width:100%;min-height:8.5rem;padding:.8rem .9rem;border:1px solid #8b8678;border-radius:4px;background:#fff;color:var(--fg);font:1rem/1.5 var(--serif);resize:vertical}
+textarea[readonly]{background:#f7f5f0;border-color:var(--line);min-height:0;resize:none}
+.under{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.7rem 0 0;font:.875rem/1.4 var(--sans);color:var(--muted)}
+.under .count{margin-left:auto}
+button{min-height:44px;padding:0 1.2rem;border:1px solid var(--accent);border-radius:4px;background:var(--accent);color:#fff;font:600 1rem var(--sans);cursor:pointer}
+button.plain{background:none;color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #7fa3c7;outline-offset:2px}
+.hint{font:.875rem/1.5 var(--sans);color:var(--muted);margin:.7rem 0 0}
+.notice{background:#faf2ec;border:1px solid #e3c3b0;border-radius:4px;padding:.8rem 1rem;margin:0 0 1rem;font:1rem/1.5 var(--sans)}
+.asked ol{margin:0 0 1.2rem;padding-left:1.4rem}.asked li{margin:0 0 .6rem}
+.cards{list-style:none;counter-reset:c;margin:0 0 1.6rem;padding:0;border-top:1px solid var(--line)}
+.cards li{counter-increment:c;display:grid;grid-template-columns:2rem minmax(0,1fr);padding:1rem 0;border-bottom:1px solid var(--line)}
+.cards li::before{content:counter(c);font:500 1.35rem/1.3 var(--serif);color:var(--muted)}
+.cards h3{font:500 1.25rem/1.3 var(--serif);text-transform:none;letter-spacing:0;color:var(--fg);margin:0 0 .25rem}
+.cards p{margin:0 0 .25rem}.cards .weak{font:.9rem/1.5 var(--sans);color:var(--muted);margin:0}
+.cards .weak b{color:var(--flag)}
+.answer p{font-size:1.06rem}
+.status{font:1rem/1.5 var(--sans);color:var(--muted);margin:1rem 0}
+.status.bad{color:#8f2f2f}
+section:focus{outline:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="site-header">
+  <p class="breadcrumb" id="home"><a href="index.html">← Framework Catalog</a></p>
+  <h1>Framework finder</h1>
+  <p class="subtitle">Describe a situation. Answer a few questions. See which entries might help, and where each one falls short.</p>
+</header>
+
+<p id="closed" class="notice" hidden></p>
+<noscript><p class="notice">The finder needs JavaScript. The <a href="index.html">catalog list</a> works without it.</p></noscript>
+
+<form id="step1" class="step" hidden>
+  <label for="situation">What's going on?</label>
+  <textarea id="situation" maxlength="1000" placeholder="For example: my volunteer committee agrees on everything in meetings, then nobody does it."></textarea>
+  <div class="under"><button id="ask" type="submit">Continue</button><span class="count" id="count1"></span></div>
+  <p class="hint" id="privacy">Please leave out names, customer details and anything private. This site doesn't save what you type. It's sent to Claude, an AI made by Anthropic, to write the reply.</p>
+</form>
+
+<section id="step2" class="step asked" tabindex="-1" hidden>
+  <div id="notices2"></div>
+  <h2 id="h2">A few questions first</h2>
+  <p id="intro"></p>
+  <ol id="questions"></ol>
+  <form id="form2">
+    <label for="answers">Your answers</label>
+    <textarea id="answers" maxlength="1000"></textarea>
+    <div class="under"><button id="go" type="submit">Find frameworks</button><button id="skip" type="button" class="plain">Skip the questions</button><span class="count" id="count2"></span></div>
+    <p class="hint">Short answers are fine, and so is "I don't know."</p>
+  </form>
+</section>
+
+<p id="status" class="status" role="status" hidden></p>
+
+<section id="step3" class="step" tabindex="-1" hidden>
+  <div id="notices3"></div>
+  <h2 id="h3"></h2>
+  <ol id="cards" class="cards"></ol>
+  <div id="answer" class="answer"></div>
+  <p class="hint" id="ai">Written by AI, which can be wrong. The summaries come from the catalog. The weak spots are shortened from each entry's criticisms.</p>
+</section>
+<button id="again" class="plain" type="button" hidden>Start over</button>
+</main>
+<script type="module" src="static/finder.js"></script>
+</body>
+</html>

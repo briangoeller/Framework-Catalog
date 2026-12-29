@@ -86,6 +86,7 @@ Choose the entries worth reading in full before answering.
 - Give up to ${LIMITS.picks} names, copied exactly. Fewer is better than padding.
 - Choose what this person could use in this situation, not what merely shares its topic. Look across every discipline.
 - Give an empty list if no entry would really help. Many problems need a doctor, a lawyer, money, time or a plain conversation, not a framework.
+- If something needs doing right now (no heat, a leak, a missed flight, a deadline today), a framework usually can't help with that part. You may still choose one that would help afterward, such as finding out why it keeps happening.
 - For health questions, choose only entries that help with habits, keeping track, or talking with doctors and family. Never choose a therapy or tradition as a treatment.
 ${ALERTS}
 
@@ -109,23 +110,26 @@ ${full.length ? `These are the entries you chose, in full:\n\n${full.map((e) => 
 ${talk}
 
 Decide which entries to recommend, then write the answer.
+- "now": only if something practical needs doing right away, one or two plain sentences, under 200 characters, saying what to do first and who to call. Include any safety step. Otherwise "". The person sees it above everything else, so don't repeat it in the answer.
+- A card must help with what the person needs now. If an entry would only be useful once the urgent part is over, it is not a card.
+- "later": at most one entry from the list that would only be useful afterward, as {"name": copied exactly, "why": when and why to come back to it, under 120 characters, without the name}. Otherwise null. Don't name it in the answer.
 - "cards": ${full.length ? `0 to ${LIMITS.cards} entries from the list above, in the order the person should use them. One good one beats four loose ones. Leave out any that don't earn their place.` : "an empty list."}
 - Each card has "name", copied exactly, and "weak": its most important weak spot for this situation, under 110 characters, taken from that entry's common_criticisms.
-- "answer": at most 900 characters, in short paragraphs separated by a blank line. The person sees the cards first, so your job is to say why each one applies here, using what they told you, and what to do with it. Name each card once, exactly, in card order. Start with the first thing to do.
+- "answer": at most 900 characters, or 600 if you filled in "now" or "later", in short paragraphs separated by a blank line. The person sees the cards first, so your job is to say why each one applies here, using what they told you, and what to do with it. Name each card once, exactly, in card order. Start with the first thing to do.
 - Name no framework, theory or method that isn't one of your cards.
 - Say what would show that you've read the situation wrong.
-- If there are no cards, say plainly that a framework won't help here, then say what would.
+- If there are no cards, say plainly that a framework won't help right now, then say what would.
 - Be honest about guesswork. Don't promise results.
 ${health ? "- This is a health question. State no medical facts, causes, doses or treatments. Help the person get properly checked, prepare for appointments and keep track. Advise asking the doctor before changing exercise, diet, supplements or medicines.\n" : ""}- For legal, money or workplace-rights questions, say when to see a professional.
 
-Shape: {"cards":[{"name":"...","weak":"..."}],"answer":"..."}`;
+Shape: {"now":"","cards":[{"name":"...","weak":"..."}],"answer":"...","later":null}`;
   onStage("writing");
   let r = await complete(task);
   let out = tidy(r, picks);
   const stray = strayNames(out, catalog.index);
-  if (out.answer.length > LIMITS.reply || stray.length) {
+  if (size(out) > LIMITS.reply || stray.length) {
     const fix = [];
-    if (out.answer.length > LIMITS.reply) fix.push(`The answer is ${out.answer.length} characters. Cut it to under 900. Keep every warning.`);
+    if (size(out) > LIMITS.reply) fix.push(`"now", "answer" and "later" come to ${size(out)} characters together. Cut them to under 900 in all. Keep every warning.`);
     if (stray.length) fix.push(`It names ${stray.join(", ")}, which ${stray.length > 1 ? "aren't" : "isn't"} on your cards. Remove the name or add the card.`);
     r = await complete(`${task}
 
@@ -135,7 +139,7 @@ Fix it and reply with the whole object again. ${fix.join(" ")}`);
     if (again.answer) out = again;
   }
   if (!out.answer) throw new Error("bad_reply");
-  out.answer = clip(out.answer, LIMITS.reply);
+  out.answer = clip(out.answer, LIMITS.reply - (size(out) - out.answer.length));
   return { stop: false, notices: health ? [NOTICES.checkup, NOTICES.health] : [], ...out };
 }
 
@@ -148,8 +152,12 @@ function tidy(r, picks) {
     return [{ name: e.n, summary: e.s, slug: e.u, weak: text(c.weak, 160) }];
   }).slice(0, LIMITS.cards);
   const body = String(r?.answer ?? "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
-  return { cards, answer: body };
+  const l = picks.find((p) => p.n.toLowerCase() === String(r?.later?.name ?? "").trim().toLowerCase());
+  const later = l && !seen.has(l.n) ? { name: l.n, slug: l.u, why: text(r.later.why, 160) } : null;
+  return { now: text(r?.now, 260), cards, answer: body, later };
 }
+
+const size = (o) => o.now.length + o.answer.length + (o.later?.why.length ?? 0);
 
 // Catalog names of two or more words that the answer uses without a card.
 function strayNames({ cards, answer }, index) {

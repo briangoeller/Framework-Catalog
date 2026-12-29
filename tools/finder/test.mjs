@@ -66,6 +66,19 @@ await test("naming an entry without a card gets a rewrite", async () => {
   assert.equal((await core.answer(c, catalog, { situation: "hi" })).answer, "Kanban.");
 });
 
+await test("an urgent problem gets a first step, no cards and one entry for later", async () => {
+  const c = script(picks({ picks: ["Five Whys"] }), { now: "Call a heating technician.", cards: [], answer: "A framework won't help right now.", later: { name: "Five Whys", why: "If it keeps failing." } });
+  const r = await core.answer(c, catalog, { situation: "hi" });
+  assert.deepEqual([r.now, r.cards.length, r.later.name], ["Call a heating technician.", 0, "Five Whys"]);
+  const d = script(picks({ picks: ["Kanban"] }), { cards: [{ name: "Kanban", weak: "x" }], answer: "Kanban.", later: { name: "Made Up Model", why: "x" } });
+  assert.equal((await core.answer(d, catalog, { situation: "hi" })).later, null);
+});
+await test("the 1,000 limit covers the first step and the later line too", async () => {
+  const long = { now: "n".repeat(200), cards: [{ name: "Kanban", weak: "x" }], answer: "Use Kanban. ".repeat(80), later: null };
+  const r = await core.answer(script(picks({ picks: ["Kanban"] }), long, long), catalog, { situation: "hi" });
+  assert.ok(r.now.length + r.answer.length <= 1000);
+});
+
 // The relay, with Claude and the site stubbed out.
 const counts = new Map();
 const env = { ANTHROPIC_API_KEY: "test", ACCESS_CODE: "right", MODEL: "m", DAILY_LIMIT: "1", ALLOWED_ORIGIN: "https://x", CATALOG_URL: "https://site/",

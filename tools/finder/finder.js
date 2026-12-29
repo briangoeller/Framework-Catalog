@@ -63,6 +63,9 @@ const el = (tag, props = {}, ...kids) => {
 };
 const notices = (list) => (list ?? []).map((t) => el("p", { className: "notice" }, t));
 
+const entryLink = (name, slug) =>
+  el("a", { href: `${entryBase}${encodeURIComponent(slug)}.html`, target: "_blank", rel: "noopener" }, name);
+
 function withBold(paragraph, names) {
   const p = el("p");
   let rest = paragraph;
@@ -104,17 +107,23 @@ function draw() {
   if (result) {
     const cards = result.cards ?? [];
     $("notices3").replaceChildren(...notices(result.notices));
-    $("h3").textContent = result.stop ? "" : cards.length ? "Frameworks for your situation" : "No framework fits this one";
+    $("h3").textContent = result.stop ? "" : cards.length ? "Frameworks for your situation" : "No framework for this right now";
+    $("now").hidden = !result.now;
+    $("nowtext").textContent = result.now ?? "";
     $("cards").hidden = !cards.length;
     $("ai").hidden = result.stop;
     $("cards").replaceChildren(...cards.map((c) => {
-      const link = el("a", { href: `${entryBase}${encodeURIComponent(c.slug)}.html`, target: "_blank", rel: "noopener" }, c.name);
-      const body = el("div", {}, el("h3", {}, link), el("p", {}, c.summary));
+      const body = el("div", {}, el("h3", {}, entryLink(c.name, c.slug)), el("p", {}, c.summary));
       if (c.weak) body.append(el("p", { className: "weak" }, el("b", {}, "Weak spot: "), c.weak));
       return el("li", {}, body);
     }));
     $("answer").replaceChildren(...String(result.answer ?? "").split(/\n+/).filter(Boolean)
       .map((p) => withBold(p, cards.map((c) => c.name))));
+    $("later").hidden = !result.later;
+    if (result.later) {
+      const { name, slug, why } = result.later;
+      $("later").replaceChildren(el("strong", {}, "For later: "), entryLink(name, slug), why ? `. ${why}` : "");
+    }
   }
   $("again").hidden = !asked;
 }
